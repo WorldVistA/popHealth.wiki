@@ -1,0 +1,1 @@
+This is a place holder where we will describe the JSON format and JavaScript that popHealth uses for quality measures.
