@@ -1,4 +1,4 @@
-# Overview
+# Architecture
 
 popHealth is a [Ruby on Rails](http://rubyonrails.org/) 3 web application. It uses [MongoDB](http://www.mongodb.org/) for data persistance. When deployed, the web application relies on a number of other modules to provide its full functionality. The project uses [Bundler](http://gembundler.com/) to manage most of its dependencies (with the exception of the CCR Importer).
 
