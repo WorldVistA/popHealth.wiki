@@ -18,4 +18,15 @@ Users are then able to log into the web application an select quality measures. 
 
 The web application does not use ActiveRecord for database interactions, but instead directly uses the MongoDB Ruby Driver.
 
+### User Information
+
+Users are stored in the users collection. Passwords are hashed using [bcrypt-ruby](http://bcrypt-ruby.rubyforge.org/) and never stored in plain text. 
+
+### Selected Measures
+
+When a user logs into popHealth, they are presented with a list of measures they run against the patient pool on the left side of the application. The user's selections are retained in the "selected_measures" collection. Documents in this collection contain the id of the measure as well as the name of the user. Some metadata about the measure is also copied into the document. This sort of denormalization is a standard practice in document databases (as opposed to relational databases, where this a poor practice).
+
+### Measures
+
+Quality measures are stored in the measures collection. For more information on their structure, see [[Quality Measure Definitions]].
 
