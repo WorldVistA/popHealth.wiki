@@ -1,5 +1,6 @@
 Welcome to the popHealth wiki!
 
+* [[Installation]]
 * [[Architecture]]
 * [[Quality Measure Definitions]]
 * [[Measure Calculation and Caching]]
