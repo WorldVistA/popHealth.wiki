@@ -20,7 +20,9 @@ popHealth requires the use of the Rails 3 framework to support the popHealth web
 
 Once you have installed all the dependency utilities, you will need to install Bundler, the application dependency management tool.  To install Bundler, run the following command:
 
+```bash
 gem install bundler
+```
 
 **popHealth Code**
 
