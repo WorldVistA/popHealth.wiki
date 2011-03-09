@@ -30,9 +30,11 @@ gem install bundler
 
 ##JRuby
 
-An optional utility that you may need to install if you are going to import C32 patient records is the Java implementation of the Ruby programming language, JRuby.  To install JRuby on your operating system, instructions are available [[here|http://www.jruby.org/]].
+An optional utility that you may need to install if you are going to import C32 patient records is the Java implementation of the Ruby programming language, JRuby.  To install JRuby on your operating system, instructions are available [[here|http://www.jruby.org/]].  popHealth has been tested with JRuby 1.5.6.
 
 #popHealth Software
+
+Once you have installed of the dependency utilities and libraries, you will be able to download and install the popHealth software source code.  There are two core modules which you will need to install to get popHealth up and running.  These are the quality measure definitions, and the popHealth web application.  An overview and installation instructions for installing these software modules is detailed below.
 
 ##Quality Measure Definitions
 
