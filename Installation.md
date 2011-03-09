@@ -2,7 +2,7 @@
 
 ## Git
 
-You will first need to install the Git version control system on your machine, in order to download the popHealth source code packages.  Instructions for installing Git on your system are available at [here http://git-scm.com/]
+You will first need to install the Git version control system on your machine, in order to download the popHealth source code packages.  Instructions for installing Git on your system are available at [[here|http://git-scm.com/]]
 
 ##MongoDB
 
