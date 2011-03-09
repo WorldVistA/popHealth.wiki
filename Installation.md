@@ -127,7 +127,7 @@ When the popHealth weba application startup scripts have finished, you should op
 
 ##Populating C32 Records
 
-If you plna on 
+If you plan on importing patient records that have been represented via the C32 XML format, you should have collected all of your patient records and placed them in a directory on your system's file system.  Once you have completed this task, you can begin the process of importing the C32 data into popHealth.  You will need to have installed the measures repository, and the popHealth web application prior to starting this.  Additionally, you should have your instance of the popHealth web application up and running before starting this process.
 
 This component of the project needs to be run using [[JRuby|http://jruby.org/]]. This allows for easy XML schema validation and running XSLT on any platform. This project also uses and distributes .jar files for working with XML via [[Saxon|http://saxon.sourceforge.net/]]. To make sure that you can run the code correctly, you must set a CLASSPATH environment variable to ensure that Saxon is loaded into the execution environment. This can be done by issuing the following command:
 
@@ -141,6 +141,8 @@ Once you have done that, and assuming you have installed and verified that JRuby
 jruby lib/start_importer.rb
 ```
 
-Once the popHealth C32 importer user interface starts up, you should select a directory from the file menu where all of your C32 XML files have been exported.  Once you have selected this directory, select the "Play" button on the bottom of the 
+Once the popHealth C32 importer user interface starts up, you should select a directory from the file menu where all of your C32 XML files have been exported.  Once you have selected this directory, all of the files in that directory will be displayed in the C32 importer user interface.  You can now select the "Play" button on the bottom of the user interface.  Each C32 record in the directory will be analyzed for compliance against the C32 standard, and uploaded to the popHealth database via a RESTful service on the web application.
+
+After all the C32 records have been uploaded to the popHealth database, you should be able to view the web application by starting up a browser and visiting [[http://127.0.0.1:3000]]. 
 
 ##Populating CCR Records
