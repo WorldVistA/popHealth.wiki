@@ -100,7 +100,21 @@ You will need to ensure that your MongoDB database is running on your system.  T
 mongod
 ```
 
-If you are using popHealth in an operational setting, with live patient records, we advise users to change the user name and password credentials on your MongoDB server, to prevent accidental or malicious use of the patient data in your instance of popHealth.  Instructions for configuring stronger security relating to user name and password credentials are available via the MongoDB [[website|http://www.mongodb.org/]].
+To verify that your instance of MongoDB is working, you should be able to open up another console, and type in the following command:
+
+```bash
+mongo
+```
+
+Which should return the following result:
+
+```bash
+MongoDB shell version: 1.6.5
+connecting to: test
+> 
+```
+
+If you are using popHealth in an operational setting with live patient records, we strongly advise users to change the user name and password credentials on your MongoDB server, to prevent accidental or malicious use of the patient data in your instance of popHealth.  Instructions for configuring stronger security relating to user name and password credentials are available via the MongoDB [[website|http://www.mongodb.org/]].
 
 ##Test Patient Records
 
@@ -123,7 +137,8 @@ cd popHealth
 bundle install
 rails server
 ```
-When the popHealth weba application startup scripts have finished, you should open up a web browser (FireFox 3.5 or higher, .  For more information about browser compatability with the popHealth web application view the FAQ section on the popHealth website [[http://projectpophealth.org/faq.html#browsers]]
+
+When the popHealth web application startup scripts have finished, you should open up a web browser (FireFox 3.5 or higher, Internet Explorer IE 7 or higher, and Safari 4 or higher).  For more information about browser compatibility with the popHealth web application view the FAQ section on the popHealth website [[http://projectpophealth.org/faq.html#browsers]]
 
 ##Populating C32 Records
 
