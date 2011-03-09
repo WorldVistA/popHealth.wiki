@@ -4,19 +4,19 @@
 
 You will first need to install the Git version control system on your machine, in order to download the popHealth source code packages.  Instructions for installing Git on your system are available at [[http://git-scm.com/]] 
 
-***Mongo***
+##MongoDB
 
 popHealth requires the use of the MongoDB open source, document-based database.  To use popHealth, you will need to have installed MongoDB 1.6.* or higher prior to downloading the popHealth code.  Instructions for installing MongoDB are available at [[http://www.mongodb.org/downloads]].  You should also ensure the Mongo 'bin' directory is in your PATH.
 
-***Ruby 1.9.2***
+##Ruby 1.9.2
 
 popHealth requires the use of the Ruby 1.9.2 or higher programming language.  Instructions for installing Ruby are available at [[http://www.ruby-lang.org/en/downloads/]]
 
-***Rails 3***
+##Rails 3
 
 popHealth requires the use of the Rails 3 framework to support the popHealth web application.  Instructions for installing Rails3 are available here
 
-***Bundler***
+##Bundler
 
 Once you have installed all the dependency utilities, you will need to install Bundler, the application dependency management tool.  To install Bundler, run the following command:
 
@@ -24,33 +24,47 @@ Once you have installed all the dependency utilities, you will need to install B
 gem install bundler
 ```
 
-**popHealth Code**
+#popHealth Software
 
-***Quality Measure Definitions***
+##Quality Measure Definitions
 
-***popHealth Web Application***
+##popHealth Web Application
 
-Once you have installed the Quality Measure Definitions, and popHealth, you will
+Once you have installed the Quality Measure Definitions, you will need to install the popHealth application to 
 
-***C32 Importer***
+##C32 Importer
 
 https://github.com/pophealth/pilot-toolkit
 
-***Startup MongoDB***
+#Startup
+
+##Startup MongoDB*
 
 You will need to ensure that your MongoDB database is running on your system.  Additionally, if you are using popHealth in an operational setting, with live patient records, we advise users to change the user name and password credentials on your MongoDB server, to prevent accidental or malicious use of the patient data in your instance of popHealth.
 
-***Populating Test Patient Records***
+##Test Patient Records
+
+On the measures repository, there are several utilities to allow for testing the popHealth software, and for generating randomized test patient records to ensure that the popHealth database, web application, and measure definitions are properly working.  To perform this test, and generate 500 patient records with a reporting period ending on December 31, 2010, issue the following commands over your console:
 
 ```bash
 cd measures
-export DB_NAME=pophealth-development
+bundle install
 bundle exec rake mongo:reload_bundle
 bundle exec rake patient:random[500]
 bundle exec rake mongo:seed_cache[2010,12,31]
 ```
 
-***Populating Live C32 Records***
+##popHealth Web Application
 
-***Populating Live C32 Records***
+Once you have updated your MongoDB database with test data, you will need to starup
 
+```bash
+cd popHealth
+bundle install
+rails server
+```
+When the popHealth weba application startup scripts have finished, you should open up a web browser (FireFox 3.5 or higher, .  For more information about browser compatability with the popHealth web application view the FAQ section on the popHealth website [[http://projectpophealth.org/faq.html#browsers]]
+
+##Populating C32 Records
+
+##Populating CCR Records
