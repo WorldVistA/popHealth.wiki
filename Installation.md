@@ -40,13 +40,40 @@ Once you have installed of the dependency utilities and libraries, you will be a
 
 ##Quality Measure Definitions
 
+All of the popHealth Quality Measure Definitions are defined in a separate repository.  To begin the process of downloading and installing popHealth, you should first download the measure definitions from the associated measures repository.
+
+```bash
+git clone git://github.com/pophealth/measures.git
+```
+
+If you intend on making any contributions to the popHealth project, you will be required to use a fork of the popHealth Git repository.  To do this, you will need to create an account on GitHub, and create a fork of the popHealth repository.  Instructions for creating a GitHub account are available [[here|http://help.github.com/]].  Once you have created a GitHub account, you will be able to create a fork of of the popHealth repository off of the repository website [[here|
+
+Additionally, you should ensure that all of the latest dependencies for the measures, have been managed and installed by bundler.  To do this, change your file system directory to the new measures repository and issue the following command on your console:
+
+```bash
+cd measures
+bundle install
+```
+
+To run the unit tests associated with the measures issue the following command on your console:
+
+```bash
+bundle exec rake spec
+```
+
 ##popHealth Web Application
 
 Once you have installed the Quality Measure Definitions, you will need to install the popHealth application to 
 
+```bash
+git clone git://github.com/pophealth/popHealth.git
+```
+
 ##C32 Importer
 
-https://github.com/pophealth/pilot-toolkit
+```bash
+git://github.com/pophealth/pilot-toolkit.git
+```
 
 #Testing and Startup
 
