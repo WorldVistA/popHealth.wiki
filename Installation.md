@@ -14,12 +14,6 @@ As part of the setup process of MongoDB, you should also ensure the Mongo 'bin' 
 
 popHealth requires the use of the Ruby 1.9.2 or higher programming language.  Instructions for installing Ruby are available [[here|http://www.ruby-lang.org/en/downloads/]]
 
-##Rails 3
-
-popHealth requires the use of the Rails 3 framework to support the popHealth web application.  Depending on your operating system, and current version of Rails previously installed on your system, the instructions for installing or upgrading to Rails3 are available [[here|http://edgeguides.rubyonrails.org/3_0_release_notes.html]]
-
-Additionally, while not required, the popHealth team strongly recommends the use of the Ruby Version Manager (RVM).  Instructions for installing RVM are available [[here|http://rvm.beginrescueend.com/]].
-
 ##Bundler
 
 Once you have installed all the dependency utilities, you will need to install Bundler, the application dependency management tool.  To install Bundler, run the following command:
