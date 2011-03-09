@@ -32,6 +32,10 @@ gem install bundler
 
 Once you have installed the Quality Measure Definitions, and popHealth, you will
 
+***C32 Importer***
+
+https://github.com/pophealth/pilot-toolkit
+
 ***Startup MongoDB***
 
 You will need to ensure that your MongoDB database is running on your system.  Additionally, if you are using popHealth in an operational setting, with live patient records, we advise users to change the user name and password credentials on your MongoDB server, to prevent accidental or malicious use of the patient data in your instance of popHealth.
