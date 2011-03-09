@@ -1,10 +1,8 @@
-== Instructions for setting up popHealth ==
-
-=== Git ===
+**Git**
 
 You will first need to install the Git version control system on your machine, in order to download the popHealth source code packages.  Instructions for installing Git on your system are available here http://git-scm.com/
 
-=== Mongo ===
+**MongoDB**
 
 popHealth requires the use of the MongoDB open source, document-based database.  To use popHealth, you will need to have installed MongoDB 1.6.* or higher prior to downloading the popHealth code.  Instructions for installing MongoDB are available here http://www.mongodb.org/downloads  You should also ensure the Mongo 'bin' directory is in your PATH.
 
