@@ -127,4 +127,20 @@ When the popHealth weba application startup scripts have finished, you should op
 
 ##Populating C32 Records
 
+If you plna on 
+
+This component of the project needs to be run using [[JRuby|http://jruby.org/]]. This allows for easy XML schema validation and running XSLT on any platform. This project also uses and distributes .jar files for working with XML via [[Saxon|http://saxon.sourceforge.net/]]. To make sure that you can run the code correctly, you must set a CLASSPATH environment variable to ensure that Saxon is loaded into the execution environment. This can be done by issuing the following command:
+
+```bash
+export CLASSPATH=jars/saxon9.jar:jars/saxon9-dom.jar
+```
+
+Once you have done that, and assuming you have installed and verified that JRuby has been properly setup, you can start the C32 importer user interface via the following command:
+
+```bash
+jruby lib/start_importer.rb
+```
+
+Once the popHealth C32 importer user interface starts up, you should select a directory from the file menu where all of your C32 XML files have been exported.  Once you have selected this directory, select the "Play" button on the bottom of the 
+
 ##Populating CCR Records
