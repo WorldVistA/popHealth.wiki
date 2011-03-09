@@ -12,7 +12,7 @@ As part of the setup process of MongoDB, you should also ensure the Mongo 'bin' 
 
 ##Ruby 1.9.2
 
-popHealth requires the use of the Ruby 1.9.2 or higher programming language.  Instructions for installing Ruby are available at [[http://www.ruby-lang.org/en/downloads/]]
+popHealth requires the use of the Ruby 1.9.2 or higher programming language.  Instructions for installing Ruby are available [[here|http://www.ruby-lang.org/en/downloads/]]
 
 ##Rails 3
 
