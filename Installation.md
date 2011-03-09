@@ -100,6 +100,7 @@ On the measures repository, there are several utilities to allow for testing the
 ```bash
 cd measures
 bundle install
+export DB_NAME=pophealth-development
 bundle exec rake mongo:reload_bundle
 bundle exec rake patient:random[500]
 bundle exec rake mongo:seed_cache[2010,12,31]
