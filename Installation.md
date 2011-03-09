@@ -46,11 +46,17 @@ Once you have installed the Quality Measure Definitions, you will need to instal
 
 https://github.com/pophealth/pilot-toolkit
 
-#Startup
+#Testing and Startup
 
-##Startup MongoDB*
+##Startup MongoDB
 
-You will need to ensure that your MongoDB database is running on your system.  Additionally, if you are using popHealth in an operational setting, with live patient records, we advise users to change the user name and password credentials on your MongoDB server, to prevent accidental or malicious use of the patient data in your instance of popHealth.
+You will need to ensure that your MongoDB database is running on your system.  To startup the MongoDB daemon, assuming you have setup your PATH environment variable correctly, you should be able to run the following command from your console:
+
+```bash
+mongod
+```
+
+If you are using popHealth in an operational setting, with live patient records, we advise users to change the user name and password credentials on your MongoDB server, to prevent accidental or malicious use of the patient data in your instance of popHealth.  Instructions for configuring stronger security relating to user name and password credentials are available via the MongoDB [[website|http://www.mongodb.org/]].
 
 ##Test Patient Records
 
