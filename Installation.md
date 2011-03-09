@@ -2,51 +2,23 @@
 
 You will first need to install the Git version control system on your machine, in order to download the popHealth source code packages.  Instructions for installing Git on your system are available here http://git-scm.com/
 
-**MongoDB**
+**Mongo**
 
 popHealth requires the use of the MongoDB open source, document-based database.  To use popHealth, you will need to have installed MongoDB 1.6.* or higher prior to downloading the popHealth code.  Instructions for installing MongoDB are available here http://www.mongodb.org/downloads  You should also ensure the Mongo 'bin' directory is in your PATH.
 
-=== Ruby ===
+**Ruby 1.9.2**
 
-popHealth requires the use of the MongoDB open source, document-based database.  To install popHealth, you will need to install MongoDB 1.6.* or higher.  Instructions for installing MongoDB are available here http://www.mongodb.org/downloads  You should also ensure the Mongo 'bin' directory is in your PATH.
+popHealth requires the use of the Ruby 1.9.2 or higher programming language.  Instructions for installing Ruby are available here
 
-If you haven't already, installed ruby 1.9.2 and rails 3, install those via RVM
-	http://rvm.beginrescueend.com/rvm/install/
+**Rails 3**
 
-If you are using RVM, use Ruby 1.9.2 and Rails 3 for you console
-	rvm use --create 1.9.2@rails3
+popHealth requires the use of the Rails 3 framework to support the popHealth web application.  To install Instructions for installing Ruby are available here
 
-... or if you are using RVM, and want to default to Ruby 1.9.2 and Rails 3 by default:
-	rvm 1.9.2@rails3 --default
+Once you have installed all the dependancy utilities, you will need to install Bundler, the
 
-Install bundler http://gembundler.com/
-	gem install bundler
+gem install bundler
 
-Clone your QME repository from GitHub
-	git clone git@github.com:saulkravitz/quality-measure-engine.git
 
-Go into that directory
-	cd quality-measure-engine/
-
-Change to your 'develop' branch
-	git checkout develop
-
-Updating bundle
-	bundle update
-
-Setup remote repositories:
-	git remote add rob http://github.com/rmccready/quality-measure-engine.git
-       git remote add andy http://github.com/eedrummer/quality-measure-engine.git
-       git remote add marc http://github.com/hadleynet/quality-measure-engine.git
-       git remote add ruslan http://github.com/rnabioullin/quality-measure-engine.git
-       git remote add kacey http://github.com/koreal/quality-measure-engine.git
-
-Fetch and merge rob's code locally:
-	git fetch rob
-	git merge rob/develop
-
-Check status of local changes
-	git status
 
 Checkin changes to your local repository
 	git commit -a -m "Description of changes"
