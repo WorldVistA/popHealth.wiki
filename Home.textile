@@ -3,5 +3,5 @@ Welcome to the popHealth wiki!
 * [[Detailed Step-By-Step Instructions|Installation]]
 * [[Architecture]]
 * [[Quality Measure Definitions]]
-* [[Measure Calculation and Caching]]
+* [[C32 Importer]]
 * [[CCR Importer]]
