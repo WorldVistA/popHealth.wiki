@@ -90,11 +90,11 @@ Map-reduce has some important properties that make it suitable for large-scale c
 2. Reduce functions can be applied iteratively allowing the work of reducing the output of map functions to be split amongst a set of workers and easily combined by a coordinator using a final reduce function execution.
 The net result of (1) and (2) is that native input data can easily be sharded across a set of servers and a map-reduce calculation made across all shards with minimal coordination. Each shard can work in isolation and the results for each shard are easily combined.
 
-See the [[http://en.wikipedia.org/wiki/MapReduce|Map-Reduce Wikipedia article]] for more information on map-reduce.
-Measure Logic as a Map Function
+See the [[Map-Reduce Wikipedia article|http://en.wikipedia.org/wiki/MapReduce]] for more information on map-reduce.
+Measure Logic as a Map Function.  
 
 In popHealth each measure is expressed as a map function whose output indicates whether a particular patient met the population, denominator, numerator and exclusion criteria for that measure.
-popHealth is built on MongoDB, a document oriented database which has a native map-reduce capability based on JavaScript. Each measure is expressed as an anonymous JavaScript function template, a simple example is the [[https://github.com/pophealth/measures/blob/master/measures/0043_pneumonia|Pneumonia Vaccination measure]]
+popHealth is built on MongoDB, a document oriented database which has a native map-reduce capability based on JavaScript. Each measure is expressed as an anonymous JavaScript function template, a simple example is the [[Pneumonia Vaccination measure|https://github.com/pophealth/measures/blob/master/measures/0043_pneumonia]]
 
 popHealth also supplies a set of JavaScript library functions that ensure consistency of output and simplify working with the de-normalized patient data.  Function templates are converted into actual JavaScript functions at runtime by substituting a value for the effective date and inserting the popHealth-supplied library function definitions.
 Generic Reduce Function
