@@ -6,7 +6,7 @@ You will first need to install the Git version control system on your machine, i
 
 ##MongoDB
 
-popHealth requires the use of the MongoDB open source, document-based database.  To use popHealth, you will need to have installed MongoDB 1.6.* or higher prior to downloading the popHealth code.  Instructions for installing MongoDB are available [[here|http://www.mongodb.org/downloads]].  
+popHealth requires the use of the MongoDB open source, document-based database.  To use popHealth, you will need to have installed MongoDB 1.8.* or higher prior to downloading the popHealth code.  Instructions for installing MongoDB are available [[here|http://www.mongodb.org/downloads]].  
 
 As part of the setup process of MongoDB, you should also ensure the Mongo 'bin' directory is in your operating system's PATH environment variable.
 
