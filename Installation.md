@@ -21,6 +21,13 @@ Once you have installed all the dependency utilities, you will need to install B
 ```bash
 gem install bundler
 ```
+##Redis
+
+popHealth relies on Redis for background jobs via Resque.  To install Redis, please refer to:
+
+http://redis.io/download
+
+You can also find information on Redis at the Resque homepage. Resque is used by this project to calculate quality measures in background jobs. We also use resque-status. Please consult the resque-status instructions for working with the resque-web application if you would like to use it to monitor status.
 
 ##JRuby
 
