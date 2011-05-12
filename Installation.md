@@ -25,7 +25,7 @@ gem install bundler
 
 popHealth relies on Redis for background jobs via Resque.  To install Redis, please refer to:
 
-http://redis.io/download
+[[http://redis.io/download]]
 
 You can also find information on Redis at the Resque homepage. Resque is used by this project to calculate quality measures in background jobs. We also use resque-status. Please consult the resque-status instructions for working with the resque-web application if you would like to use it to monitor status.
 
@@ -38,6 +38,13 @@ popHealth has been tested with JRuby 1.5.6.
 #popHealth Software
 
 Once you have installed of the dependency utilities and libraries, you will be able to download and install the popHealth software source code.  There are two core modules which you will need to install to get popHealth up and running.  These are the quality measure definitions, and the popHealth web application.  An overview and installation instructions for installing these software modules is detailed below.
+
+##Running Resque Workers
+
+popHealth will kick off background jobs with Resque. For these jobs to to actually get performed, you need to be running resque workers. This can be done with the following:
+```bash
+QUEUE=* bundle exec rake resque:work
+```
 
 ##Quality Measure Definitions
 
