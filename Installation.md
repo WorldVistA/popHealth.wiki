@@ -126,7 +126,7 @@ Once you have updated your MongoDB database with test data, you will need to sta
 ```bash
 cd popHealth
 bundle install
-rails server
+bundle exec rails server
 ```
 
 When the popHealth web application startup scripts have finished, you should open up a web browser (FireFox 3.5 or higher, Internet Explorer IE 7 or higher, and Safari 4 or higher).  For more information about browser compatibility with the popHealth web application view the FAQ section on the popHealth website [[http://projectpophealth.org/faq.html#browsers]]
