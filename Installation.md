@@ -100,7 +100,7 @@ mongo
 Which should return the following result:
 
 ```bash
-MongoDB shell version: 1.6.5
+MongoDB shell version: 1.8.1
 connecting to: test
 > 
 ```
