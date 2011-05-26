@@ -10,7 +10,5 @@ Key to popHealth's value for providers and vendors include:
 * [[Detailed Step-By-Step Instructions|Installation]]
 * [[Architecture]]
 * [[Quality Measure Definitions]]
-* [[C32 Importer]]
-* [[CCR Importer]]
 
 !http://projectpophealth.org/images/provider_workflow.png(popHealth Concept of Operations)!
