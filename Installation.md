@@ -150,5 +150,3 @@ jruby lib/start_importer.rb
 Once the popHealth C32 importer user interface starts up, you should select a directory from the file menu where all of your C32 XML files have been exported.  Once you have selected this directory, all of the files in that directory will be displayed in the C32 importer user interface.  You can now select the "Play" button on the bottom of the user interface.  Each C32 record in the directory will be analyzed for compliance against the C32 standard, and uploaded to the popHealth database via a RESTful service on the web application.
 
 After all the C32 records have been uploaded to the popHealth database, you should be able to view the web application by starting up a browser and visiting [[http://127.0.0.1:3000]]. 
-
-##Populating CCR Records
