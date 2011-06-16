@@ -78,7 +78,7 @@ If you intend on making any contributions to the popHealth project, you will be 
 There is a separate utility package that allows users to inspect, analyze and upload C32 records to the popHealth system.  This package is optional, and currently only needed for users who want to work with C32 records.  To download this repository, issue the following command:
 
 ```bash
-git://github.com/pophealth/pilot-toolkit.git
+git clone git://github.com/pophealth/pilot-toolkit.git
 ```
 
 #Testing and Startup
