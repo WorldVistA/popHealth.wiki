@@ -139,6 +139,7 @@ To download this code, issue the following command:
 
 ```bash
 git clone git://github.com/pophealth/pilot-toolkit.git
+```
 
 This component of the project needs to be run using [[JRuby|http://jruby.org/]]. This allows for easy XML schema validation and running XSLT on any platform. This project also uses and distributes .jar files for working with XML via [[Saxon|http://saxon.sourceforge.net/]]. To make sure that you can run the code correctly, you must set a CLASSPATH environment variable to ensure that Saxon is loaded into the execution environment. This can be done by issuing the following command:
 
