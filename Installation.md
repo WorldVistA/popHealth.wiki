@@ -1,6 +1,6 @@
 # Installing PopHealth from Code
 
-## Dependancies
+## Dependencies
 
 ### Git
 
@@ -36,11 +36,11 @@ popHealth relies on Redis for background jobs via Resque.  To install Redis, ple
 
 You can also find information on Redis at the Resque homepage. Resque is used by this project to calculate quality measures in background jobs. We also use resque-status. Please consult the resque-status instructions for working with the resque-web application if you would like to use it to monitor status.
 
-##Installing popHealth
+###Installing popHealth
 
 Once you have installed of the dependency utilities and libraries, you will be able to download and install the popHealth software source code.  At a minimum, there are two core modules which you will need to install to get popHealth up and running.  These are the quality measure definitions, and the popHealth web application.  An overview and installation instructions for installing these software modules is detailed below.
 
-##popHealth Quality Measure Definitions
+###popHealth Quality Measure Definitions
 
 All of the popHealth Quality Measure Definitions are defined in a separate repository.  To begin the process of downloading and installing popHealth, you should first download the measure definitions from the associated measures repository.
 
