@@ -65,13 +65,11 @@ git clone git://github.com/pophealth/popHealth.git
 ```
 If you intend on making any contributions to the popHealth project, you will be required to use a fork of the popHealth Git repository.  To do this, you will need to create an account on GitHub, and create a fork of the popHealth repository.  Instructions for creating a GitHub account are available [[here|http://help.github.com/]].  Once you have created a GitHub account, you will be able to create a fork of of the popHealth repository off of the repository website [[here|https://github.com/pophealth/popHealth]]
 
-```
-
 #Testing and Startup
 
 ##MongoDB
 
-You will need to ensure that your MongoDB database is running on your system.  To startup the MongoDB daemon, assuming you have setup your PATH environment variable correctly, you should be able to run the following command from your console:
+You will need to ensure that your MongoDB database is running on your system.  To startup the MongoDB daemon, assuming you have setup your PATH environment variable correctly to include the MongoDB bin directory, you should be able to run the following command from your console:
 
 ```bash
 mongod
@@ -82,7 +80,6 @@ To verify that your instance of MongoDB is working, you should be able to open u
 ```bash
 mongo
 ```
-
 Which should return the following result:
 
 ```bash
