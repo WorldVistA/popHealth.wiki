@@ -40,7 +40,7 @@ You can also find information on Redis at the Resque homepage. Resque is used by
 
 Once you have installed of the dependency utilities and libraries, you will be able to download and install the popHealth software source code.  At a minimum, there are two core modules which you will need to install to get popHealth up and running.  These are the quality measure definitions, and the popHealth web application.  An overview and installation instructions for installing these software modules is detailed below.
 
-###popHealth Quality Measure Definitions
+####popHealth Quality Measure Definitions
 
 All of the popHealth Quality Measure Definitions are defined in a separate repository.  To begin the process of downloading and installing popHealth, you should first download the measure definitions from the associated measures repository.
 
@@ -56,7 +56,7 @@ Additionally, you should ensure that all of the latest dependencies for the meas
 cd measures
 bundle install
 ```
-###popHealth Web Application
+####popHealth Web Application
 
 Once you have installed the Quality Measure Definitions, you will need to install the popHealth application to view an report your results from popHealth.  To begin the process of downloading and installing popHealth, you should first download the measure definitions from the associated measures repository.
 
