@@ -100,7 +100,7 @@ redis-server
 
 popHealth will kick off background jobs with Resque. For these jobs to to actually get performed, you need to be running resque workers. This can be done with the following run from the measures directory:
 ```bash
-cd measures
+cd popHealth
 QUEUE=* bundle exec rake resque:work
 ```
 
