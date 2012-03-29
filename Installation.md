@@ -153,3 +153,13 @@ jruby lib/start_importer.rb
 Once the popHealth C32 importer user interface starts up, you should select a directory from the file menu where all of your C32 XML files have been exported.  Once you have selected this directory, all of the files in that directory will be displayed in the C32 importer user interface.  You can now select the "Import" button on the bottom of the user interface.  Each C32 record in the directory will be analyzed for compliance against the C32 standard, and uploaded to the popHealth database via a RESTful service on the web application.
 
 After all the C32 records have been uploaded to the popHealth database, you should be able to view the web application by starting up a browser and visiting [[http://127.0.0.1:3000]].  This assumes that you have not altered the web application with the introduction of https, or changed the port number, or performed any additional administrative configuration tasks that would be expected for deploying popHealth in a production setting.
+
+###Removing and re-setting popHealth patient records
+
+If you need to remove and re-set the patient records that have been represented via the C32 or CCR XML format, issue the following commands from your 'measures' repository:
+
+```bash
+rvm use 1.9.2
+export DB_NAME=pophealth-development
+bundle exec rake mongo:drop_records
+```
