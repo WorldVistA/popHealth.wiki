@@ -3,11 +3,11 @@ popHealth uses the Object IDs of either a section or entry element to determine 
 ## Data Elements
 _Section OID:_ Identifies the data of a certain type. The OID can be found in the root attribute of a templateID element that is a child of the section element.
 
-_Entry Element:_ The path that represents a discrete entry. A backslash indicates a descendent. If a section OID is present, the entry must be inside that section as described above. This element should contain the effectiveTime element required for calculation.
+_Entry Element:_ The path that represents a discrete entry. A slash indicates a descendent. If a section OID is present, the entry must be inside that section as described above. This element should contain the effectiveTime element required for calculation.
 
 _Element OID:_ The element OID identifies an entry as containing data of a certain type. The OID can be found in the root attribute of a templateID element that is a child of the entry element.
 
-_Code Element:_ The name of the element containing the coded value required for calculation. The path is relative to the Entry Element path. A backslash indicates a descendent. The code element MUST contain a codeSystem attribute with an OID for the appropriate code system. The actual coded value is in an attribute called code.
+_Code Element:_ The name of the element containing the coded value required for calculation. The path is relative to the Entry Element path. A slash indicates a descendent. The code element MUST contain a codeSystem attribute with an OID for the appropriate code system. The actual coded value is in an attribute called code.
 
 ##Sections
 
