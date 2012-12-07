@@ -43,10 +43,24 @@ bundle install
 ```
 
 
-### Import the measure bundle
+### Import the Measure bundle
 
 You will need an NLM account in order to load value sets from the VSAC service and download the measure bundle.
 
 Register for an account at: https://uts.nlm.nih.gov/home.html. . Once you have the bundle and the account you can run the following commands to load the bundle.
 
-(Install measure bundle and Value sets)
+```
+curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-latest.zip -o ../bundle-latest.zip
+bundle exec rake bundle:import[/path/to/bundle.zip,'ep',true]
+bundle exec rake pophealth:download_value_sets[NLM_USERNAME,NLM_PASSWORD]
+```
+
+This will also install 37 test patients.
+
+### Start popHealth
+
+```
+bundle exec rails s
+bundle exec rake jobs:work
+```
+
