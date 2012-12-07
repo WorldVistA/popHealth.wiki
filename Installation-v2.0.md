@@ -1,6 +1,6 @@
 # Installing PopHealth from Code
 
-## Dependencies
+## Dependencies (pre install)
 
 ### Git
 
@@ -63,4 +63,8 @@ This will also install 37 test patients.
 bundle exec rails s
 bundle exec rake jobs:work
 ```
+
+Point your browser to http://localhost:3000
+
+If you see a login page, you've successfully installed popHealth!
 
