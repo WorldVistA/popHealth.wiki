@@ -33,6 +33,16 @@ git clone git://github.com/pophealth/popHealth.git
 ```
 If you intend on making any contributions to the popHealth project, you will be required to use a fork of the popHealth Git repository.  To do this, you will need to create an account on GitHub, and create a fork of the popHealth repository.  Instructions for creating a GitHub account are available [[here|http://help.github.com/]].  Once you have created a GitHub account, you will be able to create a fork of of the popHealth repository off of the repository website [[here|https://github.com/pophealth/popHealth]]
 
+##Test popHealth Web Application
+
+Once the clone process has completed, you will need to install the popHealth Dependencies.
+
+```bash
+cd popHealth
+bundle install
+```
+
+
 ### Import the measure bundle
 
 You will need an NLM account in order to load value sets from the VSAC service and download the measure bundle.
