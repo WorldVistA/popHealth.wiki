@@ -26,14 +26,13 @@ popHealth requires the use of the MongoDB open source, document-based database. 
 
 #### popHealth Web Application
 
-Once you have installed the Quality Measure Definitions, you will need to install the popHealth application to view an report your results from popHealth.  To begin the process of downloading and installing popHealth, you should first download the measure definitions from the associated measures repository.
+If you intend on making any contributions to the popHealth project, you will be required to use a fork of the popHealth Git repository.  To do this, you will need to create an account on GitHub, and create a fork of the popHealth repository.  Instructions for creating a GitHub account are available [[here|http://help.github.com/]].  Once you have created a GitHub account, you will be able to create a fork of of the popHealth repository off of the repository website [[here|https://github.com/pophealth/popHealth]]. If you have created your own fork, replace the clone url below with your own.
 
 ```bash
 git clone git://github.com/pophealth/popHealth.git
 git branch develop origin/develop
 git checkout develop
 ```
-If you intend on making any contributions to the popHealth project, you will be required to use a fork of the popHealth Git repository.  To do this, you will need to create an account on GitHub, and create a fork of the popHealth repository.  Instructions for creating a GitHub account are available [[here|http://help.github.com/]].  Once you have created a GitHub account, you will be able to create a fork of of the popHealth repository off of the repository website [[here|https://github.com/pophealth/popHealth]]
 
 Once the clone process has completed, you will need to install the popHealth Dependencies.
 
