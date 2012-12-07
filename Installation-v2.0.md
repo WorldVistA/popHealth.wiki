@@ -22,7 +22,7 @@ gem install bundler
 
 popHealth requires the use of the MongoDB open source, document-based database.  To use popHealth, you will need to have installed MongoDB 2.2.0 or higher prior to downloading the popHealth code.  Instructions for installing MongoDB are available [[here|http://www.mongodb.org/downloads]].  As part of the setup process of MongoDB, you should also ensure the Mongo 'bin' directory is in your operating system's PATH environment variable.
 
-## Application
+## Install Application
 
 #### popHealth Web Application
 
@@ -32,8 +32,6 @@ Once you have installed the Quality Measure Definitions, you will need to instal
 git clone git://github.com/pophealth/popHealth.git
 ```
 If you intend on making any contributions to the popHealth project, you will be required to use a fork of the popHealth Git repository.  To do this, you will need to create an account on GitHub, and create a fork of the popHealth repository.  Instructions for creating a GitHub account are available [[here|http://help.github.com/]].  Once you have created a GitHub account, you will be able to create a fork of of the popHealth repository off of the repository website [[here|https://github.com/pophealth/popHealth]]
-
-## Install Libary Dependencies
 
 Once the clone process has completed, you will need to install the popHealth Dependencies.
 
