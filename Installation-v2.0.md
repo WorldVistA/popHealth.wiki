@@ -1,5 +1,7 @@
 # Installing PopHealth from Code
 
+These instructions have only been tested for Ubuntu version 1204 LTS.
+
 ## Dependencies
 
 ### Git
@@ -66,4 +68,3 @@ bundle exec rake jobs:work
 Point your browser to http://localhost:3000
 
 If you see a login page, you've successfully installed popHealth!
-
