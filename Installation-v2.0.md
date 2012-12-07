@@ -1,6 +1,6 @@
 # Installing PopHealth from Code
 
-## Dependencies (pre install)
+## Dependencies
 
 ### Git
 
@@ -43,7 +43,7 @@ bundle install
 ```
 
 
-### Import the Measure bundle
+### popHealth Setup
 
 You will need an NLM account in order to load value sets from the VSAC service and download the measure bundle.
 
