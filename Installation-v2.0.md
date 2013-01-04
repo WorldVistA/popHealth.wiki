@@ -52,7 +52,7 @@ Register for an account at: https://uts.nlm.nih.gov/home.html. . Once you have t
 
 ```
 curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-latest.zip -o ../bundle-latest.zip
-bundle exec rake bundle:import[/path/to/bundle.zip,'ep',true]
+bundle exec rake bundle:import[/path/to/bundle.zip,true,'ep']
 bundle exec rake pophealth:download_value_sets[NLM_USERNAME,NLM_PASSWORD]
 ```
 
