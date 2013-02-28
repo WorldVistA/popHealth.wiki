@@ -1,11 +1,5 @@
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
 
-Once connected to the VM you need to install the Stage 2 Meaningful Use value sets and measures.  This can be done by running the following command once logged in.
-
-    sudo /home/ubuntu/install_cypress.sh -­‐import -­‐nlm_user <user> -­‐nlm_passwd "<pass>"
-
-The NLM username and password are those you registered with NLM.  Replace the "user" and "pass" sections above with your NLM username and password.  The password you are prompted for when you run the command is the VM password you logged in with (CypressPwd).  
-
 ## Software Source Code
 
 **Update:** A script that automates the complete installation of popHealtj once a basic Ubuntu install is complete can be downloaded at: https://raw.github.com/pophealth/popHealth/master/contrib/install_pophealth.sh  Keep reading until you get to the middle of Step 1, and this written guide will tell you where you can allow the script to carry on.
@@ -20,6 +14,7 @@ The installation will require the installation of the following components
   7. Measure definitions and value sets
   8. Configure Startup Processes
   9. Configure Passenger / Apache
+  10. Precompile assets
 
 1. Installing Ubuntu
 -------------------------------------------
@@ -194,7 +189,7 @@ Once you have the bundle and the account you can run the following commands to l
 8. Configure Startup Processes
 -------------------------------------------
 
-Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the cypress user:
+Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the popHealth user:
 
     cd ~
     echo -e '#!/bin/bash\ncd /home/pophealth/popHealth\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production\n' > start_delayed_job.sh
@@ -248,6 +243,13 @@ Restart apache:
 Exit the root shell:
 
     exit
+
+10. Precompile Assets
+---------------------
+popHealth requires that CSS and image files be placed into the appropriate location before usage. To do so, open a shell as the pophealth user:
+
+    cd popHealth
+    bundle exec rake assets:precompile
 
 To open the popHealth web app you'll need the server IP address from step 1.  The server IP address was found
 from the ifconfig command.  Open a web browser and enter
