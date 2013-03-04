@@ -12,9 +12,10 @@ The installation will require the installation of the following components
   5. MongoDB
   6. popHealth Source Code
   7. Measure definitions and value sets
-  8. Configure Startup Processes
-  9. Configure Passenger / Apache
-  10. Precompile assets
+  8. Seed the database
+  9. Configure Startup Processes
+  10. Configure Passenger / Apache
+  11. Precompile assets
 
 1. Installing Ubuntu
 -------------------------------------------
@@ -185,8 +186,16 @@ Once you have the bundle and the account you can run the following commands to l
 
     cd /home/pophealth/popHealth
     bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip] RAILS_ENV=production
-    
-8. Configure Startup Processes
+
+8. Seed the database
+-------------------------------------------
+
+The popHealth database requires some look up data for things like race and ethnicity codes be available. To set this up, run the following commands:
+
+    cd /home/pophealth/popHealth
+    bundle exec rake db:seed RAILS_ENV=production
+
+9. Configure Startup Processes
 -------------------------------------------
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the popHealth user:
@@ -200,7 +209,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
     sudo start delayed_worker
     exit
 
-9. Configure Passenger / Apache
+10. Configure Passenger / Apache
 -------------------------------------------
 
 Install apache and passenger with the following commands:
@@ -244,7 +253,7 @@ Exit the root shell:
 
     exit
 
-10. Precompile Assets
+11. Precompile Assets
 ---------------------
 popHealth requires that CSS and image files be placed into the appropriate location before usage. To do so, open a shell as the pophealth user:
 
