@@ -2,21 +2,6 @@ You will need an NLM VSAC account to download value set definitions and finalize
 
 ## Software Source Code
 
-**Update:** A script that automates the complete installation of popHealtj once a basic Ubuntu install is complete can be downloaded at: https://raw.github.com/pophealth/popHealth/master/contrib/install_pophealth.sh  Keep reading until you get to the middle of Step 1, and this written guide will tell you where you can allow the script to carry on.
-
-The installation will require the installation of the following components
-  1. Ubuntu (these instructions are for Ubuntu version 12.04 LTS)
-  2. Configure Proxy Settings
-  3. Git
-  4. RVM and Ruby 1.9.3
-  5. MongoDB
-  6. popHealth Source Code
-  7. Measure definitions and value sets
-  8. Seed the database
-  9. Configure Startup Processes
-  10. Configure Passenger / Apache
-  11. Precompile assets
-
 1. Installing Ubuntu
 -------------------------------------------
 
