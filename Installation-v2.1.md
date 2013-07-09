@@ -98,7 +98,7 @@ Set ruby version 1.9.3 to be the default version:
 
     rvm --default 1.9.3-p385
 
-Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the Cypress source code:
+Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
     gem install bundler -v '1.3.0'
 
@@ -143,7 +143,7 @@ Type 'exit' to exit the mongo shell
     sudo usermod -G sudo pophealth
     sudo su - pophealth
 
-**Getting the Cypress code**
+**Getting the popHealth code**
 
     git clone https://github.com/pophealth/popHealth.git
     cd popHealth
@@ -156,7 +156,7 @@ Type 'exit' to exit the mongo shell
 
 popHealth releases measure bundles that contain the measure artifacts that are needed to begin the measure calculation process:
 
-In addition to the measure bundle, the value sets need to be loaded into Cypress from the NLM VSAC Service. _You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
+In addition to the measure bundle, the value sets need to be loaded into popHealth from the NLM VSAC Service. You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
 **Run the following command to download the measure bundle**
@@ -186,8 +186,8 @@ Configure delayed job to start up on server startup.  At this point, you should 
     cd ~
     echo -e '#!/bin/bash\ncd /home/pophealth/popHealth\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production\n' > start_delayed_job.sh
     chmod +x start_delayed_job.sh
-    
-    echo -e 'start on started mongodb\nstop on stopping mongodb\n\nscript\nexec sudo -u cypress /home/pophealth/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
+
+    echo -e 'start on started mongodb\nstop on stopping mongodb\n\nscript\nexec sudo -u popHealth /home/pophealth/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
     sudo mv /tmp/delayed_worker.conf /etc/init/delayed_worker.conf
     sudo start delayed_worker
     exit
@@ -216,17 +216,17 @@ The following set of commands will do those edits for you.  Update the site con
     echo -e '<VirtualHost *:80>\n   DocumentRoot /home/pophealth/popHealth/public\n   <Directory /home/pophealth/popHealth/public>\n      AllowOverride all\n      Options -MultiViews\n   </Directory>\n</VirtualHost>\n' > /tmp/default
     mv /tmp/default /etc/apache2/sites-available/pophealth
 
-Make the default apache site be the cypress provided content:
+Make the default apache site be the popHealth provided content:
 
     rm /etc/apache2/sites-enabled/000-default
-    ln -s ../sites-available/cypress /etc/apache2/sites-enabled/000-default
+    ln -s ../sites-available/pophealth /etc/apache2/sites-enabled/000-default
 
 Update the apache configuration with the following commands:
 
     echo 'LoadModule passenger_module /usr/local/rvm/gems/ruby-1.9.3-p286/gems/passenger-3.0.18/ext/apache2/mod_passenger.so' > /etc/apache2/mods-available/pophealth.conf
     echo 'PassengerRoot /usr/local/rvm/gems/ruby-1.9.3-p286/gems/passenger-3.0.18' >> /etc/apache2/mods-available/pophealth.conf
     echo 'PassengerRuby /usr/local/rvm/wrappers/ruby-1.9.3-p286/ruby' >> /etc/apache2/mods-available/pophealth.conf
-    ln -s ../mods-available/cypress.conf /etc/apache2/mods-enabled/pophealth.conf
+    ln -s ../mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
 
 Restart apache:
 
