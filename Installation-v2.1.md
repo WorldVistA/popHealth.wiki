@@ -72,7 +72,7 @@ Git is a source control system.  It will be used later to download the popHealt
 4. Installing RVM and Ruby 1.9.3
 -------------------------------------------
 
-RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the Cypress application.
+RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the popHealth application.
 
 First we will need to install some dependencies:
 
