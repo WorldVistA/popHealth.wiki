@@ -65,7 +65,7 @@ Set proper permissions on the new file:
 3. Installing Git
 -------------------------------------------
 
-Git is a source control system.  It will be used later to download the Cypress source code.
+Git is a source control system.  It will be used later to download the popHealth source code.
 
     sudo apt-get install git-core
 
