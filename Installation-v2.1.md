@@ -161,7 +161,7 @@ https://uts.nlm.nih.gov/home.html
 
 **Run the following command to download the measure bundle**
 
-    sudo su - popHealth
+    sudo su - pophealth
     cd /home/pophealth/popHealth
     curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-latest.zip -o ../bundle-latest.zip 
 
@@ -219,7 +219,7 @@ The following set of commands will do those edits for you.  Update the site con
 Make the default apache site be the popHealth provided content:
 
     rm /etc/apache2/sites-enabled/000-default
-    ln -s ../sites-available/pophealth /etc/apache2/sites-enabled/000-default
+    ln -s /etc/apache2/sites-available/pophealth /etc/apache2/sites-enabled/000-default
 
 Update the apache configuration with the following commands:
 
