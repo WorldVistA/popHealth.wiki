@@ -161,11 +161,13 @@ https://uts.nlm.nih.gov/home.html
 
 **Run the following command to download the measure bundle**
 
+Note that the NLM username/password must be entered as part of the third command below:
+
     sudo su - pophealth
     cd /home/pophealth/popHealth
     curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-latest.zip -o ../bundle-latest.zip 
 
-Once you have the bundle and the account you can run the following commands to load the bundle.  Note that the NLM username/password must be entered as part of the third command below:
+Once you have the bundle and the account you can run the following commands to load the bundle.
 
     cd /home/pophealth/popHealth
     bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip] RAILS_ENV=production
