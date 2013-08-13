@@ -228,7 +228,7 @@ Update the apache configuration with the following commands:
     echo 'LoadModule passenger_module /usr/local/rvm/gems/ruby-1.9.3-p385/gems/passenger-3.0.18/ext/apache2/mod_passenger.so' > /etc/apache2/mods-available/pophealth.conf
     echo 'PassengerRoot /usr/local/rvm/gems/ruby-1.9.3-p385/gems/passenger-3.0.18' >> /etc/apache2/mods-available/pophealth.conf
     echo 'PassengerRuby /usr/local/rvm/wrappers/ruby-1.9.3-p385/ruby' >> /etc/apache2/mods-available/pophealth.conf
-    ln -s ../mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
+    ln -s /etc/apache2/mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
 
 Restart apache:
 
