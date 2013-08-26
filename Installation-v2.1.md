@@ -1,6 +1,6 @@
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
 
-1. Installing Ubuntu
+# 1. Installing Ubuntu
 -------------------------------------------
 
 The ISO for ubuntu 12.04 LTS can be downloaded from the following URL:
@@ -36,7 +36,7 @@ Once SSH is installed, you can determine the IP address of the machine using the
 
 In the output of this command, look under the block labelled eth0, you should find an IP address after the label **inet addr:**.
 
-2. Configure Proxy Settings
+# 2. Configure Proxy Settings
 -------------------------------------------
 
 This step is only required if the server you are installing popHealth onto needs to go through an HTTP proxy server to reach the internet.  These steps will ensure that the appropriate proxy settings are in place for every user that logs into the system.
@@ -62,14 +62,14 @@ Set proper permissions on the new file:
 
     sudo chmod 0440 /etc/sudoers.d/http_proxy
 
-3. Installing Git
+# 3. Installing Git
 -------------------------------------------
 
 Git is a source control system.  It will be used later to download the popHealth source code.
 
     sudo apt-get install git-core
 
-4. Installing RVM and Ruby 1.9.3
+# 4. Installing RVM and Ruby 1.9.3
 -------------------------------------------
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the popHealth application.
@@ -111,7 +111,7 @@ setup rvm for the admin user:
     rvm use 1.9.3-p385
     rvm --default 1.9.3-p385
 
-5. Installing MongoDB
+# 5. Installing MongoDB
 -------------------------------------------
 
 MongoDB is the database used by popHealth.  To install MongoDB run the commands:
@@ -134,7 +134,7 @@ Type 'exit' to exit the mongo shell
 
     exit
 
-6. popHealth Source Code
+# 6. popHealth Source Code
 -------------------------------------------
 
 **add pophealth user (only if you did not create the VM with a popHealth user, i.e., when using EC2)**
@@ -151,7 +151,7 @@ Type 'exit' to exit the mongo shell
     bundle install
     exit
 
-7. Import the measure bundle
+# 7. Import the measure bundle
 -------------------------------------------
 
 popHealth releases measure bundles that contain the measure artifacts that are needed to begin the measure calculation process:
@@ -172,7 +172,7 @@ Once you have the bundle and the account you can run the following commands to l
     cd /home/pophealth/popHealth
     bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip] RAILS_ENV=production
 
-8. Seed the database
+# 8. Seed the database
 -------------------------------------------
 
 The popHealth database requires some look up data for things like race and ethnicity codes be available. To set this up, run the following commands:
@@ -180,7 +180,7 @@ The popHealth database requires some look up data for things like race and ethni
     cd /home/pophealth/popHealth
     bundle exec rake db:seed RAILS_ENV=production
 
-9. Configure Startup Processes
+# 9. Configure Startup Processes
 -------------------------------------------
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the popHealth user:
@@ -194,7 +194,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
     sudo start delayed_worker
     exit
 
-10. Configure Passenger / Apache
+# 10. Configure Passenger / Apache
 -------------------------------------------
 
 Install apache and passenger with the following commands:
@@ -238,7 +238,7 @@ Exit the root shell:
 
     exit
 
-11. Precompile Assets
+# 11. Precompile Assets
 ---------------------
 popHealth requires that CSS and image files be placed into the appropriate location before usage.
 
