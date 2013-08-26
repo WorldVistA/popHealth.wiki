@@ -240,8 +240,15 @@ Exit the root shell:
 
 11. Precompile Assets
 ---------------------
-popHealth requires that CSS and image files be placed into the appropriate location before usage. To do so, open a shell as the pophealth user:
+popHealth requires that CSS and image files be placed into the appropriate location before usage.
 
+To do so, first open config/environments/production.rb and find the line
+    config.assets.digest = true
+    config.assets.precompile << '*.scss' # and add this line
+
+Then edit open a shell as the pophealth user:
+
+    
     cd popHealth
     bundle exec rake assets:precompile
 
