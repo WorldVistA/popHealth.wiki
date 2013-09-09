@@ -22,10 +22,6 @@ Once Ubuntu has been installed you need to update the Apt packages.  Apt is a s
     sudo apt-get upgrade
     sudo shutdown -r now
 
-At this point, you have a choice.  You can either continue following this written guide to manually install the popHealth application, or you can download a script that does everything in this guide for you.  The script is available at:
-https://raw.github.com/pophealth/popHealth/master/contrib/install_pophealth.sh
-The script needs to be run as root, _sudo ./install_pophealth.sh_ will work.  Passing a parameter of **--help** will display all the options the script supports.
-
 Now on with the manual install process. You will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
 
     sudo apt-get install openssh-server
