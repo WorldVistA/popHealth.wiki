@@ -84,6 +84,10 @@ We will install these dependencies using an admin console. The admin console ca
 
     sudo -i
 
+Next we want to set the autolibs flag in rvm
+   
+    rvm autolibs enable
+
 Next we want to install Ruby 1.9.3 using RVM
 
     rvm install 1.9.3-p385
@@ -103,7 +107,8 @@ Close the admin console by running:
     exit
 
 setup rvm for the admin user:
-
+    
+    source /etc/profile.d/rvm.sh
     rvm use 1.9.3-p385
     rvm --default 1.9.3-p385
 
