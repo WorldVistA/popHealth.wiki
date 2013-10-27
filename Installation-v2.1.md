@@ -251,6 +251,10 @@ and after it add the following line
  
     config.assets.precompile << '*.scss'
 
+You need to install node.js:
+
+    sudo apt-get install nodejs
+
 Then open a shell as the pophealth user:
    
     cd popHealth
