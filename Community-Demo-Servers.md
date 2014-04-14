@@ -1,3 +1,5 @@
+For question regarding any of the demo servers, please send an email to the point of contact for the maintaining organization. 
+
 | Description | Demo Server | Maintaining Organization |
 |---|---|---|
 | **Version 2.2**<br/><br/>**Repository Link:** https://github.com/pophealth/popHealth<br/>**Dataset:** 500 randomly generated patients, 50 randomly generated providers <br/>**Last Updated:** Mar 5th, 2014 | http://pophealth.ehealthconnecticut.com:5000| eHealthConnecticut<br/>ssiddqui@smcpartners.com |
