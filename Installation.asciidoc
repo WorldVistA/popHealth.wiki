@@ -175,7 +175,7 @@ Note that the NLM username/password must be entered as part of the third command
 Once you have the bundle and the account you can run the following commands to load the bundle.
 
     cd /home/pophealth/popHealth
-    bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip] RAILS_ENV=production
+    bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip,,,,,true] RAILS_ENV=production
 
 # 8. Seed the database
 -------------------------------------------
