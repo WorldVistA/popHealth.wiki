@@ -27,7 +27,8 @@ Provider (simplified JSON):
             "extension" : "10",
         }
     ]
-}````
+}
+````
 
 Provider Association Functionality
 ---
