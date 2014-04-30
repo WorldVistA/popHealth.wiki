@@ -36,3 +36,12 @@ popHealth will initially try to match a patient to a provider based on the `npi`
 In order to match a patient to a provider, we use the `<assignedEntity>` element in the QRDA Category I document. This element contains one or more `<id>` elements, each representing a `cda_identifier` with `root` and `extension` attributes.
 
 The `cda_identifiers` for the patient are then matched against the `cda_identifiers` that were derived from the OPML when we imported our providers. The `ProviderPerformances` are then created for the patient, with the `provider_id` from the match, and the `start_date` and `end_date` provided in the QRDA Category I document.
+
+### When providers are missing
+
+popHealth has the notion of an "orphan" provider. This is the provider to which patients will be assigned when a mapping to a provider can not be determined. There are two cases where this can happen:
+
+* The QRDA Category I document does not contain any providers
+* Providers listed in the QRDA Category I document are not in the popHealth database. popHealth will not create providers in its database from information in a QRDA Category I
+
+The orphan provider will be a child of the root provider for the application.
