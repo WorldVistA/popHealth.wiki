@@ -1,6 +1,3 @@
-Provider Structure and Import Functionality
-=====
-
 Provider Structure
 ---
 Providers in popHealth are now defined as a tree structure, allowing for the calculation, examination, and reporting of CQM results in a hierarchical manner.
