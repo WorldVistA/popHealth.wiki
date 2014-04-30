@@ -45,3 +45,7 @@ popHealth has the notion of an "orphan" provider. This is the provider to which 
 * Providers listed in the QRDA Category I document are not in the popHealth database. popHealth will not create providers in its database from information in a QRDA Category I
 
 The orphan provider will be a child of the root provider for the application.
+
+## Example
+
+Example OPML and QRDA Cat I snippet can be found in [this gist](https://gist.github.com/eedrummer/90df8e3def3b4870ff08).
