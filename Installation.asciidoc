@@ -1,9 +1,11 @@
-These instructions are for installing the most up to date version of the popHealth application. They are based off of installing from the current master branch of repository which is a work in progress until it is tagged.
+These instructions are for installing a development environment for the most up to date version of the popHealth application. They are based off of installing from the current master branch of repository which is a work in progress until it is tagged. 
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
 
+Furthermore, these instructions are written under the assumption that system user that the commands are being run as has the username pophealth and that the pophealth user has sudo access on the system in question and the application is being installed in the users home directory.  This is not a requirement and any user that has sudo access should be able to install pophealth.  You will just need to adjust the directory paths in the commands below appropriately. 
+ 
 # 1. Installing Ubuntu
--------------------------------------------
+
 
 The ISO for ubuntu 12.04 LTS can be downloaded from the following URL:
 http://releases.ubuntu.com/precise/
@@ -24,18 +26,8 @@ Once Ubuntu has been installed you need to update the Apt packages.  Apt is a s
     sudo apt-get upgrade
     sudo shutdown -r now
 
-Now on with the manual install process. You will likely want to install an SSH server.  This will allow you to connect remotely to the machine.
-
-    sudo apt-get install openssh-server
-
-Once SSH is installed, you can determine the IP address of the machine using the command
-
-    ifconfig
-
-In the output of this command, look under the block labelled eth0, you should find an IP address after the label **inet addr:**.
 
 # 2. Configure Proxy Settings
--------------------------------------------
 
 This step is only required if the server you are installing popHealth onto needs to go through an HTTP proxy server to reach the internet.  These steps will ensure that the appropriate proxy settings are in place for every user that logs into the system.
 
@@ -61,14 +53,12 @@ Set proper permissions on the new file:
     sudo chmod 0440 /etc/sudoers.d/http_proxy
 
 # 3. Installing Git
--------------------------------------------
 
 Git is a source control system.  It will be used later to download the popHealth source code.
 
     sudo apt-get install git-core
 
 # 4. Installing RVM and Ruby 2.1.1
--------------------------------------------
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the popHealth application.
 
@@ -114,8 +104,8 @@ setup rvm for the admin user:
     rvm use 2.1.1
     rvm --default 2.1.1
 
+
 # 5. Installing MongoDB
--------------------------------------------
 
 MongoDB is the database used by popHealth.  To install MongoDB run the commands:
 
@@ -137,27 +127,20 @@ Type 'exit' to exit the mongo shell
 
     exit
 
-# 6. popHealth Source Code
--------------------------------------------
 
-**add pophealth user (only if you did not create the VM with a popHealth user, i.e., when using EC2)**
 
-    sudo adduser pophealth
-    sudo usermod -G sudo pophealth
-    sudo su - pophealth
+# 6. PopHealth Source Code
 
-**Getting the popHealth code**
+Downloading the pophealth source code from github.
 
-    wget https://github.com/pophealth/popHealth/archive/master.zip
-    unzip  master.zip
-    mv popHealth-master popHealth
+    git clone https://github.com/pophealth/popHealth.git
     cd popHealth
-    
     bundle install
     exit
 
+
 # 7. Import the measure bundle
--------------------------------------------
+
 
 popHealth releases measure bundles that contain the measure artifacts that are needed to begin the measure calculation process:
 
@@ -167,106 +150,47 @@ https://uts.nlm.nih.gov/home.html
 **Run the following command to download the measure bundle**
 
 Note that the NLM username/password must be entered as part of the third command below:
-
-    sudo su - pophealth
-    cd /home/pophealth/popHealth
+    
     curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-latest.zip -o ../bundle-latest.zip 
 
 Once you have the bundle and the account you can run the following commands to load the bundle.
 
-    cd /home/pophealth/popHealth
-    bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip,false,false,nil,true,true] RAILS_ENV=production
+    bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip,false,false,'*',true,true] 
+
 
 # 8. Seed the database
--------------------------------------------
 
 The popHealth database requires some look up data for things like race and ethnicity codes be available. To set this up, run the following commands:
 
-    cd /home/pophealth/popHealth
-    bundle exec rake db:seed RAILS_ENV=production
+    bundle exec rake db:seed 
 
-# 9. Configure Startup Processes
--------------------------------------------
+# 9. Starting the background processes
 
-Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the popHealth user:
+Certain tasks such as calculating measures and importer records are handled via a set of job queues and background worker processes that must be running in order for the application to function correctly.  The tasks are placed into one of three different queues, calculation, rollup, or import.  The simplest means to run these tasks is to use a single worker that will execute all of the jobs as they are added to the queue. This can be done by executing the following command.
 
-    cd ~
-    echo -e '#!/bin/bash\ncd /home/pophealth/popHealth\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production\n' > start_delayed_job.sh
-    chmod +x start_delayed_job.sh
+    bundle exec rake jobs:work
 
-    echo -e 'start on started mongodb\nstop on stopping mongodb\n\nscript\nexec sudo -u pophealth /home/pophealth/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
-    sudo mv /tmp/delayed_worker.conf /etc/init/delayed_worker.conf
-    sudo start delayed_worker
-    exit
+This will start a single worker in the foreground that will execute all tasks regardless of the queue that they are placed in. 
 
-# 10. Configure Passenger / Apache
--------------------------------------------
+As popHealth is using Delayed Job as the background processing library a number of separate workers can run and configured to work off specific queues. Below is an example of how to start a number of workers for each of the different queues.  Please bare in mind that you will need to ensure that the --pid-dir setting for each is different and that the directory has been created in advance. 
 
-Install apache and passenger with the following commands:
+    script/delayed_job start -n 1 --pid-dir=tmp/pids/calculate --queue=calculate
+    script/delayed_job start -n 2 --pid-dir=tmp/pids/rollup --queue=rollup
+    script/delayed_job start -n 2 --pid-dir=tmp/pids/import --queue=import
 
-    sudo -i
-    apt-get install apache2
-    gem install passenger -v '3.0.18'
+For further information on Delayed Job please consult the documentation which can be found here https://github.com/collectiveidea/delayed_job.
 
-These should be the dependencies required for passenger:
 
-    apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
+# 10. Starting the application
 
-Install the apache passenger module.  If you need other dependencies, the installer will tell you:
+Starting the application is very simple by running the following command from within the applications root directory.
 
-    passenger-install-apache2-module
+    bundle exec rails s -p <port>
 
-The end of the passenger apache module install will tell you to edit two files.
+This will start the application running on the port given in the command. If the -p <port> option is left off then the application will start on the default port of 3000.  Once started you will be able to access the app in a browser by navigating to http://localhost:<port>.  From there click on the "Create New User" link to add a new user to get started with popHealth.
 
-The following set of commands will do those edits for you.  Update the site configuration with:
 
-    echo -e '<VirtualHost *:80>\n   DocumentRoot /home/pophealth/popHealth/public\n   <Directory /home/pophealth/popHealth/public>\n      AllowOverride all\n      Options -MultiViews\n   </Directory>\n</VirtualHost>\n' > /tmp/default
-    mv /tmp/default /etc/apache2/sites-available/pophealth
 
-Make the default apache site be the popHealth provided content:
+# 11. Production Environments
 
-    rm /etc/apache2/sites-enabled/000-default
-    ln -s /etc/apache2/sites-available/pophealth /etc/apache2/sites-enabled/000-default
-
-Update the apache configuration with the following commands:
-
-    echo 'LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.1/gems/passenger-3.0.18/ext/apache2/mod_passenger.so' > /etc/apache2/mods-available/pophealth.conf
-    echo 'PassengerRoot /usr/local/rvm/gems/ruby-2.1.1/gems/passenger-3.0.18' >> /etc/apache2/mods-available/pophealth.conf
-    echo 'PassengerRuby /usr/local/rvm/wrappers/ruby-2.1.1/ruby' >> /etc/apache2/mods-available/pophealth.conf
-    ln -s /etc/apache2/mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
-
-Restart apache:
-
-    service apache2 restart
-
-Exit the root shell:
-
-    exit
-
-# 11. Precompile Assets
----------------------
-popHealth requires that CSS and image files be placed into the appropriate location before usage.
-
-To do so, first open config/environments/production.rb and find the line
-   
-    config.assets.digest = true
-
-and after it add the following line
- 
-    config.assets.precompile << '*.scss'
-
-You need to install node.js:
-
-    sudo apt-get install nodejs
-
-Then open a shell as the pophealth user:
-   
-    cd popHealth
-    bundle exec rake assets:precompile
-
-To open the popHealth web app you'll need the server IP address from step 1.  The server IP address was found
-from the ifconfig command.  Open a web browser and enter
-
-http://&lt;server_ip_address from step 1&gt;/
-
-This should open the popHealth web application.  Click on the "Create New User" link to add a new user and to get started with popHealth
+A full setup for a production environment is out of scope for the these instructions. As popHealth is a Rails based application there are a number of ways in which you can configure the application for production. We recommend you review the options and documentation available from http://rubyonrails.org/deploy/ and make an informed decision on how to configure you system based on your needs.
