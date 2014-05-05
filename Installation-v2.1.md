@@ -143,6 +143,8 @@ Type 'exit' to exit the mongo shell
     sudo adduser pophealth
     sudo usermod -G sudo pophealth
     sudo su - pophealth
+    sudo adduser pophealth rvm
+
 
 **Getting the popHealth code**
 
