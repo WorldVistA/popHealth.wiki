@@ -176,7 +176,7 @@ As popHealth is using Delayed Job as the background processing library a number 
 
     script/delayed_job start -n 1 --pid-dir=tmp/pids/calculate --queue=calculate
     script/delayed_job start -n 2 --pid-dir=tmp/pids/rollup --queue=rollup
-    script/delayed_job start -n 2 --pid-dir=tmp/pids/import --queue=import
+    script/delayed_job start -n 2 --pid-dir=tmp/pids/import --queue=patient_import
 
 For further information on Delayed Job please consult the documentation which can be found here https://github.com/collectiveidea/delayed_job.
 
