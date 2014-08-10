@@ -171,7 +171,7 @@ Certain tasks such as calculating measures and importer records are handled via 
 
 This will start a single worker in the foreground that will execute all tasks regardless of the queue that they are placed in. 
 
-As popHealth is using Delayed Job as the background processing library a number of separate workers can run and configured to work off specific queues. Below is an example of how to start a number of workers for each of the different queues.  Please bare in mind that you will need to ensure that the --pid-dir setting for each is different and that the directory has been created in advance. 
+As popHealth is using Delayed Job as the background processing library a number of separate workers can run and configured to work off specific queues. Below is an example of how to start a number of workers for each of the different queues.  Please bear in mind that you will need to ensure that the --pid-dir setting for each is different and that the directory has been created in advance. 
 
     script/delayed_job start -n 1 --pid-dir=tmp/pids/calculation --queue=calculation
     script/delayed_job start -n 2 --pid-dir=tmp/pids/rollup --queue=rollup
