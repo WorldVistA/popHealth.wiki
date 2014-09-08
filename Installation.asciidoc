@@ -58,7 +58,7 @@ Git is a source control system.  It will be used later to download the popHealt
 
     sudo apt-get install git-core
 
-# 4. Installing RVM and Ruby 2.1.1
+# 4. Installing RVM and Ruby 2.1.2
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the popHealth application.
 
@@ -80,15 +80,15 @@ Next we want to set the autolibs flag in rvm
    
     rvm autolibs enable
 
-Next we want to install Ruby 2.1.1 using RVM
+Next we want to install Ruby 2.1.2 using RVM
 
-    rvm install 2.1.1
+    rvm install 2.1.2
 
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
-Set ruby version 2.1.1 to be the default version:
+Set ruby version 2.1.2 to be the default version:
 
-    rvm --default 2.1.1
+    rvm --default 2.1.2
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
@@ -101,8 +101,8 @@ Close the admin console by running:
 setup rvm for the admin user:
     
     source /etc/profile.d/rvm.sh
-    rvm use 2.1.1
-    rvm --default 2.1.1
+    rvm use 2.1.2
+    rvm --default 2.1.2
 
 
 # 5. Installing MongoDB
