@@ -10,7 +10,7 @@ Furthermore, these instructions are written under the assumption that system use
 The ISO for ubuntu 12.04 LTS can be downloaded from the following URL:
 http://releases.ubuntu.com/precise/
 
-These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-12.04.1-server-amd64.iso).
+These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-12.04.5-server-amd64.iso).
 
 Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
@@ -20,12 +20,13 @@ https://help.ubuntu.com/community/GraphicalInstall
 **Installation using the Alternate CD (more configuration options):**
 https://help.ubuntu.com/12.04/installation-guide/index.html
 
-Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  Note: the last command in the group below is only necessary if any packages were actually upgraded.
+Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  **Note:** the last command in the group below is only necessary if any packages were actually upgraded.
 
     sudo apt-get update
     sudo apt-get upgrade
     sudo shutdown -r now
 
+**Note:** If you receive an error saying "Hash Sum Mismatch" when running the first step above, this can be fixed by running `sudo rm -fR /var/lib/apt/lists/*` and then running `sudo apt-get update` again.
 
 # 2. Configure Proxy Settings
 
@@ -92,7 +93,7 @@ Set ruby version 2.1.2 to be the default version:
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
-    gem install bundler -v '1.3.0'
+    gem install bundler -v '1.7.2'
 
 Close the admin console by running:
 
@@ -112,7 +113,7 @@ MongoDB is the database used by popHealth.  To install MongoDB run the commands
     sudo sh -c "echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' >> /etc/apt/sources.list"
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
     sudo apt-get update
-    sudo apt-get install mongodb-10gen
+    sudo apt-get install mongodb-org
 
 To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
 
@@ -121,7 +122,7 @@ To test connection (wait at least 15 seconds to let the db start up), run the co
 This should output 
 **_MongoDB shell version: 2.6.x_**
 
-Note that the version must read 2.4.0 or later (at the time these instructions were written, the current release version of mongodb was 2.6.0).
+Note that the version must read 2.4.0 or later (at the time these instructions were written, the current release version of mongodb was 2.6.4).
 
 Type 'exit' to exit the mongo shell
 
