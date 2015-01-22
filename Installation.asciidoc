@@ -164,6 +164,16 @@ The popHealth database requires some look up data for things like race and ethni
 
     bundle exec rake db:seed 
 
+# 9. Creating an administrator user account
+
+To create the default admin user account, run the following command:
+
+    bundle exec rake admin:create_admin_account 
+
+Username: pophealth
+Password: pophealth
+
+
 # 9. Starting the background processes
 
 Certain tasks such as calculating measures and importer records are handled via a set of job queues and background worker processes that must be running in order for the application to function correctly.  The tasks are placed into one of three different queues, calculation, rollup, or import.  The simplest means to run these tasks is to use a single worker that will execute all of the jobs as they are added to the queue. This can be done by executing the following command.
