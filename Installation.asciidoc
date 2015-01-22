@@ -170,7 +170,7 @@ To create the default admin user account, run the following command:
 
     bundle exec rake admin:create_admin_account 
 
-Username: pophealth
+Username: pophealth,
 Password: pophealth
 
 
