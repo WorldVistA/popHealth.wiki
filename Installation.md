@@ -145,7 +145,12 @@ Install popHealth and all its dependancies:
 
     bundle install
 
-PopHealth currently allows a 1 year reporting period, where the the reporting period end-date can be set in a configuration file (in epoch-time format). The default end-date is set to 31 December, 2012. The end-date can be changed with the 'effectiveDate' parameter in the following configuration file: app/assets/javascripts/config.js.coffee.erb (line 6)
+
+# 6. Measure Reporting Period
+
+PopHealth currently allows a 1 year reporting period, where the the reporting period end-date can be set in a configuration file (in epoch-time format). The default end-date is set to 31 December, 2012. The end-date can be changed with the 'effectiveDate' parameter in the following configuration file: 
+
+`    app/assets/javascripts/config.js.coffee.erb (line 6)`
 
 To change the reporting period, find the epoch-time value of the desired end-date (e.g. from [www.epochconverter.com](www.epochconverter.com)) and change the 'effectiveDate' parameter.
 
