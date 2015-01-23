@@ -192,7 +192,7 @@ Username: pophealth,
 Password: pophealth
 
 
-# 9. Starting the background processes
+# 10. Starting the background processes
 
 Certain tasks such as calculating measures and importer records are handled via a set of job queues and background worker processes that must be running in order for the application to function correctly.  The tasks are placed into one of three different queues, calculation, rollup, or import.  The simplest means to run these tasks is to use a single worker that will execute all of the jobs as they are added to the queue. This can be done by executing the following command.
 
@@ -209,7 +209,7 @@ As popHealth is using Delayed Job as the background processing library a number 
 For further information on Delayed Job please consult the documentation which can be found here https://github.com/collectiveidea/delayed_job.
 
 
-# 10. Starting the application
+# 11. Starting the application
 
 Starting the application is very simple by running the following command from within the applications root directory.
 
@@ -219,8 +219,13 @@ This will start the application running on the port given in the command. If the
 
 
 
-# 11. Production Environments
+# 12. Production Environments
 
 A full setup for a production environment is out of scope for the these instructions. As popHealth is a Rails based application there are a number of ways in which you can configure the application for production. We recommend you review the options and documentation available from http://rubyonrails.org/deploy/ and make an informed decision on how to configure you system based on your needs.
 
+For production, as far as setting up Git, Rails, Mongo, and the application code, you can still use steps 3 through 10. For steps 7 through 10, for any 'bundle exec rake' command, change the end 'RAILS_ENV' parameter to production. For example, 
+
+    bundle exec rake db:seed RAILS_ENV=production
+
 There is a chef recipe which can be used for easily standing up a copy of the server without having to use the all of the above instructions. You can either use the https://github.com/pophealth/popHealth-knife-solo[popHealth knife solo] option or directly download the https://github.com/pophealth/popHealth-recipe[popHealth recipe]. If you are less experienced with chef then it may be easier to use the knife solo option. Note that you will still need to follow step 7 of the above guide since this does not import the measure bundle.
+
