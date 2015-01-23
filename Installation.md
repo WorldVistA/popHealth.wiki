@@ -1,4 +1,4 @@
-These instructions are for installing a development environment for the most up to date version of the popHealth application. They are based off of installing from the current master branch of repository which is a work in progress until it is tagged. 
+These instructions are for installing a **development **environment for the most up to date version of the popHealth application. They are based off of installing from the current master branch of repository which is a work in progress until it is tagged. 
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
 
@@ -173,20 +173,20 @@ Note that the NLM username/password must be entered as part of the third command
 
 Once you have the bundle and the account you can run the following commands to load the bundle.
 
-    bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip,false,false,'*',true,true] 
+    bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip,false,false,'*',true,true] RAILS_ENV=development
 
 
 # 8. Seed the database
 
 The popHealth database requires some look up data for things like race and ethnicity codes be available. To set this up, run the following commands:
 
-    bundle exec rake db:seed 
+    bundle exec rake db:seed RAILS_ENV=development
 
 # 9. Creating an administrator user account
 
 To create the default admin user account, run the following command:
 
-    bundle exec rake admin:create_admin_account 
+    bundle exec rake admin:create_admin_account RAILS_ENV=development
 
 Username: pophealth,
 Password: pophealth
@@ -196,7 +196,7 @@ Password: pophealth
 
 Certain tasks such as calculating measures and importer records are handled via a set of job queues and background worker processes that must be running in order for the application to function correctly.  The tasks are placed into one of three different queues, calculation, rollup, or import.  The simplest means to run these tasks is to use a single worker that will execute all of the jobs as they are added to the queue. This can be done by executing the following command.
 
-    bundle exec rake jobs:work
+    bundle exec rake jobs:work RAILS_ENV=development
 
 This will start a single worker in the foreground that will execute all tasks regardless of the queue that they are placed in. 
 
