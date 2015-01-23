@@ -1,4 +1,4 @@
-These instructions are for installing a **development **environment for the most up to date version of the popHealth application. They are based off of installing from the current master branch of repository which is a work in progress until it is tagged. 
+These instructions are for installing a development environment for the most up to date version of the popHealth application. They are based off of installing from the current master branch of repository which is a work in progress until it is tagged. 
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
 
