@@ -134,7 +134,7 @@ Type 'exit' to exit the mongo shell
 
 Downloading the pophealth source code from github.
 
-    git clone https://github.com/osehra/pophealth/popHealth.git
+    git clone https://github.com/osehra/popHealth.git
     cd pophealth
 
 There is a new version of the Quality Measure Engine gem which is needed for popHealth to calculate measures. To use the latest version, edit the Gemfile in the popHealth directory to change the gem version from '3.1.0' to '3.1.1'.
