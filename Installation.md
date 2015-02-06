@@ -67,10 +67,15 @@ First we will need to install some dependencies:
 
     sudo apt-get install build-essential openssl libssl-dev libreadline6 libreadline6-dev curl zlib1g zlib1g-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion pkg-config unzip
 
-Next install RVM.  This will install RVM for all users
+Next install RVM.  This will install RVM for all users
 
-    curl -L get.rvm.io | sudo -i bash -s stable
+    gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3
+    curl -sSL get.rvm.io | sudo bash -l -s stable
 
+Source the RVM environment so we can use it here:
+
+    source /usr/local/rvm/scripts/rvm
+  
 Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
 
 We will install these dependencies using an admin console. The admin console can be opened with the following command:
