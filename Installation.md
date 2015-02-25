@@ -158,7 +158,7 @@ PopHealth currently allows a 1 year reporting period, where the the reporting pe
 
 `    app/assets/javascripts/config.js.coffee.erb (line 6)`
 
-To change the reporting period end-date, find the epoch-time value of the desired end-date (e.g. from [www.epochconverter.com](www.epochconverter.com)) and change the 'effectiveDate' parameter in line 6 of the file.
+To change the reporting period end-date, find the epoch-time value of the desired end-date (e.g. from [www.epochconverter.com](http://www.epochconverter.com) and change the 'effectiveDate' parameter in line 6 of the file.
 
     effectiveDate: [your end-date in epoch-time format]
 
