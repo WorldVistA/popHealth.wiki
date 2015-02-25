@@ -147,7 +147,7 @@ There are two software components, the Quality Measure Engine and the Health Dat
     gem 'quality-measure-engine', '3.1.2'
     gem 'health-data-standards', '3.5.2'
 
-Install popHealth and all its dependancies:
+Install popHealth and all its dependencies:
 
     bundle install
 
