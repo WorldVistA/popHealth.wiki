@@ -142,9 +142,10 @@ Downloading the pophealth source code from github.
     git clone https://github.com/osehra/popHealth.git
     cd popHealth
 
-There is a new version of the Quality Measure Engine gem which is needed for popHealth to calculate measures. To use the latest version, edit the Gemfile in the popHealth directory to change the gem version from '3.1.0' to '3.1.1'.
+There are two software components, the Quality Measure Engine and the Health Data Standards, which are managed under the Project Cypress.  Those components need to match the latest measure bundle, version 2.6.0 from the Project Cypress. The Gemfile in the popHealth directory has not been updated to install the matched components.  Until we update the repository, please make the following changes to the Gemfile located in the popHealth directory to install Quality Measure Engine version 3.1.2 and Health Data Standards version 3.5.2.
 
-    gem 'quality-measure-engine', '3.1.1'
+    gem 'quality-measure-engine', '3.1.2'
+    gem 'health-data-standards', '3.5.2'
 
 Install popHealth and all its dependancies:
 
@@ -157,7 +158,7 @@ PopHealth currently allows a 1 year reporting period, where the the reporting pe
 
 `    app/assets/javascripts/config.js.coffee.erb (line 6)`
 
-To change the reporting period, find the epoch-time value of the desired end-date (e.g. from [www.epochconverter.com](www.epochconverter.com)) and change the 'effectiveDate' parameter.
+To change the reporting period end-date, find the epoch-time value of the desired end-date (e.g. from [www.epochconverter.com](www.epochconverter.com)) and change the 'effectiveDate' parameter in line 6 of the file.
 
     effectiveDate: [your end-date in epoch-time format]
 
@@ -174,11 +175,11 @@ https://uts.nlm.nih.gov/home.html
 
 Note that the NLM username/password must be entered as part of the third command below:
     
-    curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-latest.zip -o ../bundle-latest.zip 
+    curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-2.6.0.zip -o ../bundle-2.6.0.zip 
 
-Once you have the bundle and the account you can run the following commands to load the bundle.
+Once you have the bundle and the account you can run the following commands to load the bundle. This will load the latest measure bundle - currently version 2.6 (dated 01/22/2015) from Project Cypress.
 
-    bundle exec rake bundle:import[/home/pophealth/bundle-latest.zip,false,false,'*',true,true] RAILS_ENV=development
+    bundle exec rake bundle:import[/home/pophealth/bundle-2.6.0.zip,false,false,'*',true,true] RAILS_ENV=development
 
 
 # 8. Seed the database
