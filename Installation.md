@@ -145,7 +145,7 @@ Downloading the pophealth source code from github.
 There are two software components, the Quality Measure Engine and the Health Data Standards, which are managed under the Project Cypress.  Those components need to match the latest measure bundle, version 2.6.0 from the Project Cypress. The Gemfile in the popHealth directory has not been updated to install the matched components.  Until we update the repository, please make the following changes to the Gemfile located in the popHealth directory to install Quality Measure Engine version 3.1.2 and Health Data Standards version 3.5.2.
 
     gem 'quality-measure-engine', '3.1.2'
-    gem 'health-data-standards', '3.5.2'
+    gem 'health-data-standards', '3.5.3'
 
 Install popHealth and all its dependencies:
 
