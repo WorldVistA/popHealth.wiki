@@ -221,11 +221,11 @@ This will start the application running on the port given in the command. If the
 
 # 12. Import test patients
 
-The bundle of quality measures downloaded in step 7 also contains some sample patients. Unzip the bundle, and you should see a patients directory with two sets of sample patients: EP for "eligible professionals," and EH for "eligible hospitals." In this example we choose the ep set of patients:
+The bundle of quality measures downloaded in step 7 also contains some sample patients, as a side effect of the bundle's use in Project Cypress. Unzip the bundle, and you should see a patients directory with two sets of sample patients: EP for "eligible professionals," and EH for "eligible hospitals." In this example we choose the ep set of patients:
 
 `bundle exec rake import:patients[/home/pophealth/bundle-2.6.0/patients/ep/json,false]`
 
-(Note: at the time of writing, the rake task appears to ignore the second argument, which is supposed to specify something having to do with 'providers_predefined'.)
+(Note: at the time of writing, the rake task appears to ignore the second argument, which is supposed to specify something having to do with 'providers_predefined'. Also, I'm not sure these patients will be around in the future; see the note about this here: https://groups.google.com/forum/#!searchin/pophealth-talk/sample$20patients/pophealth-talk/tc0X3qzViU8/0gERWG1sJpUJ)
 
 
 # 13. Production Environments
@@ -237,4 +237,3 @@ For production, as far as setting up Git, Rails, Mongo, and the application code
     bundle exec rake db:seed RAILS_ENV=production
 
 There is a chef recipe which can be used for easily standing up a copy of the server without having to use the all of the above instructions. You can either use the https://github.com/pophealth/popHealth-knife-solo[popHealth knife solo] option or directly download the https://github.com/pophealth/popHealth-recipe[popHealth recipe]. If you are less experienced with chef then it may be easier to use the knife solo option. Note that you will still need to follow step 7 of the above guide since this does not import the measure bundle.
-
