@@ -219,7 +219,7 @@ Starting the application is very simple by running the following command from wi
 This will start the application running on the port given in the command. If the -p <port> option is left off then the application will start on the default port of 3000.  Once started you will be able to access the app in a browser by navigating to http://localhost:<port>.  From there click on the "Create New User" link to add a new user to get started with popHealth.
 
 
-# 12. Import Some Test Patients
+# 12. Import test patients
 
 The bundle of quality measures downloaded in step 7 also contains some sample patients. Unzip the bundle, and you should see a patients directory with two sets of sample patients: EP for "eligible professionals," and EH for "eligible hospitals." In this example we choose the ep set of patients:
 
