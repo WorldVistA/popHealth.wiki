@@ -20,7 +20,7 @@ Entries contain the following data fields:
 * Status (optional) - appears in certain sections, such as conditions
 * Value (optional) - sometimes required for vital signs or results
 
-popHealth's C32 normalizer used XPath expressions to search the XML and create entries. An XPath expression is created for each section. The CCR normalizer uses Java code that has been generated from the CCR XML Schema. These codes is are then used to create entries. Entries are grouped by the section that they correspond to.  
+popHealth's C32 normalizer uses XPath expressions to search the XML and create entries. An XPath expression is created for each section. The CCR normalizer uses Java code that has been generated from the CCR XML Schema. These codes are then used to create entries. Entries are grouped by the section they correspond to.
  
 ## Measure-Specific De-Normalization
 
