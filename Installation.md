@@ -219,8 +219,16 @@ Starting the application is very simple by running the following command from wi
 This will start the application running on the port given in the command. If the -p <port> option is left off then the application will start on the default port of 3000.  Once started you will be able to access the app in a browser by navigating to http://localhost:<port>.  From there click on the "Create New User" link to add a new user to get started with popHealth.
 
 
+# 12. Import Some Test Patients
 
-# 12. Production Environments
+The bundle of quality measures downloaded in step 7 also contains some sample patients. Unzip the bundle, and you should see a patients directory with two sets of sample patients: EP for "eligible professionals," and EH for "eligible hospitals." In this example we choose the ep set of patients:
+
+`bundle exec rake import:patients[/home/pophealth/bundle-2.6.0/patients/ep/json,false]`
+
+(Note: at the time of writing, the rake task appears to ignore the second argument, which is supposed to specify something having to do with 'providers_predefined'.)
+
+
+# 13. Production Environments
 
 A full setup for a production environment is out of scope for the these instructions. As popHealth is a Rails based application there are a number of ways in which you can configure the application for production. We recommend you review the options and documentation available from http://rubyonrails.org/deploy/ and make an informed decision on how to configure you system based on your needs.
 
