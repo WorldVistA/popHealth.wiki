@@ -1,9 +1,9 @@
-These instructions are for installing a development environment for the most up to date version of the popHealth application. They are based off of installing from the current master branch of repository which is a work in progress until it is tagged. 
+These instructions are for installing a development environment for the most up-to-date version of popHealth. They are based off of installing from the current master branch of the popHealth repository, which is a work in progress until it is tagged with a version number. 
 
-You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page
+You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html. Click the Sign Up link in the upper right of the page.
 
-Furthermore, these instructions are written under the assumption that system user that the commands are being run as has the username pophealth and that the pophealth user has sudo access on the system in question and the application is being installed in the users home directory.  This is not a requirement and any user that has sudo access should be able to install pophealth.  You will just need to adjust the directory paths in the commands below appropriately. 
- 
+The instructions assume that a system user named 'pophealth' wants to install the app in their home directory. This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below. 
+
 # 1. Installing Ubuntu
 
 
