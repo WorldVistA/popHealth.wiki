@@ -156,7 +156,9 @@ In addition to the measure bundle, the value sets need to be loaded into popHeal
 https://uts.nlm.nih.gov/home.html
 
 **Run the following command to download the measure bundle**
-*If you are planning to use CCDs for input, please replace "bundle-2.6.0" with "bundle-2.4.0"*
+
+*If you are going to use CCDs to import patients, please replace "bundle-2.6.0" with "bundle-2.4.0"*
+
 Note that the NLM username/password must be entered as part of the third command below:
     
     curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-2.6.0.zip -o ../bundle-2.6.0.zip 
