@@ -184,19 +184,7 @@ Username: pophealth,
 Password: pophealth
 
 
-# 10. Configure the Measure Reporting Period
-
-PopHealth currently allows a 1 year reporting period, where the the reporting period end-date can be set in a configuration file (in epoch-time format). The default end-date is set to 31 December, 2012. The end-date can be changed with the 'effectiveDate' parameter in the following configuration file: 
-
-`    app/assets/javascripts/config.js.coffee.erb (line 6)`
-
-To change the reporting period end-date, find the epoch-time value of the desired end-date (e.g. from [www.epochconverter.com](http://www.epochconverter.com) and change the 'effectiveDate' parameter in line 6 of the file.
-
-    effectiveDate: [your end-date in epoch-time format]
-
-
-
-# 11. Starting popHealth's background processes
+# 10. Starting popHealth's background processes
 
 Certain tasks such as calculating measures and importer records are handled via a set of job queues and background worker processes that must be running in order for the application to function correctly.  The tasks are placed into one of three different queues, calculation, rollup, or import.  The simplest means to run these tasks is to use a single worker that will execute all of the jobs as they are added to the queue. This can be done by executing the following command.
 
@@ -213,7 +201,7 @@ As popHealth is using Delayed Job as the background processing library a number 
 For further information on Delayed Job please consult the documentation which can be found here https://github.com/collectiveidea/delayed_job.
 
 
-# 12. Starting the application server
+# 11. Starting the application server
 
 Starting the application is very simple by running the following command from within the applications root directory.
 
@@ -222,7 +210,7 @@ Starting the application is very simple by running the following command from wi
 This will start the application running on the port given in the command. If the -p <port> option is left off then the application will start on the default port of 3000.  Once started you will be able to access the app in a browser by navigating to http://localhost:<port>.  From there click on the "Create New User" link to add a new user to get started with popHealth.
 
 
-# 13. Importing test patients
+# 12. Importing test patients
 
 The bundle of quality measures downloaded in step 7 also contains some sample patients, as a side effect of the bundle's use in Project Cypress. Unzip the bundle, and you should see a patients directory with two sets of sample patients: EP for "eligible professionals," and EH for "eligible hospitals." In this example we choose the ep set of patients:
 
@@ -231,7 +219,7 @@ The bundle of quality measures downloaded in step 7 also contains some sample pa
 (Note: at the time of writing, the rake task appears to ignore the second argument, which is supposed to specify something having to do with 'providers_predefined'. Also, I'm not sure these patients will be around in the future; see the note about this here: https://groups.google.com/forum/#!searchin/pophealth-talk/sample$20patients/pophealth-talk/tc0X3qzViU8/0gERWG1sJpUJ)
 
 
-# 14. Production Environments
+# 13. Production Environments
 
 A full setup for a production environment is out of scope for the these instructions. As popHealth is a Rails based application there are a number of ways in which you can configure the application for production. We recommend you review the options and documentation available from http://rubyonrails.org/deploy/ and make an informed decision on how to configure you system based on your needs.
 
