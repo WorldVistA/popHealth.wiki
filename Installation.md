@@ -1,3 +1,5 @@
+**popHealth currently does not support CMS-117/NQF0038 (Childhood Immunization Status) with the Cypress Bundle 2.6.0. Developers are currently looking into resolving the issue.**
+
 These instructions are for installing a development environment for the most up-to-date version of popHealth. They are based off of installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number. 
 
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
