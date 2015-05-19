@@ -229,4 +229,12 @@ For production, as far as setting up Git, Rails, Mongo, and the application code
 
     bundle exec rake db:seed RAILS_ENV=production
 
+To set up the asset pipeline and make sure all the images and fonts are included, run the following from the application directory
+
+    rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/path/to/app
+
+Copy the images from assets to the public folder
+
+    cp app/assets/images/* public/assets/
+
 There is a chef recipe which can be used for easily standing up a copy of the server without having to use the all of the above instructions. You can either use the https://github.com/pophealth/popHealth-knife-solo[popHealth knife solo] option or directly download the https://github.com/pophealth/popHealth-recipe[popHealth recipe]. If you are less experienced with chef then it may be easier to use the knife solo option. Note that you will still need to follow step 7 of the above guide since this does not import the measure bundle.
