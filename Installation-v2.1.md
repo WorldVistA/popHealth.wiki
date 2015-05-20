@@ -205,8 +205,8 @@ Configure delayed job to start up on server startup.  At this point, you should 
 Install apache and passenger with the following commands:
 
     sudo -i
-    apt-get install apache2
-    gem install passenger -v '3.0.18'
+    apt-get install apache2=2.4.*
+    gem install passenger -v '4.0.50'
 
 These should be the dependencies required for passenger:
 
@@ -225,8 +225,8 @@ The following set of commands will do those edits for you.  Update the site con
 
 Make the default apache site be the popHealth provided content:
 
-    rm /etc/apache2/sites-enabled/000-default
-    ln -s /etc/apache2/sites-available/pophealth /etc/apache2/sites-enabled/000-default
+    rm /etc/apache2/sites-enabled/000-default*
+    ln -s /etc/apache2/sites-available/pophealth /etc/apache2/sites-enabled/000-default.conf
 
 Update the apache configuration with the following commands:
 
