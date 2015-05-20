@@ -205,7 +205,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
 Install apache and passenger with the following commands:
 
     sudo -i
-    apt-get install apache2=2.4.*
+    apt-get install apache2
     gem install passenger -v '4.0.50'
 
 These should be the dependencies required for passenger:
