@@ -2,7 +2,5 @@ For question regarding any of the demo servers, please send an email to the poin
 
 | Description | Demo Server | Maintaining Organization |
 |---|---|---|
-| **Version 2.2**<br/><br/>**Repository Link:** https://github.com/pophealth/popHealth<br/>**Dataset:** 500 randomly generated patients, 50 randomly generated providers <br/>**Last Updated:** Mar 5th, 2014 | http://pophealth.ehealthconnecticut.com:5000| eHealthConnecticut<br/>ssiddqui@smcpartners.com |
+| **Version 3.0**<br/>Measure Bundle 2.6<br/>**Repository Link:** https://github.com/osehra/pophealth<br/>**Dataset:** 56 patients imported from the Cypress bundle <br/>**Last Updated:** June 4th, 2015 | http://pophealth-demo.osehra.org <br/>username:pophealth<br/>password:pophealth| OSEHRA<br/>admin@osehra.org |
 | **Demo of Multi Provider Access**<br/><br/>**Repository Link:** https://github.com/smc-ssiddiqui/pophealthv2<br/>**Dataset:** 56 patients imported from the cypress bundle, 10 randomly generated providers <br/>**Last Updated:** Mar 5th, 2014 | http://pophealth.ehealthconnecticut.com| eHealthConnecticut<br/>ssiddqui@smcpartners.com |
-| **Version 1.4**<br/><br/>**Repository Link:** https://github.com/pophealth/popHealth/tree/v1.4.1<br/>**Dataset:** 56 patients imported from the cypress bundle, 10 randomly generated providers <br/>**Last Updated:** Mar 18th, 2014 | http://pophealth.ehealthconnecticut.com:4000| eHealthConnecticut<br/>ssiddqui@smcpartners.com |
-| **Version 2.1.2**<br/><br/>**Repository Link:** https://github.com/pophealth/popHealth<br/>**Dataset:** 56 patients, no providers present<br/>**Last Updated:** April 10th, 2014 | http://pophealth.htscqm.us | HealthTech Solutions, LLC<br/>info@healthtechsolutionsonline.com |
