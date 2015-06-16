@@ -177,6 +177,25 @@ The popHealth database requires some look up data for things like race and ethni
     bundle exec rake db:seed RAILS_ENV=development
 
 
+# 9. Configure popHealth mode 
+
+popHealth has two modes - 'Multiple Practice mode', and 'Regular mode'.
+
+The 'Regular mode' functions the same way popHealth has been functioning to date.
+
+The 'Multiple Practice mode' is for users that want to report on multiple organizations at once, and have aggregate report capabilities. This mode allows multiple sites/groups/practices/clinics in the same instance of popHealth, while segregating the data through user accounts and role based access.
+
+The popHealth instance is set to 'Regular Mode' by default. To switch to the 'Multiple Practice mode', please do the following:
+
+In the file **pophealth.yml** which resides in the **config** folder in the application directory, (filepath - config/pophealth.yml), change the line
+
+    use_opml_structure: true
+
+to
+
+    use_opml_structure: false
+
+Save and close the file. More information about 'Multiple Practice mode' and roled based access can be found in the Pull request here - https://github.com/OSEHRA/popHealth/pull/10
 
 # 9. Creating an administrator user account
 
@@ -186,6 +205,7 @@ To create the default admin user account, run the following command:
 
 Default Username: pophealth,
 Password: pophealth
+
 You can change the account password once you log in and go to the 'Edit Account' page from the top right menu.
 
 # 10. Starting popHealth's background processes
