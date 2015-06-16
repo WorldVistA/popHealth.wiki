@@ -176,15 +176,17 @@ The popHealth database requires some look up data for things like race and ethni
 
     bundle exec rake db:seed RAILS_ENV=development
 
+
+
 # 9. Creating an administrator user account
 
 To create the default admin user account, run the following command:
 
     bundle exec rake admin:create_admin_account RAILS_ENV=development
 
-Username: pophealth,
+Default Username: pophealth,
 Password: pophealth
-
+You can change the account password once you log in and go to the 'Edit Account' page from the top right menu.
 
 # 10. Starting popHealth's background processes
 
