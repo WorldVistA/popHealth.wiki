@@ -189,7 +189,7 @@ The 'Multiple Practice mode' is for users that want to report on multiple organi
 
 The popHealth instance is set to 'Regular Mode' by default. To switch to the 'Multiple Practice mode', please do the following:
 
-In the file **pophealth.yml** which resides in the **config** folder in the application directory, (filepath - config/pophealth.yml), change the line
+In the file **popHealth.yml** which resides in the **config** folder in the application directory, (filepath - config/popHealth.yml), change the line
 
     use_opml_structure: true
 
