@@ -1,0 +1,9 @@
+### Links
+
+* [PopHealth Homepage](http://osehra.org/popHealth)
+* [PopHealth JIRA](http://issues.osehra.org/browse/POP)
+* [PopHealth Developer Group](https://www.osehra.org/user/login?destination=group/node/2953/subscribe/og_user_node)
+
+### Install Instructions
+* [popHealth 4.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v4.0)
+* [popHealth 3.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v3.0)
