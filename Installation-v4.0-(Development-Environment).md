@@ -1,5 +1,3 @@
-**popHealth currently does not support CMS-117/NQF0038 (Childhood Immunization Status) with the Cypress Bundle 2.6.0. Developers are currently looking into resolving the issue.**
-
 These instructions are for installing a development environment for the most up-to-date version of popHealth. They are based off of installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number. 
 
 **Currently there are some compatibility issues with Firefox. Please use Chrome or IE for the best user experience.**
@@ -248,20 +246,3 @@ The bundle of quality measures downloaded in step 7 also contains some sample pa
 (Note: at the time of writing, the rake task appears to ignore the second argument, which is supposed to specify something having to do with 'providers_predefined'. Also, I'm not sure these patients will be around in the future; see the note about this here: https://groups.google.com/forum/#!searchin/pophealth-talk/sample$20patients/pophealth-talk/tc0X3qzViU8/0gERWG1sJpUJ)
 
 
-# 14. Production Environments
-
-A full setup for a production environment is out of scope for the these instructions. As popHealth is a Rails based application there are a number of ways in which you can configure the application for production. We recommend you review the options and documentation available from http://rubyonrails.org/deploy/ and make an informed decision on how to configure you system based on your needs.
-
-For production, as far as setting up Git, Rails, Mongo, and the application code, you can still use steps 3 through 10. For steps 7 through 10, for any 'bundle exec rake' command, change the end 'RAILS_ENV' parameter to production. For example, 
-
-    bundle exec rake db:seed RAILS_ENV=production
-
-To set up the asset pipeline and make sure all the images and fonts are included, run the following from the application directory
-
-    rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/path/to/app
-
-Copy the images from assets to the public folder
-
-    cp app/assets/images/* public/assets/
-
-There is a chef recipe which can be used for easily standing up a copy of the server without having to use the all of the above instructions. You can either use the https://github.com/pophealth/popHealth-knife-solo[popHealth knife solo] option or directly download the https://github.com/pophealth/popHealth-recipe[popHealth recipe]. If you are less experienced with chef then it may be easier to use the knife solo option. Note that you will still need to follow step 7 of the above guide since this does not import the measure bundle.
