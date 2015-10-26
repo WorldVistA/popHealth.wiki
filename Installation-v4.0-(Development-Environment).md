@@ -1,3 +1,4 @@
+** Draft **
 These instructions are for installing a development environment for the most up-to-date version of popHealth. They are based off of installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number. 
 
 **Currently there are some compatibility issues with Firefox. Please use Chrome or IE for the best user experience.**
