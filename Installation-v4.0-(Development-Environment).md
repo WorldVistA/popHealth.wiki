@@ -9,10 +9,10 @@ The instructions assume that a system user named 'pophealth' wants to install th
 # 1. Installing Ubuntu
 
 
-The ISO for ubuntu 12.04 LTS can be downloaded from the following URL:
-http://releases.ubuntu.com/precise/
+The ISO for ubuntu 14.04 LTS can be downloaded from the following URL:
+http://releases.ubuntu.com/trusty/
 
-These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-12.04.5-server-amd64.iso).
+These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-14.04.2-server-amd64.iso).
 
 Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
@@ -20,15 +20,13 @@ Installing Ubuntu is a fairly straight-forward process, but for more details on 
 https://help.ubuntu.com/community/GraphicalInstall
 
 **Installation using the Alternate CD (more configuration options):**
-https://help.ubuntu.com/12.04/installation-guide/index.html
+https://help.ubuntu.com/14.04/installation-guide/index.html
 
 Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  **Note:** the last command in the group below is only necessary if any packages were actually upgraded.
 
     sudo apt-get update
     sudo apt-get upgrade
     sudo shutdown -r now
-
-**Note:** If you receive an error saying "Hash Sum Mismatch" when running the first step above, this can be fixed by running `sudo rm -fR /var/lib/apt/lists/*` and then running `sudo apt-get update` again.
 
 # 2. Configure Proxy Settings
 
@@ -61,7 +59,7 @@ Git is a source control system.  It will be used later to download the popHealt
 
     sudo apt-get install git-core
 
-# 4. Installing RVM and Ruby 2.1.2
+# 4. Installing RVM and Ruby 2.1.5
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the popHealth application.
 
@@ -88,15 +86,15 @@ Next we want to set the autolibs flag in rvm
    
     rvm autolibs enable
 
-Next we want to install Ruby 2.1.2 using RVM
+Next we want to install Ruby 2.1.5 using RVM
 
-    rvm install 2.1.2
+    rvm install 2.1.5
 
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
-Set ruby version 2.1.2 to be the default version:
+Set ruby version 2.1.5 to be the default version:
 
-    rvm --default 2.1.2
+    rvm --default 2.1.5
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
@@ -109,8 +107,8 @@ Close the admin console by running:
 setup rvm for the admin user:
     
     source /etc/profile.d/rvm.sh
-    rvm use 2.1.2
-    rvm --default 2.1.2
+    rvm use 2.1.5
+    rvm --default 2.1.5
 
 
 # 5. Installing MongoDB
@@ -120,7 +118,7 @@ MongoDB is the database used by popHealth.  To install MongoDB run the commands
     sudo sh -c "echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' >> /etc/apt/sources.list"
     sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
     sudo apt-get update
-    sudo apt-get install mongodb-org
+    sudo apt-get install -y mongodb-org
 
 To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
 
