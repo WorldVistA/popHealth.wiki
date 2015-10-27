@@ -162,15 +162,7 @@ https://uts.nlm.nih.gov/home.html
 
     bundle exec rake pophealth:download_update_install version=2.6.0 RAILS_ENV=development
 
-
-# 8. Seed the database
-
-The popHealth database requires some look up data for things like race and ethnicity codes be available. To set this up, run the following commands:
-
-    bundle exec rake db:seed RAILS_ENV=development
-
-
-# 9. Configure popHealth mode 
+# 8. Configure popHealth mode 
 
 popHealth has two modes - 'Multiple Practice mode', and 'Regular mode'.
 
@@ -188,7 +180,7 @@ to
 
     use_opml_structure: false
 
-Save and close the file. More information about 'Multiple Practice mode' and roled based access can be found in the Pull request here - https://github.com/OSEHRA/popHealth/pull/10
+Save and close the file. More information about 'Multiple Practice mode' and role-based access can be found in the Pull request here - https://github.com/OSEHRA/popHealth/pull/10
 
 ***Switching from one mode to another is not supported and may cause issues with the application. If you want to switch from one mode to the other, you have to first empty the collections for providers, patients, users, practices, and the caches from MongoDB, and then proceed with #10.
 
