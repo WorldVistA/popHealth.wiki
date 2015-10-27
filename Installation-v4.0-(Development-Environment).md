@@ -76,6 +76,7 @@ Next install RVM.  This will install RVM for all users
 
 Source the RVM environment so we can use it here:
 
+    bash
     source /usr/local/rvm/scripts/rvm
   
 Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
