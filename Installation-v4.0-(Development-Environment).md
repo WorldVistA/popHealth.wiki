@@ -158,17 +158,9 @@ popHealth releases measure bundles that contain the measure artifacts that are n
 In addition to the measure bundle, the value sets need to be loaded into popHealth from the NLM VSAC Service. You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
-**Run the following command to download the measure bundle**
+**Run the following command to download and install the measure bundle**
 
-*If you are going to use CCDs to import patients, please replace "bundle-2.6.0" with "bundle-2.4.0"*
-
-Note that the NLM username/password must be entered as part of the third command below:
-    
-    curl -u NLM_USERNAME:NLM_PASSWORD http://demo.projectcypress.org/bundles/bundle-2.6.0.zip -o ../bundle-2.6.0.zip 
-
-Once you have the bundle and the account you can run the following commands to load the bundle. This will load the latest measure bundle - currently version 2.6 (dated 01/22/2015) from Project Cypress.
-
-    bundle exec rake bundle:import[/home/pophealth/bundle-2.6.0.zip,false,false,'*',true,true] RAILS_ENV=development
+    bundle exec rake pophealth:download_update_install version=2.6.0 RAILS_ENV=development
 
 
 # 8. Seed the database
