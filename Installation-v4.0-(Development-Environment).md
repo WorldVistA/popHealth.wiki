@@ -224,7 +224,8 @@ This will start the application running on the port given in the command. If the
 
 # 13. Importing test patients
 
-There are two methods for importing patient data into popHealth.  The manual method is to download a test QRDA CAT I patient file derived from Cypress tool and manually import the zip file using the popHealth administrator user interface.  You can access the test patient file at https://github.com/OSEHRA/cqmtest/blob/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip
+There are two methods for importing patient data into popHealth.  The manual method is to download a test QRDA CAT I patient file derived from Cypress tool and manually import the zip file using the popHealth administrator user interface.  You can access the test patient file at 
+https://github.com/OSEHRA/cqmtest/raw/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip
 
 
 
