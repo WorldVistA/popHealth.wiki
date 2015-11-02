@@ -1,6 +1,6 @@
 # **DRAFT - Do not use**
 
-These instructions are for installing a development environment for the most up-to-date version of popHealth. They are based on installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number. 
+These instructions are for installing a development environment for the most up-to-date version of popHealth. There is also a production environment installation instruction.  The difference between the two installations is that the production environment use Phusion Passenger/Apache as the web application server. With the production installation you gain significant performance via optimization provided by the Passenger / Apache application server. Why use the development environment installation then? For those who plans to do popHealth development and desires agility and not performance such as with working with large volume of data, then you can use these set of installation instructions.  The instructions are based on installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number. 
 
 **Currently there are some compatibility issues with Firefox. Please use Chrome or IE for the best user experience.**
 
