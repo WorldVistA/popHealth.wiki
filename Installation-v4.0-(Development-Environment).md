@@ -224,10 +224,7 @@ This will start the application running on the port given in the command. If the
 
 # 13. Importing test patients
 
-The bundle of quality measures downloaded in step 7 also contains some sample patients, as a side effect of the bundle's use in Project Cypress. Unzip the bundle, and you should see a patients directory with two sets of sample patients: EP for "eligible professionals," and EH for "eligible hospitals." In this example we choose the ep set of patients:
+There are two methods for importing patient data into popHealth.  The manual method is to download a test QRDA CAT I patient file derived from Cypress tool and manually import the zip file using the popHealth administrator user interface.  You can access the test patient file at https://github.com/OSEHRA/cqmtest/blob/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip
 
-    bundle exec rake import:patients[/home/pophealth/bundle-2.6.0/patients/ep/json,false]
-
-(Note: at the time of writing, the rake task appears to ignore the second argument, which is supposed to specify something having to do with 'providers_predefined'. Also, I'm not sure these patients will be around in the future; see the note about this here: https://groups.google.com/forum/#!searchin/pophealth-talk/sample$20patients/pophealth-talk/tc0X3qzViU8/0gERWG1sJpUJ)
 
 
