@@ -1,6 +1,6 @@
 # **DRAFT - Do not use**
 
-These instructions are for installing a production environment for the most up-to-date version of popHealth. They are based on installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number. 
+These instructions are for installing a production environment for the most up-to-date version of popHealth. There is also a development environment installation instruction.  The difference between the two installations is that the production environment use Phusion Passenger/Apache as the web application server. With the production installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and see the performance of popHealth, you should use these set of installation instructions.  The instructions are based on installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number.  
 
 **Currently there are some compatibility issues with Firefox. Please use Chrome or IE for the best user experience.**
 
@@ -160,7 +160,7 @@ https://uts.nlm.nih.gov/home.html
 
 **Run the following command to download and install the measure bundle**
 
-    bundle exec rake pophealth:download_update_install version=2.6.0 RAILS_ENV=development
+    bundle exec rake pophealth:download_update_install version=2.6.0 RAILS_ENV=production
 
 # 8. Configure popHealth mode 
 
@@ -189,7 +189,7 @@ Save and close the file. More information about 'Multiple Practice mode' and rol
 
 To create the default admin user account, run the following command:
 
-    bundle exec rake admin:create_admin_account RAILS_ENV=development
+    bundle exec rake admin:create_admin_account RAILS_ENV=production
 
 Default Username: pophealth,
 Password: pophealth
@@ -198,28 +198,6 @@ You can change the account password once you log in and go to the 'Edit Account'
 
 # 11. Starting popHealth's background processes
 
-Certain tasks such as calculating measures and importer records are handled via a set of job queues and background worker processes that must be running in order for the application to function correctly.  The tasks are placed into one of three different queues, calculation, rollup, or import.  The simplest means to run these tasks is to use a single worker that will execute all of the jobs as they are added to the queue. This can be done by executing the following command.
-
-    bundle exec rake jobs:work RAILS_ENV=development
-
-This will start a single worker in the foreground that will execute all tasks regardless of the queue that they are placed in. 
-
-As popHealth is using Delayed Job as the background processing library a number of separate workers can run and configured to work off specific queues. Below is an example of how to start a number of workers for each of the different queues.  Please bear in mind that you will need to ensure that the --pid-dir setting for each is different and that the directory has been created in advance. 
-
-    script/delayed_job start -n 1 --pid-dir=tmp/pids/calculation --queue=calculation
-    script/delayed_job start -n 2 --pid-dir=tmp/pids/rollup --queue=rollup
-    script/delayed_job start -n 2 --pid-dir=tmp/pids/import --queue=patient_import
-
-For further information on Delayed Job please consult the documentation which can be found here https://github.com/collectiveidea/delayed_job.
-
-
-# 12. Starting the application server
-
-Starting the application is very simple by running the following command from within the applications root directory.
-
-    bundle exec rails s -p <port>
-
-This will start the application running on the port given in the command. If the -p <port> option is left off then the application will start on the default port of 3000.  Once started you will be able to access the app in a browser by navigating to http://localhost:<port>.  From there click on the "Create New User" link to add a new user to get started with popHealth.
 
 
 # 13. Importing test patients
