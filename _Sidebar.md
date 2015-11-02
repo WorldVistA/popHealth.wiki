@@ -6,6 +6,6 @@
 * [Community Demo Servers](https://github.com/OSEHRA/popHealth/wiki/Community-Demo-Servers)
 
 ### Install Instructions
-* [popHealth 4.0 - Production Environment](https://github.com/OSEHRA/popHealth/wiki/Installation-v4.0)
+* [popHealth 4.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v4.0)
 * [popHealth 4.0 - Development Environment](https://github.com/OSEHRA/popHealth/wiki/Installation-v4.0-(Development-Environment))
 * [popHealth 3.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v3.0)
