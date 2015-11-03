@@ -214,11 +214,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
 
 To set up the asset pipeline and make sure all the images and fonts are included, run the following from the application directory
 
-    rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/path/to/app
-
-Copy the images from assets to the public folder
-
-    cp app/assets/images/* public/assets/
+    rake assets:precompile
 
 # 13. Configure Passenger / Apache
 
