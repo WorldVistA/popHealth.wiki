@@ -211,7 +211,19 @@ Configure delayed job to start up on server startup.  At this point, you should 
     sudo start delayed_worker
     exit
 
-12. Configure Passenger / Apache
+# 12. Precompile Assets
+---------------------
+To set up the asset pipeline and make sure all the images and fonts are included, run the following from the application directory
+
+    rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/path/to/app
+
+Copy the images from assets to the public folder
+
+    cp app/assets/images/* public/assets/
+
+Note that you will still need to follow step 7 of the above guide since this does not import the measure bundle.
+
+# 13. Configure Passenger / Apache
 -------------------------------------------
 
 Install apache and passenger with the following commands:
@@ -277,7 +289,8 @@ To open the popHealth web app you'll need the server IP address. Open a web brow
 
     http://<server_ip_address>/
 
-# 13. Importing test patients
+# 14. Importing test patients
 
 There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 2.6.1 and manually import the zip file using the popHealth administrator user interface.  The test patient zip file can be accessed from 
 https://github.com/OSEHRA/cqmtest/raw/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip.  To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  After the import, you should see a total of 56 patients loaded. To perform the CQM calculation, go to the Administrator->Providers menu, and select "Orphan" provider.  This will take you to the CQM dashboard.  Select any CQM to perform the CQM calculation. 
+
