@@ -205,7 +205,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
     echo -e '#!/bin/bash\ncd /home/pophealth/popHealth\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production\n' > start_delayed_job.sh
     chmod +x start_delayed_job.sh
 
-	echo -e 'start on started mongod\nstop on stopping mongod\n\nscript\nexec sudo -u pophealth /home/pophealth/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > 
+    echo -e 'start on started mongod\nstop on stopping mongod\n\nscript\nexec sudo -u pophealth /home/pophealth/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > 
 	/tmp/delayed_worker.conf
     sudo mv /tmp/delayed_worker.conf /etc/init/delayed_worker.conf
     sudo start delayed_worker
@@ -232,7 +232,7 @@ The end of the passenger apache module install will tell you to edit two files.
 
 The following set of commands will do those edits for you.  Update the site configuration with:
 
-   cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
+    cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
      <VirtualHost *:80>
        PassengerRuby /usr/local/rvm/wrappers/ruby-2.1.5/ruby
        DocumentRoot /home/pophealth/popHealth/public
