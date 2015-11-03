@@ -197,7 +197,6 @@ Password: pophealth
 You can change the account password once you log in and go to the 'Edit Account' page from the top right menu.
 
 # 11. Configure Startup Processes
--------------------------------------------
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the pophealth user:
 
@@ -212,7 +211,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
     exit
 
 # 12. Precompile Assets
----------------------
+
 To set up the asset pipeline and make sure all the images and fonts are included, run the following from the application directory
 
     rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/path/to/app
@@ -224,7 +223,6 @@ Copy the images from assets to the public folder
 Note that you will still need to follow step 7 of the above guide since this does not import the measure bundle.
 
 # 13. Configure Passenger / Apache
--------------------------------------------
 
 Install apache and passenger with the following commands:
 
