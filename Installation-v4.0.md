@@ -220,8 +220,6 @@ Copy the images from assets to the public folder
 
     cp app/assets/images/* public/assets/
 
-Note that you will still need to follow step 7 of the above guide since this does not import the measure bundle.
-
 # 13. Configure Passenger / Apache
 
 Install apache and passenger with the following commands:
