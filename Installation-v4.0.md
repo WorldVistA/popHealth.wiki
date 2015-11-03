@@ -196,13 +196,88 @@ Password: pophealth
 
 You can change the account password once you log in and go to the 'Edit Account' page from the top right menu.
 
-# 11. Starting popHealth's background processes
+# 11. Configure Startup Processes
+-------------------------------------------
 
+Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the pophealth user:
 
+    cd ~
+    echo -e '#!/bin/bash\ncd /home/pophealth/popHealth\n. /usr/local/rvm/scripts/rvm\nbundle exec rake jobs:work RAILS_ENV=production\n' > start_delayed_job.sh
+    chmod +x start_delayed_job.sh
+
+	echo -e 'start on started mongod\nstop on stopping mongod\n\nscript\nexec sudo -u pophealth /home/pophealth/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > 
+	/tmp/delayed_worker.conf
+    sudo mv /tmp/delayed_worker.conf /etc/init/delayed_worker.conf
+    sudo start delayed_worker
+    exit
+
+12. Configure Passenger / Apache
+-------------------------------------------
+
+Install apache and passenger with the following commands:
+
+    sudo -i
+    apt-get install apache2=2.4.*
+    gem install passenger -v '4.0.50'
+
+These should be the dependencies required for passenger:
+
+    apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
+
+Install the apache passenger module.  If you need other dependencies, the installer will tell you:
+
+    passenger-install-apache2-module
+
+The end of the passenger apache module install will tell you to edit two files.
+
+The following set of commands will do those edits for you.  Update the site configuration with:
+
+   cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
+     <VirtualHost *:80>
+       PassengerRuby /usr/local/rvm/wrappers/ruby-2.1.5/ruby
+       DocumentRoot /home/pophealth/popHealth/public
+       TimeOut 1200
+       <Directory /home/pophealth/popHealth/public>
+          AllowOverride all
+          Options -MultiViews
+          # comment out the next line if you're on Apache < 2.4
+          Require all granted
+       </Directory>
+      </VirtualHost>
+    POPHEALTH_SITE_END
+
+Make the default apache site be the cypress provided content:
+
+    rm /etc/apache2/sites-enabled/000-default*
+    ln -s ../sites-available/pophealth /etc/apache2/sites-enabled/000-default.conf
+
+Update the apache configuration with the following commands:
+
+    cat << POPHEALTH_MOD_END > /etc/apache2/conf-available/pophealth
+    SetEnv SECRET_KEY_BASE `cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
+    POPHEALTH_MOD_END
+    ln -s /etc/apache2/conf-available/pophealth /etc/apache2/conf-enabled/pophealth.conf
+
+    cat << PASSENGER_CONF_END > /etc/apache2/mods-available/pophealth.conf
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-4.0.50/buildout/apache2/mod_passenger.so
+    PassengerRoot /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-4.0.50
+    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.1.5/ruby
+    PASSENGER_CONF_END
+    ln -f -s /etc/apache2/mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
+
+Restart apache:
+
+    service apache2 restart
+
+Exit the root shell:
+
+    exit
+
+To open the popHealth web app you'll need the server IP address. Open a web browser and enter
+
+    http://<server_ip_address>/
 
 # 13. Importing test patients
 
 There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 2.6.1 and manually import the zip file using the popHealth administrator user interface.  The test patient zip file can be accessed from 
 https://github.com/OSEHRA/cqmtest/raw/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip.  To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  After the import, you should see a total of 56 patients loaded. To perform the CQM calculation, go to the Administrator->Providers menu, and select "Orphan" provider.  This will take you to the CQM dashboard.  Select any CQM to perform the CQM calculation. 
-
-
