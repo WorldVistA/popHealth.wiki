@@ -207,7 +207,6 @@ Configure delayed job to start up on server startup.  At this point, you should 
     echo -e 'start on started mongod\nstop on stopping mongod\n\nscript\nexec sudo -u pophealth /home/pophealth/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1\nend script\n' > /tmp/delayed_worker.conf
     sudo mv /tmp/delayed_worker.conf /etc/init/delayed_worker.conf
     sudo start delayed_worker
-    exit
 
 # 12. Precompile Assets
 
