@@ -259,6 +259,7 @@ Update the apache configuration with the following commands:
     cat << POPHEALTH_MOD_END > /etc/apache2/conf-available/pophealth
     SetEnv SECRET_KEY_BASE `cat /dev/urandom | env LC_CTYPE=c tr -dc 'a-e0-9' | fold -w 64 | head -n 1`
     POPHEALTH_MOD_END
+
     ln -s /etc/apache2/conf-available/pophealth /etc/apache2/conf-enabled/pophealth.conf
 
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/pophealth.conf
@@ -266,6 +267,7 @@ Update the apache configuration with the following commands:
     PassengerRoot /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-4.0.50
     PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.1.5/ruby
     PASSENGER_CONF_END
+
     ln -f -s /etc/apache2/mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
 
 Restart apache:
