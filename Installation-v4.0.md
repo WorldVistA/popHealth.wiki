@@ -1,4 +1,6 @@
-These instructions are for installing the most up-to-date version of popHealth. There is also a development environment installation instructions.  The difference between the two installations is that these set of instructions use Phusion Passenger/Apache as the web application server. With this installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and see the performance of popHealth, you should use these set of instructions.  The instructions are based on installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number.  
+These instructions are for installing the most up-to-date version of popHealth. The instructions are based on installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number.
+
+There is also a development environment installation instructions.  The difference between the two installations is that these set of instructions use Phusion Passenger/Apache as the web application server. With this installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and see the performance of popHealth, you should use these set of instructions.
 
 **Currently there are some compatibility issues with Firefox. Please use Chrome or IE for the best user experience.**
 
