@@ -71,7 +71,7 @@ First we will need to install some dependencies:
 
 Next install RVM.  This will install RVM for all users
 
-    gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys D39DC0E3
     curl -sSL get.rvm.io | sudo bash -l -s stable
 
 Source the RVM environment so we can use it here:
@@ -226,6 +226,5 @@ This will start the application running on the port given in the command. If the
 
 There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 2.6.1 and manually import the zip file using the popHealth administrator user interface.  The test patient zip file can be accessed from 
 https://github.com/OSEHRA/cqmtest/raw/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip.  To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  After the import, you should see a total of 56 patients loaded. To perform the CQM calculation, go to the Administrator->Providers menu, and select "Orphan" provider.  This will take you to the CQM dashboard.  Select any CQM to perform the CQM calculation. 
-
 
 
