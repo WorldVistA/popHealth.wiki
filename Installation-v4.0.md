@@ -71,7 +71,7 @@ First we will need to install some dependencies:
 
 Next install RVM.  This will install RVM for all users
 
-    gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys D39DC0E3
     curl -sSL get.rvm.io | sudo bash -l -s stable
 
 Source the RVM environment so we can use it here:
