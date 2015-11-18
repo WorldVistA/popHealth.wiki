@@ -233,7 +233,7 @@ Install the apache passenger module.  If you need other dependencies, the insta
 
 The end of the passenger apache module install will tell you to edit two files.
 
-The following set of commands will do those edits for you.  Update the site configuration with: (Please note that the following scripts is based on the pophealth code located at /home/pophealth/popHealth.  Please modify your script accordingly if the code is at a different location)
+The following set of commands will do those edits for you.  Update the site configuration with: (**Please note that the following scripts is based on the pophealth code located at /home/pophealth/popHealth.  Please modify your script accordingly if the code is at a different location**)
 
     cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
      <VirtualHost *:80>
