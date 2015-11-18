@@ -140,7 +140,7 @@ Type 'exit' to exit the mongo shell
 
 # 6. Downloading PopHealth source code
 
-Downloading the pophealth source code from github. The following commands assume that your current directory is located at /home/pophealth
+Downloading the pophealth source code from github. **The following commands assume that your current directory is located at /home/pophealth**
 
     git clone https://github.com/osehra/popHealth.git
     cd popHealth
@@ -198,6 +198,8 @@ You can change the account password once you log in and go to the 'Edit Account'
 
 # 11. Configure Startup Processes
 
+**Please note that the following scripts from step 11 to 13 assumes that the pophealth code are located at /home/pophealth/popHealth.  Please modify the script accordingly if the code are placed at a different location**
+
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the pophealth user:
 
     cd ~
@@ -233,7 +235,7 @@ Install the apache passenger module.  If you need other dependencies, the insta
 
 The end of the passenger apache module install will tell you to edit two files.
 
-The following set of commands will do those edits for you.  Update the site configuration with: (**Please note that the following scripts is based on the pophealth code located at /home/pophealth/popHealth.  Please modify your script accordingly if the code is at a different location**)
+The following set of commands will do those edits for you.  Update the site configuration with: 
 
     cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
      <VirtualHost *:80>
@@ -288,4 +290,3 @@ There are two methods for importing patient data into popHealth - manual upload 
 https://github.com/OSEHRA/cqmtest/raw/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip.  
 
 To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  After the import, you should see a total of 56 patients loaded. To perform the CQM calculation, go to the Administrator->Providers menu, and select "Orphans" provider.  This will take you to the CQM dashboard.  Select reporting period from 1-1-2013 to 12-31-2013 and the CQM to perform the eCQM calculation. Note that the test patient data contain patient encounters dated in 2013 hence you will only see results if the reporting period is set to 2013.
-
