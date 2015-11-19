@@ -215,7 +215,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
 To set up the asset pipeline and make sure all the images and fonts are included, run the following from the application directory
 
     cd popHealth
-    rake assets:precompile
+    rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/home/popheatlh/popHealth
 
 # 13. Configure Passenger / Apache
 
