@@ -4,4 +4,4 @@ Example Usage:
 
     bundle exec rake provider:load_practices_and_providers[testproviderlist.txt] RAILS_ENV=production
 
-Example testproviderlist.txt
+Example [testproviderlist.txt](https://github.com/OSEHRA/popHealth/blob/master/test/fixtures/testProviderList.txt)
