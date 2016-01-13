@@ -2,6 +2,6 @@ This rake task allows creating both practices and providers from a single JSON f
 
 Example Usage:
 
-    bundle exec rake provider:load_practices_and_providers[testproviderlist.txt] RAILS_ENV=production
+    bundle exec rake provider:load_practices_and_providers[test/fixtures/testProviderList.txt] RAILS_ENV=production
 
 Example JSON file: [testproviderlist.txt](https://github.com/OSEHRA/popHealth/blob/master/test/fixtures/testProviderList.txt)
