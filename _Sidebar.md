@@ -12,4 +12,5 @@
 * [popHealth 3.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v3.0)
 
 ### Documentation
+* [Architecture](https://github.com/OSEHRA/popHealth/wiki/Architecture)
 * [popHealth API](http://pophealth-demo.osehra.org/apipie)
