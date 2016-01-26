@@ -235,7 +235,7 @@ Install the apache passenger module.  If you need other dependencies, the insta
 
 The end of the passenger apache module install will tell you to edit two files.
 
-The following set of commands will do those edits for you.  Update the site configuration with: 
+The following set of commands will do those edits for you.  Update the site configuration with (please note that the script below assume that the pophealth code is installed on /home/pophealth/popHealth): 
 
     cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
      <VirtualHost *:80>
@@ -251,7 +251,7 @@ The following set of commands will do those edits for you.  Update the site con
       </VirtualHost>
     POPHEALTH_SITE_END
 
-Make the default apache site be the cypress provided content:
+Make the default apache site be the pophealth provided content:
 
     rm /etc/apache2/sites-enabled/000-default*
     ln -s ../sites-available/pophealth /etc/apache2/sites-enabled/000-default.conf
