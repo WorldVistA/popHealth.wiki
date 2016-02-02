@@ -15,3 +15,4 @@
 * [Architecture](https://github.com/OSEHRA/popHealth/wiki/Architecture)
 * [popHealth API](http://pophealth-demo.osehra.org/apipie)
 * [Cypress System Test](https://github.com/OSEHRA/popHealth/wiki/popHealth-Cypress-System-Test)
+* [popHealth Software Design Document](https://www.osehra.org/sites/default/files/pophealth_SDD.pdf)
