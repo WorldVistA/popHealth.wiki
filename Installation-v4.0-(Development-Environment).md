@@ -72,7 +72,7 @@ First we will need to install some dependencies:
 Next install RVM.  This will install RVM for all users
 
     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys D39DC0E3
-    curl -sSL get.rvm.io | sudo bash -l -s stable
+    curl -sSL get.rvm.io | bash -l -s stable
 
 Source the RVM environment so we can use it here:
 
@@ -182,10 +182,10 @@ to
 
 Save and close the file. More information about 'Multiple Practice mode' and role-based access can be found in the Pull request here - https://github.com/OSEHRA/popHealth/pull/10
 
-***Switching from one mode to another is not supported and may cause issues with the application. If you want to switch from one mode to the other, you have to first empty the collections for providers, patients, users, practices, and the caches from MongoDB, and then proceed with #10.
+***Switching from one mode to another is not supported and may cause issues with the application. If you want to switch from one mode to the other, you have to first empty the collections for providers, patients, users, practices, and the caches from MongoDB, and then proceed with #9.
 
 
-# 10. Creating an administrator user account
+# 9. Creating an administrator user account
 
 To create the default admin user account, run the following command:
 
@@ -196,7 +196,7 @@ Password: pophealth
 
 You can change the account password once you log in and go to the 'Edit Account' page from the top right menu.
 
-# 11. Starting popHealth's background processes
+# 10. Starting popHealth's background processes
 
 Certain tasks such as calculating measures and importer records are handled via a set of job queues and background worker processes that must be running in order for the application to function correctly.  The tasks are placed into one of three different queues, calculation, rollup, or import.  The simplest means to run these tasks is to use a single worker that will execute all of the jobs as they are added to the queue. This can be done by executing the following command.
 
@@ -213,7 +213,7 @@ As popHealth is using Delayed Job as the background processing library a number 
 For further information on Delayed Job please consult the documentation which can be found here https://github.com/collectiveidea/delayed_job.
 
 
-# 12. Starting the application server
+# 11. Starting the application server
 
 Starting the application is very simple by running the following command from within the applications root directory.
 
@@ -222,7 +222,7 @@ Starting the application is very simple by running the following command from wi
 This will start the application running on the port given in the command. If the -p <port> option is left off then the application will start on the default port of 3000.  Once started you will be able to access the app in a browser by navigating to http://localhost:<port>.  From there click on the "Create New User" link to add a new user to get started with popHealth.
 
 
-# 13. Importing test patients
+# 12. Importing test patients
 
 There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 2.6.1 and manually import the zip file using the popHealth administrator user interface.  The test patient zip file can be accessed from 
 https://github.com/OSEHRA/cqmtest/raw/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip.  To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  After the import, you should see a total of 56 patients loaded. To perform the CQM calculation, go to the Administrator->Providers menu, and select "Orphan" provider.  This will take you to the CQM dashboard.  Select any CQM to perform the CQM calculation. 
