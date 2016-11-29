@@ -77,7 +77,9 @@ Next install RVM.  This will install RVM for all users
 Source the RVM environment so we can use it here:
 
     bash
-    source /usr/local/rvm/scripts/rvm (or ~/.rvm/scripts/rvm)
+    source /usr/local/rvm/scripts/rvm 
+
+*****NOTE: If the above path does not exist, try replacing it with: ~/.rvm/scripts/rvm *****
   
 Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
 
@@ -109,9 +111,11 @@ Close the admin console by running:
 
 setup rvm for the admin user:
     
-    source /etc/profile.d/rvm.sh (or ~/.rvm/scripts/rvm)
+    source /etc/profile.d/rvm.sh
     rvm use 2.1.5
     rvm --default 2.1.5
+
+*****NOTE: If the above path (/etc/profile.d/rvm.sh) does not exist, try replacing it with: ~/.rvm/scripts/rvm *****
 
 
 # 5. Installing MongoDB
