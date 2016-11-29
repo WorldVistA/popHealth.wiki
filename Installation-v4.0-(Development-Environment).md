@@ -145,7 +145,7 @@ Downloading the pophealth source code from github. The following commands assume
     git clone https://github.com/osehra/popHealth.git
     cd popHealth
 
-*****NOTE: If you get a message about "ruby-2.1.2 not being installed" when you cd into the popHealth directory, open the '.ruby-version' file in the popHealth directory (e.g.: sudo nano ./.ruby-verion) and change the version number shown to the version of ruby specified previously in the directions.*****
+*****NOTE: If you get a message about "ruby-2.1.2 not being installed" when you cd into the popHealth directory, open the '.ruby-version' file in the popHealth directory (e.g.: sudo nano ./.ruby-verion) and change the version number shown to the version of ruby specified previously in step 4 of these directions.*****
 
 Install popHealth and all its dependencies:
 
