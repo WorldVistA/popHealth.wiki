@@ -145,6 +145,8 @@ Downloading the pophealth source code from github. The following commands assume
     git clone https://github.com/osehra/popHealth.git
     cd popHealth
 
+*****NOTE: If you get a message about "ruby-2.1.2 not being installed" when you cd into the popHealth directory, open the '.ruby-version' file in the popHealth directory (e.g.: sudo nano ./.ruby-verion) and change the version number shown to the version of ruby specified previously in the directions.*****
+
 Install popHealth and all its dependencies:
 
     bundle install
@@ -226,4 +228,3 @@ This will start the application running on the port given in the command. If the
 
 There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 2.6.1 and manually import the zip file using the popHealth administrator user interface.  The test patient zip file can be accessed from 
 https://github.com/OSEHRA/cqmtest/raw/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip.  To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  After the import, you should see a total of 56 patients loaded. To perform the CQM calculation, go to the Administrator->Providers menu, and select "Orphan" provider.  This will take you to the CQM dashboard.  Select any CQM to perform the CQM calculation. 
-
