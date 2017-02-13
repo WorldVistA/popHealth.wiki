@@ -131,9 +131,9 @@ To test connection (wait at least 15 seconds to let the db start up), run the co
     mongo
 
 This should output 
-**_MongoDB shell version: 2.6.x_**
+**_MongoDB shell version: 3.0.x_**
 
-Note that the version must read 2.4.0 or later (at the time these instructions were written, the current release version of mongodb was 2.6.11).
+Note that the version must read 3.0.9 or later (at the time these instructions were written, the current release version of mongodb was 2.6.11).
 
 Type 'exit' to exit the mongo shell
 
