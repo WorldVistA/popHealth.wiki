@@ -133,7 +133,7 @@ To test connection (wait at least 15 seconds to let the db start up), run the co
 This should output 
 **_MongoDB shell version: 3.0.x_**
 
-Note that the version must read 3.0.9 or later (at the time these instructions were written, the current release version of mongodb was 2.6.11).
+Note that the version must read 3.0.9 or later.
 
 Type 'exit' to exit the mongo shell
 
@@ -163,7 +163,7 @@ https://uts.nlm.nih.gov/home.html
 
 **Run the following command to download and install the measure bundle**
 
-    bundle exec rake pophealth:download_update_install version=2.6.0 RAILS_ENV=production
+    bundle exec rake pophealth:download_update_install version=2016 RAILS_ENV=production
 
 # 8. Configure popHealth mode 
 
@@ -173,15 +173,15 @@ The 'Regular mode' functions the same way popHealth has been functioning to date
 
 The 'Multiple Practice mode' is for users that want to report on multiple organizations at once, and have aggregate report capabilities. This mode allows multiple sites/groups/practices/clinics in the same instance of popHealth, while segregating the data through user accounts and role based access.
 
-The popHealth instance is set to 'Regular Mode' by default. To switch to the 'Multiple Practice mode', please do the following:
+The popHealth instance is set to 'Multiple Practice Mode' by default. To switch to the 'Multiple Practice mode', please do the following:
 
 In the file **popHealth.yml** which resides in the **config** folder in the application directory, (filepath - config/popHealth.yml), change the line
 
-    use_opml_structure: true
+    use_opml_structure: false
 
 to
 
-    use_opml_structure: false
+    use_opml_structure: true
 
 Save and close the file. More information about 'Multiple Practice mode' and role-based access can be found in the Pull request here - https://github.com/OSEHRA/popHealth/pull/10
 
