@@ -59,7 +59,7 @@ Git is a source control system.  It will be used later to download the popHealt
 
     sudo apt-get install -y git-core
 
-# 4. Installing RVM and Ruby 2.1.5
+# 4. Installing RVM and Ruby 2.2.5
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the popHealth application.
 
@@ -87,19 +87,19 @@ Next we want to set the autolibs flag in rvm
    
     rvm autolibs enable
 
-Next we want to install Ruby 2.1.5 using RVM
+Next we want to install Ruby 2.2.5 using RVM
 
-    rvm install 2.1.5
+    rvm install 2.2.5
 
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
-Set ruby version 2.1.5 to be the default version:
+Set ruby version 2.2.5 to be the default version:
 
-    rvm --default 2.1.5
+    rvm --default 2.2.5
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
-    gem install bundler -v '1.7.2'
+    gem install bundler -v '1.13.6'
 
 Close the admin console by running:
 
@@ -108,8 +108,8 @@ Close the admin console by running:
 setup rvm for the admin user:
     
     source /etc/profile.d/rvm.sh
-    rvm use 2.1.5
-    rvm --default 2.1.5
+    rvm use 2.2.5
+    rvm --default 2.2.5
 
 
 # 5. Installing MongoDB
@@ -149,6 +149,7 @@ Downloading the pophealth source code from github. **The following commands assu
 Install popHealth and all its dependencies:
 
     bundle install
+    bower install
 
 
 # 7. Import the measure bundle
@@ -167,7 +168,7 @@ https://uts.nlm.nih.gov/home.html
 
 popHealth has two modes - 'Multiple Practice mode', and 'Regular mode'.
 
-The 'Regular mode' functions the same way popHealth has been functioning to date.
+The 'Regular mode' functions the same way popHealth has been functioning since it was created by Mitre for use by a single organization.
 
 The 'Multiple Practice mode' is for users that want to report on multiple organizations at once, and have aggregate report capabilities. This mode allows multiple sites/groups/practices/clinics in the same instance of popHealth, while segregating the data through user accounts and role based access.
 
@@ -240,7 +241,7 @@ The following set of commands will do those edits for you.  Update the site con
 
     cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
      <VirtualHost *:80>
-       PassengerRuby /usr/local/rvm/wrappers/ruby-2.1.5/ruby
+       PassengerRuby /usr/local/rvm/wrappers/ruby-2.2.5/ruby
        DocumentRoot /home/pophealth/popHealth/public
        TimeOut 1200
        <Directory /home/pophealth/popHealth/public>
@@ -266,9 +267,9 @@ Update the apache configuration with the following commands:
     ln -s /etc/apache2/conf-available/pophealth /etc/apache2/conf-enabled/pophealth.conf
 
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/pophealth.conf
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-4.0.50/buildout/apache2/mod_passenger.so
-    PassengerRoot /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-4.0.50
-    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.1.5/ruby
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-4.0.50/buildout/apache2/mod_passenger.so
+    PassengerRoot /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-4.0.50
+    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.2.5/ruby
     PASSENGER_CONF_END
 
     ln -f -s /etc/apache2/mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
