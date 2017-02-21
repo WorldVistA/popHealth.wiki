@@ -2,19 +2,17 @@ These instructions are for installing the most up-to-date version of popHealth. 
 
 There is also a development environment installation instructions.  The difference between the two installations is that these set of instructions use Phusion Passenger/Apache as the web application server. With this installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and is concerned with the system performance of popHealth, you should use these set of instructions.
 
-**Currently there are some compatibility issues with Firefox. Please use Chrome or IE for the best user experience.**
-
 You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
 
-The instructions assume that a system user named 'pophealth' wants to install the app in their home directory. This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below. 
+**The instructions assume that a system user named 'pophealth' wants to install the app in their home directory.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below. 
 
 # 1. Installing Ubuntu
 
 
-The ISO for ubuntu 14.04 LTS can be downloaded from the following URL:
-http://releases.ubuntu.com/trusty/
+The ISO for ubuntu 16.04 LTS can be downloaded from the following URL:
+http://releases.ubuntu.com/xenial/
 
-These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-14.04.2-server-amd64.iso).
+These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-16.04-server-amd64.iso).
 
 Installing Ubuntu is a fairly straight-forward process, but for more details on installing Ubuntu please visit the following URLs:
 
@@ -22,13 +20,13 @@ Installing Ubuntu is a fairly straight-forward process, but for more details on 
 https://help.ubuntu.com/community/GraphicalInstall
 
 **Installation using the Alternate CD (more configuration options):**
-https://help.ubuntu.com/14.04/installation-guide/index.html
+https://help.ubuntu.com/16.04/installation-guide/index.html
 
-Once Ubuntu has been installed you need to update the Apt packages.  Apt is a software package management system used by Ubuntu.  **Note:** the last command in the group below is only necessary if any packages were actually upgraded.
+Once Ubuntu has been installed you need to update the software on the computer using Apt.  Apt is a software package management system used by Ubuntu. Note: the last command in the group below is only necessary if any packages were actually upgraded.
 
     sudo apt-get update
-    sudo apt-get upgrade
-    sudo shutdown -r now
+    sudo apt-get -y upgrade
+    sudo reboot
 
 # 2. Configure Proxy Settings
 
@@ -59,7 +57,7 @@ Set proper permissions on the new file:
 
 Git is a source control system.  It will be used later to download the popHealth source code.
 
-    sudo apt-get install git-core
+    sudo apt-get install -y git-core
 
 # 4. Installing RVM and Ruby 2.1.5
 
