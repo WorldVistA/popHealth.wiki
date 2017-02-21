@@ -289,6 +289,7 @@ To open the popHealth web app you'll need the server IP address. Open a web brow
 # 14. Importing test patients
 
 There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 3.1 and manually import the zip file using the popHealth administrator user interface.  The test patient zip file can be accessed from 
-https://github.com/OSEHRA/cqmtest/raw/master/cypress2.6-OSEHRA-popHealth/patient_qrda_pophealth.zip.  
+
+https://github.com/OSEHRA/cqmtest/blob/master/cypress3.1/OSEHRA_587fd39363623907a027815c.zip.
 
 To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  Assuming that you are using the "Multiple Practice" mode, first create a practice, then select the newly created practice when importing a specific patient zip file for a given measure.  After the import, you should see a total of a number patients loaded. To perform the CQM calculation, go to the Administrator->Providers menu, and select the practice provider.  This will take you to the CQM dashboard.  Select reporting period from 1-1-2015 to 12-31-2015 and the CQM associated with the patient file to perform the eCQM calculation. Note that the test patient data contain patient encounters dated in 2015 hence you will only see results if the reporting period is set to 2015.
