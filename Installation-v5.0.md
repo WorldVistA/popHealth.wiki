@@ -151,6 +151,7 @@ Install popHealth and all its dependencies:
     bundle install
 
 Install bower
+
     sudo apt-get install nodejs
     sudo apt install nodejs-legacy
     sudo apt-get install npm
