@@ -149,8 +149,12 @@ Downloading the pophealth source code from github. **The following commands assu
 Install popHealth and all its dependencies:
 
     bundle install
-    bower install
 
+Install bower
+    sudo apt-get install nodejs
+    sudo apt install nodejs-legacy
+    sudo apt-get install npm
+    sudo npm install -g bower
 
 # 7. Import the measure bundle
 
