@@ -156,6 +156,8 @@ Install bower
     sudo apt install nodejs-legacy
     sudo apt-get install npm
     sudo npm install -g bower
+    rm -rf vendor/assets/components/*
+    bower install
 
 # 7. Import the measure bundle
 
@@ -177,7 +179,7 @@ The 'Regular mode' functions the same way popHealth has been functioning since i
 
 The 'Multiple Practice mode' is for users that want to report on multiple organizations at once, and have aggregate report capabilities. This mode allows multiple sites/groups/practices/clinics in the same instance of popHealth, while segregating the data through user accounts and role based access.
 
-The popHealth instance is set to 'Multiple Practice Mode' by default. To switch to the 'Multiple Practice mode', please do the following:
+The popHealth instance is set to 'Multiple Practice Mode' by default. To switch to the 'Regular mode', please do the following:
 
 In the file **popHealth.yml** which resides in the **config** folder in the application directory, (filepath - config/popHealth.yml), change the line
 
