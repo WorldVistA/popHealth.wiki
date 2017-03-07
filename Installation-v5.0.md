@@ -111,6 +111,8 @@ setup rvm for the admin user:
     rvm use 2.2.5
     rvm --default 2.2.5
 
+*****NOTE: If the above path (/etc/profile.d/rvm.sh) does not exist, try replacing it with: ~/.rvm/scripts/rvm *****
+
 
 # 5. Installing MongoDB
 
@@ -136,8 +138,6 @@ Note that the version must read 3.0.9 or later.
 Type 'exit' to exit the mongo shell
 
     exit
-
-
 
 # 6. Downloading PopHealth source code
 
@@ -191,7 +191,7 @@ to
 
 Save and close the file. More information about 'Multiple Practice mode' and role-based access can be found in the Pull request here - https://github.com/OSEHRA/popHealth/pull/10
 
-***_**Switching from one mode to another is not supported and may cause issues with the application**_. If you want to switch from one mode to the other, you have to first empty the collections for providers, patients, users, practices, and the caches from MongoDB, and then proceed with #10.
+***_**Switching from one mode to another is not supported and may cause issues with the application**_. If you want to switch from one mode to the other, you have to first empty the collections for providers, patients, users, practices, and the caches from MongoDB, and then proceed with #7.
 
 
 # 10. Creating an administrator user account
