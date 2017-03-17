@@ -158,6 +158,9 @@ popHealth releases measure bundles that contain the measure artifacts that are n
 In addition to the measure bundle, the value sets need to be loaded into popHealth from the NLM VSAC Service. You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
+**Run the following commands to create a needed folder**
+    sudo mkdir bundles
+
 **Run the following command to download and install the measure bundle**
 
     bundle exec rake pophealth:download_update_install version=2.6.0 RAILS_ENV=production
