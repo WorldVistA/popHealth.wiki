@@ -144,6 +144,7 @@ Downloading the pophealth source code from github. **The following commands assu
 
     git clone https://github.com/osehra/popHealth.git
     cd popHealth
+    git checkout 2997442a1cbb45669dbaf30235bf71f0dc68af63
 
 Install popHealth and all its dependencies:
 
