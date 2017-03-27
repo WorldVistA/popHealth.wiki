@@ -16,8 +16,9 @@
    1. Download test data
    2. Import test data into popHealth
        * Specify a practice and import QRDA-1 file for a given measure 
-   3. Run specific measures
+   3. From the provider list, select the practice used for the imported patient file
+   4. Select the measure from the left panel of the dashboard. Use the Filters search field to quickly find the desired measure, i.e., type in the cms##.
    4. Export CAT1 and CAT3 results for C2, C3, or C4 tests
-   5. Upload result to Cypress
+   5. Upload results to Cypress
    6. Check all passing measure without error
 
