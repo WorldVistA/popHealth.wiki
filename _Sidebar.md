@@ -4,7 +4,7 @@
 * [PopHealth JIRA](http://issues.osehra.org/browse/POP-285?jql=project%20%3D%20POP%20AND%20status%20%3D%20Open%20ORDER%20BY%20priority%20DESC)
 * [PopHealth Developer Group](https://www.osehra.org/user/login?destination=group/node/2953/subscribe/og_user_node)
 * [Community Demo Servers](https://github.com/OSEHRA/popHealth/wiki/Community-Demo-Servers)
-* [v5.0.0 Release Notes](https://github.com/OSEHRA/popHealth/wiki/V5.0.0-Release-Note)
+* [V5.0-Release-Note](https://github.com/OSEHRA/popHealth/wiki/V5.0-Release-Note)
 
 ### Install Instructions
 * [popHealth 5.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.0)
