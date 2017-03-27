@@ -12,6 +12,7 @@ Instruction for Enabling Static Baseline Report
 
 3. Loading is done via the command line:
   rake import:measure_baselines[json_path,clear_existing], Where clear_existing allows you to clear out all existing baselines before loading the new file.
+
 Example of the command:
 `rake import:measure_baselines[test/fixtures/measure_baselines.json,true] RAILS_ENV=production`
 
