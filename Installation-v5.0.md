@@ -99,7 +99,7 @@ Set ruby version 2.2.5 to be the default version:
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
-    gem install bundler -v '1.13.6'
+    gem install bundler -v '1.14.6'
 
 Close the admin console by running:
 
