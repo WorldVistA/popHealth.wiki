@@ -254,7 +254,6 @@ The following set of commands will do those edits for you.  Update the site con
        <Directory /home/pophealth/popHealth/public>
           AllowOverride all
           Options -MultiViews
-          # comment out the next line if you're on Apache < 2.4
           Require all granted
        </Directory>
       </VirtualHost>
