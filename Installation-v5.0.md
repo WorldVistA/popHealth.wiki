@@ -232,7 +232,7 @@ Install apache and passenger with the following commands:
 
     sudo -i
     apt-get install apache2=2.4.*
-    gem install passenger -v '4.0.50'
+    gem install passenger -v '5.1.2'
 
 These should be the dependencies required for passenger:
 
@@ -274,9 +274,11 @@ Update the apache configuration with the following commands:
     ln -s /etc/apache2/conf-available/pophealth /etc/apache2/conf-enabled/pophealth.conf
 
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/pophealth.conf
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-4.0.50/buildout/apache2/mod_passenger.so
-    PassengerRoot /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-4.0.50
-    PassengerDefaultRuby /usr/local/rvm/wrappers/ruby-2.2.5/ruby
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-5.1.2/buildout/apache2/mod_passenger.so
+    <IfModule mod_passenger.c>
+       PassengerRoot /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-5.1.2
+       PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.2.5/wrappers/ruby
+    </IfModule>
     PASSENGER_CONF_END
 
     ln -f -s /etc/apache2/mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
