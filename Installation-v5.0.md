@@ -225,7 +225,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
       Type=simple
       User=pophealth
       WorkingDirectory=/home/pophealth/popHealth
-      ExecStart=/home/pophealth/start_delayed_job.sh >> /tmp/delayed_worker.log 2>&1
+      ExecStart=/home/pophealth/start_delayed_job.sh
       TimeoutSec=120
 
       [Install]
