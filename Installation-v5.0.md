@@ -233,6 +233,7 @@ Configure delayed job to start up on server startup.  At this point, you should 
     DELAYED_WORKER_END     
 
 You will then need to start and enable the service:
+    
     sudo systemctl enable pophealth_delayed_worker
     sudo systemctl start pophealth_delayed_worker
 
