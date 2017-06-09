@@ -9,7 +9,7 @@ In this example, replace USERNAME and PASSWORD with the username and password yo
 Please note: the popHealth API interface has a bug.  You will receive a "Can't verify CSRF token authenticity" error when issuing the above command.  Please make the following change to line 4 of the source file -
  https://github.com/OSEHRA/popHealth/blob/master/app/controllers/application_controller.rb 
 
-#protect_from_forgery :with => :exception
-protect_from_forgery unless: -> { request.format.json? }
+`#protect_from_forgery :with => :exception
+protect_from_forgery unless: -> { request.format.json? }`
 
 This will allow you to run the API.  This is a temporary fix until we develop the correct fix.
