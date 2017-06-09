@@ -10,6 +10,6 @@ Please note: the popHealth API interface has a bug.  You will receive a "Can't v
  https://github.com/OSEHRA/popHealth/blob/master/app/controllers/application_controller.rb
 
 #protect_from_forgery :with => :exception
-protect_from_forgery unless: -> { request.format.json? }
+ protect_from_forgery unless: -> { request.format.json? }
 
 This will allow you to run the API.  This is a temporary fix until we develop the correct fix.
