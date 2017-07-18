@@ -1,6 +1,10 @@
-## Setting up popHealth for API access
+## Setting Up PopHealth For API Access
 From popHealth configuration file (located in popHealth/config/popHealth.yml), set the “enable_csrf_for_apis” parameter to false
 
 ``enable_csrf_for_apis: false``
 
-SaveRestart apache server and pophealth_delayed_worker process
+Save the file and restart apache server and pophealth_delayed_worker process.
+The following examples use [Postman](https://www.getpostman.com/) application to access the popHealth REST interface.
+
+## How to Pass the Credentials to the API?
+popHealth uses “Basic Auth”.  Every service call requires user/password for authentication.  Example: Retrieve a list of popHealth users - GET /api/admin/users.  Note the setting for “Basic Auth”.
