@@ -7,5 +7,5 @@ Save the file and restart apache server and pophealth_delayed_worker process.
 The following examples use [Postman](https://www.getpostman.com/) application to access the popHealth REST interface.
 
 ## How to Pass the Credentials to the API?
-popHealth uses “Basic Auth”.  Every service call requires user/password for authentication.  Example: Retrieve a list of popHealth users - GET /api/admin/users.  Note the setting for “Basic Auth”.
+popHealth uses “Basic Auth”.  Every service call requires user/password for authentication.  Example: Retrieve a list of popHealth users - [GET /api/admin/users](http://pophealth-demo.osehra.org/apipie/5.0/Admin::Users/index.html).  Note the setting for “Basic Auth” and the returned JSON data.
 ![API Authentication](https://osehra.org/sites/default/files/Authentication.png)
