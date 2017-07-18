@@ -8,3 +8,4 @@ The following examples use [Postman](https://www.getpostman.com/) application to
 
 ## How to Pass the Credentials to the API?
 popHealth uses “Basic Auth”.  Every service call requires user/password for authentication.  Example: Retrieve a list of popHealth users - GET /api/admin/users.  Note the setting for “Basic Auth”.
+![API Authentication](https://osehra.org/sites/default/files/Authentication.png)
