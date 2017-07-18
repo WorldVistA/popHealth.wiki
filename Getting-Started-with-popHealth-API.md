@@ -9,3 +9,6 @@ The following examples use [Postman](https://www.getpostman.com/) application to
 ## How to Pass the Credentials to the API?
 popHealth uses “Basic Auth”.  Every service call requires user/password for authentication.  Example: Retrieve a list of popHealth users - [GET /api/admin/users](http://pophealth-demo.osehra.org/apipie/5.0/Admin::Users/index.html).  Note the setting for “Basic Auth” and the returned JSON data.
 ![API Authentication](https://osehra.org/sites/default/files/Authentication.png)
+## How to import a single patient file (Cat I or C-CDA) to a practice
+Use [POST /api/patients](http://pophealth-demo.osehra.org/apipie/5.0/patients/create.html).  Note that the setting for Authorization doesn’t change.   The example below shows the “Body” setup for the Post call.
+![Load Patient File](https://osehra.org/sites/default/files/Load_XML.png)
