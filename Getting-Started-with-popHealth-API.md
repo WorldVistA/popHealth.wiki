@@ -15,3 +15,10 @@ Use [POST /api/patients](http://pophealth-demo.osehra.org/apipie/5.0/patients/cr
 ## How to import a (Cat I or C-CDA) patient zip file to a practice
 Use [POST /api/admin/patients](http://pophealth-demo.osehra.org/apipie/5.0/Admin::Patients/create.html).  The example below shows the “Body” setup for the Post call and the response indicating patient file has been uploaded.
 ![Load Zip File](https://osehra.org/sites/default/files/Load_zip.png)
+## How to Start a Measure Calculation 
+Use POST /api/queries.  The example below shows the “Body” setup for the Post call.
+Note that we used the “raw” with JSON(application/json) format to transmit the parameters.
+* measure_id  -  hqmf_id of the measure.  You can find it from the following page in popHealth application - http://pophealth-demo.osehra.org/#admin/measures
+* effective_date - the end date of the reporting period.  Use the epoch converter - https://www.epochconverter.com/ to convert dates from 12-31-2015
+* effective_start_date – the start date of the reporting period, i.e., 1-1-2015
+* providers – object id of the provider for “Practice OSEHRA”.  This value is obtained from the Mongodb using Robomongo viewer
