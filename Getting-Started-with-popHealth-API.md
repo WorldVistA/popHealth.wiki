@@ -27,6 +27,7 @@ Note that we used the “raw” with JSON(application/json) format to transmit t
 ![Start a Measure Calculation](https://osehra.org/sites/default/files/Calculate_measure.png)
 ## How to Retrieve the Results of a Measure Calculation
 Use GET /api/queries/:id.  The :id in the GET call is the query cache id that was return from the previous call to start a measure calculation.  It is first value from the returned JSON object.  Note that the JSON response from the previous query indicates a status of "queued". How do we know that the measure calculation is completed?  One way is to poll for the status to change to “completed”.  Another way, suggested by Christian Arias of Qualifacts, is to use a message broker (RabbitMQ) inside the execution of the PopHealth Jobs in order to notify either the job is done or not.  During the execution of the job you send messages to a queue to notify the status of the job and calling application consumes this messages in order to know either the calculation is done or not.
+![Retrieve Measure](https://osehra.org/sites/default/files/Retrieve_measure.png)
 ## How to Export the QRDA-3 XML Report for the Calculated Measure
 Use [GET /api/reports/*qrda_cat3.xml](http://pophealth-demo.osehra.org/apipie/5.0/reports/cat3.html)
 The parameters are passed in the GET call like query string.  The parameter definitions are same as those used in the POST /api/queries to start a measure calculation.  For example, 
