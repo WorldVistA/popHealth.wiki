@@ -3,6 +3,8 @@ From popHealth configuration file (located in popHealth/config/popHealth.yml), s
 
 ``enable_csrf_for_apis: false``
 
+> Be aware that this will disable [CSRF](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)) for **all** API calls.  This may be acceptable if your popHealth is hosted behind a firewall, but may be considered a security risk for a publicly facing instance.
+
 Save the file and restart apache server and pophealth_delayed_worker process.
 The following examples use [Postman](https://www.getpostman.com/) application to access the popHealth REST interface.
 
