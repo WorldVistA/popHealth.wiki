@@ -21,7 +21,7 @@ Note that we used the “raw” with JSON(application/json) format to transmit t
 * measure_id  -  hqmf_id of the measure.  You can find it from the following page in popHealth application - http://pophealth-demo.osehra.org/#admin/measures
 * effective_date - the end date of the reporting period.  Use the epoch converter - https://www.epochconverter.com/ to convert dates from 12-31-2015
 * effective_start_date – the start date of the reporting period, i.e., 1-1-2015
-* providers – object id of the provider for “Practice OSEHRA”.  This value is obtained from the Mongodb using Robomongo viewer
+* providers – object id of the provider for “Practice OSEHRA”.  This value can be obtained from a call to [GET /api/practices](http://pophealth-demo.osehra.org/apipie/5.0/Admin::Practices/index.html).
 ![Start a Measure Calculation](https://osehra.org/sites/default/files/Calculate_measure.png)
 ## How to Retrieve the Results of a Measure Calculation
 Use GET /api/queries/:id.  The :id in the GET call is the query cache id that was return from the previous call to start a measure calculation.  It is first value from the returned JSON object.  Note that the JSON response from the previous query indicates a status of "queued". How do we know that the measure calculation is completed?  One way is to poll for the status to change to “completed”.  Another way, suggested by Christian Arias of Qualifacts, is to use a message broker (RabbitMQ) inside the execution of the PopHealth Jobs in order to notify either the job is done or not.  During the execution of the job you send messages to a queue to notify the status of the job and calling application consumes this messages in order to know either the calculation is done or not.
