@@ -1,4 +1,4 @@
-> A note of thanks to Christian Arias of Qualifacts for contributing the content of the this documentation.
+> A note of thanks to Christian Arias of Qualifacts for contributing the content of this documentation.
 
 ## Setting Up PopHealth For API Access
 From popHealth configuration file (located in popHealth/config/popHealth.yml), set the “enable_csrf_for_apis” parameter to false
