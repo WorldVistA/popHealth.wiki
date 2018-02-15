@@ -173,6 +173,7 @@ https://uts.nlm.nih.gov/home.html
 
 Make sure that the following responses are displayed on the screen to show that the measure bundle is installed without any issue.
 > Successfully imported bundle at: bundles/bundle-2016.zip
+>
 > Imported into environment: PRODUCTION
 > Loaded all measures
 > Sub-Measures Loaded: 150
