@@ -172,15 +172,14 @@ https://uts.nlm.nih.gov/home.html
     bundle exec rake pophealth:download_update_install version=2016 RAILS_ENV=production
 
 Make sure that the following responses are displayed on the screen to show that the measure bundle is installed without any issue.
-> Successfully imported bundle at: bundles/bundle-2016.zip
->
-> Imported into environment: PRODUCTION
-> Loaded all measures
-> Sub-Measures Loaded: 150
-> Test Patients Loaded: 307
-> Extensions Loaded: 2
-> Value Sets Loaded: 818
-> Cleaning out records and caches
+>Successfully imported bundle at: bundles/bundle-2016.zip
+>Imported into environment: PRODUCTION
+>Loaded all measures
+>Sub-Measures Loaded: 150
+>Test Patients Loaded: 307
+>Extensions Loaded: 2
+>Value Sets Loaded: 818
+>Cleaning out records and caches
 
 # 8. Configure popHealth mode 
 
