@@ -167,18 +167,24 @@ popHealth releases measure bundles that contain the measure artifacts that are n
 In addition to the measure bundle, the value sets need to be loaded into popHealth from the NLM VSAC Service. You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
+Note before you install the 2017 measure bundle, make sure to run the following command in Mongo.  It will allow the measure bundle to get installed without stopping, else you will get an "Index Key Too Long" error.
+    
+    mongo
+    > db.adminCommand( { setParameter: 1, failIndexKeyTooLong: false } )
+    > exit
+
 **Run the following command to download and install the measure bundle**
 
-    bundle exec rake pophealth:download_update_install version=2016 RAILS_ENV=production
-
+    bundle exec rake pophealth:download_update_install version=2017 RAILS_ENV=production
+  
 Make sure that the following responses are displayed on the screen to show that the measure bundle is installed without any issue.
->Successfully imported bundle at: bundles/bundle-2016.zip
+>Successfully imported bundle at: bundles/bundle-2017.zip
 > >Imported into environment: PRODUCTION
 > >Loaded all measures
->Sub-Measures Loaded: 150
->Test Patients Loaded: 307
+>Sub-Measures Loaded: 108
+>Test Patients Loaded: 383
 >Extensions Loaded: 2
->Value Sets Loaded: 818
+>Value Sets Loaded: 757
 >Cleaning out records and caches
 
 # 8. Configure popHealth mode 
