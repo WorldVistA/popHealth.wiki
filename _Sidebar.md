@@ -7,8 +7,8 @@
 * [V5.0-Release-Note](https://github.com/OSEHRA/popHealth/wiki/V5.0-Release-Note)
 
 ### Install Instructions
-* [popHealth 5.1](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.1)
-* [popHealth 5.1 - Development Environment](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.0-(Development-Environment))
+* [popHealth 5.1 (Pre-release)](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.1)
+* [popHealth 5.1 (Pre-release) - Development Environment](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.0-(Development-Environment))
 * [popHealth 5.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.0)
 * [popHealth 5.0 - Development Environment](https://github.com/OSEHRA/popHealth/wiki/Installation-v4.0-(Development-Environment))
 
