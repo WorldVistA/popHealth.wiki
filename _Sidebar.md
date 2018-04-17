@@ -21,3 +21,4 @@
 * [Cypress System Test](https://github.com/OSEHRA/popHealth/wiki/Cypress-System-Test)
 * [popHealth Software Design Document](https://www.osehra.org/sites/default/files/pophealth_SDD.pdf)
 * [Static Baseline Report Setup](https://github.com/OSEHRA/popHealth/wiki/Static-Baseline-Report-Setup)
+* [popHealth Troubleshooting Guide] (https://github.com/OSEHRA/popHealth/wiki/PopHealth-Troubleshooting-Guide)
