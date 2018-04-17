@@ -26,7 +26,7 @@ Job ImportArchiveJob (id=…) (queue=patient_import) RUNNING
 Job ImportArchiveJob (id=…) (queue=patient_import) COMPLETED after x.xx
 1 jobs processed at x.xx j/s, 0 failed
 c.	If you still can’t import file, check if it is a valid QRDA CAT-1 file by using the Cypress Validation Utility - https://cypressvalidator.healthit.gov/
-d.	Or if it is a C-CDA file, please contact the popHealth Developer Group for support.
+d.	Or if it is a C-CDA file, please contact the [popHealth Developer Group](https://www.osehra.org/content/pophealth-open-source-project-group) for support.
 
 **5.	I can’t get measures to calculate**
 Get a known test patient with a known measure result from the Cypress test site - https://cypressdemo.healthit.gov.  Settings for generating patient files: 2015 Edition, C2 and C3 types, unselect Duplicate Records, and 2016 Bundle.  Download a test QRDA CAT 1 zip file for the test measure and use it to import to popHealth.  
@@ -44,7 +44,7 @@ Job QME::MapReduce::MeasureCalculationJob (id=…) (queue=calculation) COMPLETED
 Please check the following page on debugging measure results
 
 **7.	I get errors from Cypress Test after uploading the QRDA CAT 3 file**
-Please check the following page to make sure that the popHealth config/popHealth.yml is initialize correctly for proper QRDA CAT 1 or 3 generation.
+Please check the [Cypress System Test](https://github.com/OSEHRA/popHealth/wiki/Cypress-System-Test) to make sure that the popHealth config/popHealth.yml is initialize correctly for proper QRDA CAT 1 or 3 generation.
 
 **8.	How do I use the popHealth API**
 Please check the following page on popHealth API Tutorial
