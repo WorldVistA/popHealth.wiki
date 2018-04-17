@@ -10,7 +10,7 @@
      * Do the same for legal_authenticator->ids->root and extension; legal_authenticator->organization->ids->root and extension
 
 Example cda header configuration using bogus OIDs
-----------extracted section from popHealth.yml----------
+________extracted section from popHealth.yml______
   cda_header:
     :identifier:
       :root: "2.16.840.1.113883.3.1234.0"
