@@ -63,14 +63,11 @@ Job QME::MapReduce::MeasureCalculationJob (id=…) (queue=calculation) COMPLETED
 
 1 jobs processed at x.xx j/s, 0 failed
 
-**6.	I can’t get the correct measure results, i.e., missing patient from the numerator.**
 
-Please check the following page on debugging measure results
-
-**7.	I get errors from Cypress Test after uploading the QRDA CAT 3 file**
+**6.	I get errors from Cypress Test after uploading the QRDA CAT 3 file**
 
 Please check the [Cypress System Test](https://github.com/OSEHRA/popHealth/wiki/Cypress-System-Test) to make sure that the popHealth config/popHealth.yml is initialize correctly for proper QRDA CAT 1 or 3 generation.
 
-**8.	How do I use the popHealth API**
+**7.	How do I use the popHealth API**
 
 Please check the following page on [Getting Started with popHealth API](https://github.com/OSEHRA/popHealth/wiki/Getting-Started-with-popHealth-API)
