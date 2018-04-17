@@ -13,7 +13,8 @@ Example cda header configuration using bogus OIDs
 
 -------------extracted section from popHealth.yml--------
 
-`  cda_header:
+```
+cda_header:
     :identifier:
       :root: "2.16.840.1.113883.3.1234.0"
       :extension: "osehraext"
@@ -63,7 +64,7 @@ Example cda header configuration using bogus OIDs
         - :root: "2.16.840.1.113883.3.1234.6"
           :extension: "osehra"
         :name: ''
-`
+```
 ---------end extracted section of popHealth.yml-----------
 
 * Access Cypress web application - https://cypressdemo.healthit.gov/. Create an account and login.
