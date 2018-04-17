@@ -9,6 +9,60 @@
      * Do the same for custodian->ids->root and extension; custodian->organization->ids->root and extension
      * Do the same for legal_authenticator->ids->root and extension; legal_authenticator->organization->ids->root and extension
 
+Example cda header configuration using bogus OIDs
+----------extracted section from popHealth.yml----------
+  cda_header:
+    :identifier:
+      :root: "2.16.840.1.113883.3.1234.0"
+      :extension: "osehraext"
+    :authors:
+    - :ids:
+      - :root: "2.16.840.1.113883.3.1234.1"
+        :extension: "osehra"
+      :device:
+        :name: 'PopHealth'
+        :model: '5.1.0'
+      :addresses: []
+      :telecoms: []
+      :time:
+      :organization:
+        :ids:
+        - :root: "2.16.840.1.113883.3.1234.2"
+          :extension: "osehra"
+        :name: ''
+    :information_recipient:
+      :identifier:
+        :root:
+        :extension: "MIPS_INDIVIDUAL"
+    :custodian:
+      :ids:
+      - :root: "2.16.840.1.113883.3.1234.3"
+        :extension: "osehra"
+      :person:
+        :given: ''
+        :family: ''
+      :organization:
+        :ids:
+        - :root: "2.16.840.1.113883.3.1234.4"
+          :extension: "osehra"
+        :name: ''
+    :legal_authenticator:
+      :ids:
+      - :root: "2.16.840.1.113883.3.1234.5"
+        :extension: "osehra"
+      :addresses: []
+      :telecoms: []
+      :time:
+      :person:
+        :given:
+        :family:
+      :organization:
+        :ids:
+        - :root: "2.16.840.1.113883.3.1234.6"
+          :extension: "osehra"
+        :name: ''
+---------end extracted section of popHealth.yml-----------
+
 * Access Cypress web application - https://cypressdemo.healthit.gov/. Create an account and login.
 * In Cypress create a vendor and a product
 * Select the product 
