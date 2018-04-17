@@ -10,8 +10,9 @@
      * Do the same for legal_authenticator->ids->root and extension; legal_authenticator->organization->ids->root and extension
 
 Example cda header configuration using bogus OIDs
-________extracted section from popHealth.yml______
-  cda_header:
+
+-------------extracted section from popHealth.yml--------
+``  cda_header:
     :identifier:
       :root: "2.16.840.1.113883.3.1234.0"
       :extension: "osehraext"
@@ -61,6 +62,7 @@ ________extracted section from popHealth.yml______
         - :root: "2.16.840.1.113883.3.1234.6"
           :extension: "osehra"
         :name: ''
+``
 ---------end extracted section of popHealth.yml-----------
 
 * Access Cypress web application - https://cypressdemo.healthit.gov/. Create an account and login.
