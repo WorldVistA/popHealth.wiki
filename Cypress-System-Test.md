@@ -13,22 +13,22 @@ Example cda header configuration using bogus OIDs
 
 -------------extracted section from popHealth.yml--------
 ``  cda_header:
-    :identifier:
-      :root: "2.16.840.1.113883.3.1234.0"
-      :extension: "osehraext"
-    :authors:
-    - :ids:
-      - :root: "2.16.840.1.113883.3.1234.1"
-        :extension: "osehra"
-      :device:
-        :name: 'PopHealth'
-        :model: '5.1.0'
-      :addresses: []
-      :telecoms: []
-      :time:
-      :organization:
-        :ids:
-        - :root: "2.16.840.1.113883.3.1234.2"
+``    :identifier:
+``      :root: "2.16.840.1.113883.3.1234.0"
+``      :extension: "osehraext"
+``    :authors:
+``    - :ids:
+``      - :root: "2.16.840.1.113883.3.1234.1"
+``        :extension: "osehra"
+``      :device:
+``        :name: 'PopHealth'
+``        :model: '5.1.0'
+``      :addresses: []
+``      :telecoms: []
+``      :time:
+``      :organization:
+``        :ids:
+``        - :root: "2.16.840.1.113883.3.1234.2"
           :extension: "osehra"
         :name: ''
     :information_recipient:
