@@ -1,4 +1,5 @@
 The following guide assumes you have followed the instructions from the [OSEHRA popHealth Installation Guide](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.1).  You may need to adjust some of the commands below if you installed the popHealth application into another directory (this guide assumes /home/pophealth/popHealth), or configured popHealth to run in an environment other than production.
+
 **1.	I can’t get popHealth to run in my browser after installation**
 After installing popHealth v5.0, please check if the following processes are running on the server, i.e., using Linux command “top”
 mongod, PassengerAgent, apache2, start_delayed_job
@@ -7,6 +8,7 @@ Log file for mongod: /var/log/mongodb/mongod.log
 Log file for Passenger/apache2: /var/log/apache2/error.log  (sudo access is required)
 Log file for start_delayed_job: /home/pophealth/popHealth/log/delayed.log 
 Look in the log files for error messages that might indicate what is going on.  If you need to ask for help from the [popHealth Developer Group](https://www.osehra.org/content/pophealth-open-source-project-group), having these log files can help others give you suggestions on what to try next.
+
 **2.	I can’t login using userid: pophealth and password: pophealth**
 Run the following command:
 bundle exec rake admin:create_admin_account RAILS_ENV=production
@@ -15,6 +17,7 @@ bundle exec rake admin:create_admin_account RAILS_ENV=production
 The popHealth application is built on Ruby on Rails, which requires that your assets (stylesheets/CSS and JavaScript) be precompiled before they will work properly.
 Run the following command:
 rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/home/pophealth/popHealth
+
 **4.	I can’t import a patient file**
 Things to check:
 a.	The start_delayed_job process is used to import patient file.  Make sure that the start_delayed_job process is running.
@@ -36,8 +39,10 @@ Make sure that the start_delayed_job process is running.  If the process is runn
 Job QME::MapReduce::MeasureCalculationJob (id=…) (queue=calculation) RUNNING
 Job QME::MapReduce::MeasureCalculationJob (id=…) (queue=calculation) COMPLETED after x.xx
 1 jobs processed at x.xx j/s, 0 failed
+
 **6.	I can’t get the correct measure results, i.e., missing patient from the numerator.**
 Please check the following page on debugging measure results
+
 **7.	I get errors from Cypress Test after uploading the QRDA CAT 3 file**
 Please check the following page to make sure that the popHealth config/popHealth.yml is initialize correctly for proper QRDA CAT 1 or 3 generation.
 
