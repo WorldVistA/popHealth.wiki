@@ -31,8 +31,11 @@ Things to check:
   a.	The start_delayed_job process is used to import patient file.  Make sure that the start_delayed_job process is running.
 
   b.	Check the log file /home/pophealth/popHealth/log/delayed.log.  It should say:
+
    Job ImportArchiveJob (id=…) (queue=patient_import) RUNNING
+
    Job ImportArchiveJob (id=…) (queue=patient_import) COMPLETED after x.xx
+
    1 jobs processed at x.xx j/s, 0 failed
 
   c.	If you still can’t import file, check if it is a valid QRDA CAT-1 file by using the Cypress Validation Utility - https://cypressvalidator.healthit.gov/
@@ -51,9 +54,13 @@ i.	Make sure you have selected the correct reporting period.  If you don’t kno
 ii.	Make sure you have selected the correct Provider, i.e., the “Practice” you used to import the patient file.
 
 b.	The dashboard shows a greyed out measure with indication of “LOADING…”, but nothing happens?
+
 Make sure that the start_delayed_job process is running.  If the process is running, check the log file /home/pophealth/popHealth/log/delayed.log to verify that the calculation job completed without any errors.
+
 Job QME::MapReduce::MeasureCalculationJob (id=…) (queue=calculation) RUNNING
+
 Job QME::MapReduce::MeasureCalculationJob (id=…) (queue=calculation) COMPLETED after x.xx
+
 1 jobs processed at x.xx j/s, 0 failed
 
 **6.	I can’t get the correct measure results, i.e., missing patient from the numerator.**
