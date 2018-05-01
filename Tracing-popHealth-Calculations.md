@@ -41,7 +41,9 @@ root.emitResult = root.emitResult || function(value) {
 ```
 
 ### Editing from the Command Line
-You will first need to get a copy of the map_reduce_utils.js file.  If you have downloaded and installed a measure bundle, you can unpack the measure bundle ZIP, and find the functions under library_functions/.  As shown in the previous section, you will want to remove the "if" statement that checks that the IPP criterion is met.  Once you have saved map_reduce_utils.js, go to the command line and run the following to update the function in the database.  This assumes that you are updating a database called pophealth-developoment, and that the map_reduce_utils.js file is located at ~/popHealth/bundles/library_functions/map_reduce_utils.js.
+You will first need to get a copy of the map_reduce_utils.js file.  If you have downloaded and installed a measure bundle, you can unpack the measure bundle ZIP, and find the functions under library_functions/.  As shown in the previous section, you will want to remove the "if" statement that checks that the IPP criterion is met.  Once you have saved map_reduce_utils.js, go to the command line and run the following to update the function in the database.
+
+This assumes that you are updating a database called pophealth-developoment, and that the map_reduce_utils.js file is located at ~/popHealth/bundles/library_functions/map_reduce_utils.js.
 
 ```
 mongo pophealth-development --eval "db.system.js.remove({_id : 'map_reduce_utils'}); db.system.js.insert({_id: 'map_reduce_utils', value: Code('function() {\n' + cat('~/popHealth/bundles/library_functions/map_reduce_utils.js') + '\n }')})";
