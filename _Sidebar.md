@@ -15,7 +15,7 @@
 
 
 ### Documentation
-* [Tracing PopHealth Calculation](https://github.com/OSEHRA/popHealth/wiki/Tracing-popHealth-Calculations
+* [Tracing PopHealth Calculation](https://github.com/OSEHRA/popHealth/wiki/Tracing-popHealth-Calculations)
 * [Architecture](https://github.com/OSEHRA/popHealth/wiki/Architecture)
 * [popHealth API](http://pophealth-demo.osehra.org/apipie)
 * [popHealth API - Getting Started](https://github.com/OSEHRA/popHealth/wiki/Getting-Started-with-popHealth-API)
