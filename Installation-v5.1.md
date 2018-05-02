@@ -177,8 +177,10 @@ Note before you install the 2017 measure bundle, make sure to run the following 
 
     bundle exec rake pophealth:download_update_install version=2017 RAILS_ENV=production
   
-Make sure that the following responses are displayed on the screen to show that the measure bundle is installed without any issue.
->Successfully imported bundle at: bundles/bundle-2017.zip
+Note that if you are working with the certification body such as InfoGard, please make sure to ask which measure bundle is used to generate the Cypress test deck.  We have discovered that InfoGard is currently using 2017.0.1 bundle for their tool; therefore, you will need to set the version number to 2017.0.1 instead of 2017 
+
+After executing the above command, make sure that the following responses are displayed on the screen to show that the measure bundle i.s installed without any issue.
+>Successfully imported bundle at: bundles/bundle-2017.0.1.zip
 > >Imported into environment: PRODUCTION
 > >Loaded all measures
 >Sub-Measures Loaded: 108
