@@ -23,3 +23,4 @@
 * [popHealth Software Design Document](https://www.osehra.org/sites/default/files/pophealth_SDD.pdf)
 * [Static Baseline Report Setup](https://github.com/OSEHRA/popHealth/wiki/Static-Baseline-Report-Setup)
 * [popHealth Troubleshooting Guide](https://github.com/OSEHRA/popHealth/wiki/PopHealth-Troubleshooting-Guide)
+* [Setup for CMS Program Submission](https://github.com/OSEHRA/popHealth/wiki/Configuring-popHealth-v5.1-for-CMS-Submission-Programs) 
