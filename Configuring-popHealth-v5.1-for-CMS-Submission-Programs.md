@@ -2,11 +2,13 @@ Open the popHeath.yml located in the popHealth/config subdirectory.
 
 **For the EH programs, make the following edits:**
 
+```
 qrda_cms_program: EH_PROGRAM
 :information_recipient:
     :identifier:
       :root:
       :extension: "HQR_EHR_IQR"
+```
 
 Note that the value for the :extension depends on the CMS Program, use the following value for the specific program
 * Hospital Quality Reporting for the EHR Incentive Program use: HQR_EHR
@@ -17,11 +19,14 @@ Note that the value for the :extension depends on the CMS Program, use the follo
 
 **For the EP programs, make the following edits:**
 
-MIPS and MIPS Individual, set
+MIPS and MIPS Individual programs, set
+```
 qrda_cms_program: MIPS
-
-CPC+, set
-qrda_cms_program: CPCPLUS 
+```
+CPC+ program, set
+```
+qrda_cms_program: CPCPLUS
+``` 
 
 
 
