@@ -27,6 +27,8 @@ CPC+ program, set
 ```
 qrda_cms_program: CPCPLUS
 ``` 
-
-
+After saving the edit, restart the Apache2 web server to enable the setting
+```
+sudo service apache2 restart
+```
 
