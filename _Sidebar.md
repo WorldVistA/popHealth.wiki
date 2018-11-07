@@ -12,6 +12,7 @@
 * [popHealth 5.1 - Development Environment](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.0-(Development-Environment))
 * [popHealth 5.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v5.0)
 * [popHealth 5.0 - Development Environment](https://github.com/OSEHRA/popHealth/wiki/Installation-v4.0-(Development-Environment))
+* [How to Update Existing PopHealth Installation to the Latest Version (Commit)](https://github.com/OSEHRA/popHealth/wiki/How-to-Update-Existing-PopHealth-Installation-to-the-Latest-Version-(Commit)]
 
 
 ### Documentation
