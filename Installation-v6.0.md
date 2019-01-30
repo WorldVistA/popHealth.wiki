@@ -53,11 +53,16 @@ Set proper permissions on the new file:
 
     sudo chmod 0440 /etc/sudoers.d/http_proxy
 
-# 3. Installing Git
+# 3. Installing mongo DB, RabbitMQ, and Js-Ecqm-Engine using Chef Scripts
 
-Git is a source control system.  It will be used later to download the popHealth source code.
-
-    sudo apt-get install -y git-core
+    cd /home/pophealth
+    sudo apt-get update
+    sudo apt-get -y install git-core wget
+    wget https://packages.chef.io/files/stable/chefdk/2.0.26/ubuntu/16.04/chefdk_2.0.26-1_amd64.deb
+    sudo dpkg -i chefdk_2.0.26-1_amd64.deb
+    git clone https://github.com/osehra/js-ecqm-engine-recipe.git
+    cd js-ecqm-engine-recipe
+    berks vendor cookbooks
 
 # 4. Installing RVM and Ruby 2.2.5
 
