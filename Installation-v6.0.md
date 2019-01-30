@@ -1,10 +1,10 @@
-These instructions are for installing the most up-to-date version of popHealth. The instructions are based on installing from the current master branch of the popHealth repository, which should be considered a work in progress until it's tagged with a version number.
+These instructions are for installing the version 6 of popHealth in a production like environment. The instructions are based on installing from the v6 branch of the popHealth repository, which should be considered a work in progress until it's been recertified.
 
-There is also a development environment installation instructions.  The difference between the two installations is that these set of instructions use Phusion Passenger/Apache as the web application server. With this installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and is concerned with the system performance of popHealth, you should use these set of instructions.
+There is also a development environment installation instructions.  The instruction for the development environment is simpler but has performance issue due to memory leakage.  The main difference between the two installations is that these set of instructions use Phusion Passenger/Apache as the web application server. With this installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and is concerned with the system performance of popHealth, you should use these set of instructions.
 
-You will need an NLM VSAC account to download value set definitions and finalize the installation of the VM.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
+You will need an NLM VSAC account to download the 2018 measure and value set definitions for 2019 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
 
-**The instructions assume that a system user named 'pophealth' wants to install the app in their home directory.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below. 
+**The instructions assume that a system user named 'pophealth' wants to install the app in their home directory, i.e., /home/pophealth.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below. 
 
 # 1. Installing Ubuntu
 
@@ -180,13 +180,7 @@ Note before you install the 2017 measure bundle, make sure to run the following 
 Note that if you are working with the certification body such as InfoGard, please make sure to ask which measure bundle is used to generate the Cypress test deck.  We have discovered that InfoGard is currently using 2017.0.1 bundle for their tool; therefore, you will need to set the version number to 2017.0.1 instead of 2017 
 
 After executing the above command, make sure that the following responses are displayed on the screen to show that the measure bundle i.s installed without any issue.
->Successfully imported bundle at: bundles/bundle-2017.0.1.zip
-> >Imported into environment: PRODUCTION
-> >Loaded all measures
->Sub-Measures Loaded: 108
->Test Patients Loaded: 383
->Extensions Loaded: 2
->Value Sets Loaded: 757
+>Bundle import successful
 >Cleaning out records and caches
 
 # 8. Configure popHealth mode 
