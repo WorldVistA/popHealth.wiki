@@ -74,11 +74,18 @@ Install Js-Ecqm-Engine
     sudo chef-client -z -j install_ecqmEngine.json
 
 Please note the following:
-1. If Installation pauses at the line “apt_package[esl-erlang] action install” then, press enter. 
-2. At the end of installation, it might give an error message like “FATAL: Cannot load configuration from install_ecqmEngine.json”. This is a known bug in Chef and we can ignore the message.
-3. After the installation, we can verify whether js-ecqm-engine and RabbitMQ is running by using the following commands
-    systemctl status js-ecqm-engine (you should see "active (running)" status)
-    systemctl status rabbitmq-server (you should see "active (running)" status, type the character "q" to go back to the command prompt)
+1. If the installation pauses at the line “apt_package[esl-erlang] action install” then, press Enter key to continue.
+
+2. At the end of installation, it might give an error message - “FATAL: Cannot load configuration from install_ecqmEngine.json”. This is a known bug in Chef, and we can ignore the message.
+
+3. After the installation, we can verify whether js-ecqm-engine and RabbitMQ are running by using the following commands
+    
+```
+systemctl status js-ecqm-engine
+systemctl status rabbitmq-server
+```   
+
+You should see "active (running)" status from each command, type the character "q" after running the rabbitmq-server status command to go back to the command prompt.
 
 # 4. Installing RVM and Ruby 2.2.5
 
