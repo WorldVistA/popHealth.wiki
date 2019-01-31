@@ -85,9 +85,9 @@ systemctl status js-ecqm-engine
 systemctl status rabbitmq-server
 ```   
 
-You should see "active (running)" status from each command, type the character "q" after running the rabbitmq-server status command to go back to the command prompt.
+You should see "active (running)" status from each command, type 'q' to exit the rabbitmq-server status command.
 
-# 4. Installing RVM and Ruby 2.2.5
+# 4. Installing RVM and Ruby 2.3.7
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the popHealth application.
 
@@ -97,7 +97,7 @@ First we will need to install some dependencies:
 
 Next install RVM.  This will install RVM for all users
 
-    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys D39DC0E3
+    sudo gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
     curl -sSL get.rvm.io | sudo bash -l -s stable
 
 Source the RVM environment so we can use it here:
@@ -115,19 +115,19 @@ Next we want to set the autolibs flag in rvm
    
     rvm autolibs enable
 
-Next we want to install Ruby 2.2.5 using RVM
+Next we want to install Ruby 2.3.7 using RVM
 
-    rvm install 2.2.5
+    rvm install 2.3.7
 
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
-Set ruby version 2.2.5 to be the default version:
+Set ruby version 2.3.7 to be the default version:
 
-    rvm --default 2.2.5
+    rvm --default 2.3.7
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
-    gem install bundler -v '1.14.6'
+    gem install bundler -v '1.17.1'
 
 Close the admin console by running:
 
@@ -136,32 +136,22 @@ Close the admin console by running:
 setup rvm for the admin user:
     
     source /etc/profile.d/rvm.sh
-    rvm use 2.2.5
-    rvm --default 2.2.5
+    rvm use 2.3.7
+    rvm --default 2.3.7
 
 *****NOTE: If the above path (/etc/profile.d/rvm.sh) does not exist, try replacing it with: ~/.rvm/scripts/rvm *****
 
 
-# 5. Installing MongoDB
+# 5. Check MongoDB
 
-MongoDB is the database used by popHealth.  To install MongoDB run the commands:
-
-    echo "deb http://repo.mongodb.org/apt/ubuntu trusty/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list
-    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-    sudo apt-get update
-    sudo apt-get install -y mongodb-org
-    sudo wget https://raw.githubusercontent.com/projectcypress/cypress-recipe/master/files/default/mongod.service -O /etc/systemd/system/mongod.service
-    sudo systemctl start mongod
-    sudo systemctl enable mongod
-
-To test connection (wait at least 15 seconds to let the db start up), run the command below.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
+MongoDB is the database used by popHealth.  Run the command below to test connection.  If the command exits with a error about not being able to connect, then reboot, and log back in as the admin user.  Sometimes mongodb fails to create a network socket when it is started immediately after installation.  It should automatically start when the system is rebooted.
 
     mongo
 
 This should output 
-**_MongoDB shell version: 3.0.x_**
+**_MongoDB shell version: 3.4.x_**
 
-Note that the version must read 3.0.9 or later.
+Note that the version must read 3.4.5 or later.
 
 Type 'exit' to exit the mongo shell
 
@@ -171,7 +161,7 @@ Type 'exit' to exit the mongo shell
 
 Downloading the pophealth source code from github. **The following commands assume that your current directory is located at /home/pophealth**
 
-    git clone https://github.com/osehra/popHealth.git popHealth
+    git clone https://github.com/osehra/popHealth.git -b v6 popHealth
     cd popHealth
 
 Install popHealth and all its dependencies:
@@ -195,19 +185,13 @@ popHealth releases measure bundles that contain the measure artifacts that are n
 In addition to the measure bundle, the value sets need to be loaded into popHealth from the NLM VSAC Service. You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
 https://uts.nlm.nih.gov/home.html
 
-Note before you install the 2017 measure bundle, make sure to run the following command in Mongo.  It will allow the measure bundle to get installed without stopping, else you will get an "Index Key Too Long" error.
-    
-    mongo
-    > db.adminCommand( { setParameter: 1, failIndexKeyTooLong: false } )
-    > exit
-
 **Run the following command to download and install the measure bundle**
 
-    bundle exec rake pophealth:download_update_install version=2017 RAILS_ENV=production
+    bundle exec rake pophealth:download_update_install version=2018 RAILS_ENV=production
   
-Note that if you are working with the certification body such as InfoGard, please make sure to ask which measure bundle is used to generate the Cypress test deck.  We have discovered that InfoGard is currently using 2017.0.1 bundle for their tool; therefore, you will need to set the version number to 2017.0.1 instead of 2017 
+Note that if you are working with the certification body such as InfoGard, please make sure to ask which measure bundle is used to generate the Cypress test deck.  The CQM may not calculate correctly if there is a bundle mismatch.
 
-After executing the above command, make sure that the following responses are displayed on the screen to show that the measure bundle i.s installed without any issue.
+After executing the above command, make sure that the following responses are displayed on the screen to show that the measure bundle is installed without any issue.
 >Bundle import successful
 >Cleaning out records and caches
 
@@ -290,11 +274,11 @@ Install apache and passenger with the following commands:
 
     sudo -i
     apt-get install apache2=2.4.*
-    gem install passenger -v '5.1.2'
+    gem install passenger -v '5.3.7'
 
 These should be the dependencies required for passenger:
 
-    apt-get install libcurl4-openssl-dev apache2-prefork-dev libapr1-dev libaprutil1-dev
+    apt-get install libcurl4-openssl-dev apache2-dev libapr1-dev libaprutil1-dev
 
 Install the apache passenger module.  If you need other dependencies, the installer will tell you:
 
@@ -306,7 +290,7 @@ The following set of commands will do those edits for you.  Update the site con
 
     cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
      <VirtualHost *:80>
-       PassengerRuby /usr/local/rvm/wrappers/ruby-2.2.5/ruby
+       PassengerRuby /usr/local/rvm/wrappers/ruby-2.3.7/ruby
        DocumentRoot /home/pophealth/popHealth/public
        TimeOut 1200
        <Directory /home/pophealth/popHealth/public>
@@ -331,10 +315,10 @@ Update the apache configuration with the following commands:
     ln -s /etc/apache2/conf-available/pophealth /etc/apache2/conf-enabled/pophealth.conf
 
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/pophealth.conf
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-5.1.2/buildout/apache2/mod_passenger.so
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.3.7/gems/passenger-5.3.7/buildout/apache2/mod_passenger.so
     <IfModule mod_passenger.c>
-       PassengerRoot /usr/local/rvm/gems/ruby-2.2.5/gems/passenger-5.1.2
-       PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.2.5/wrappers/ruby
+       PassengerRoot /usr/local/rvm/gems/ruby-2.3.7/gems/passenger-5.3.7
+       PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.3.7/wrappers/ruby
     </IfModule>
     PASSENGER_CONF_END
 
