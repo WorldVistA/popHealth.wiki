@@ -283,13 +283,7 @@ These should be the dependencies required for passenger:
 
     apt-get install libcurl4-openssl-dev apache2-dev libapr1-dev libaprutil1-dev
 
-Install the apache passenger module.  If you need other dependencies, the installer will tell you:
-
-    passenger-install-apache2-module
-
-The end of the passenger apache module install will tell you to edit two files.
-
-The following set of commands will do those edits for you.  Update the site configuration with (please note that the script below assume that the pophealth code is installed on /home/pophealth/popHealth): 
+Update the site configuration with (please note that the script below assume that the pophealth code is installed on /home/pophealth/popHealth): 
 
     cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
      <VirtualHost *:80>
@@ -326,6 +320,12 @@ Update the apache configuration with the following commands:
     PASSENGER_CONF_END
 
     ln -f -s /etc/apache2/mods-available/pophealth.conf /etc/apache2/mods-enabled/pophealth.conf
+
+Install the apache passenger module.  If you need other dependencies, the installer will tell you:
+
+    passenger-install-apache2-module
+
+At the end of the installation, you should see a line that says: Everything looks good. :-)
 
 Restart apache:
 
