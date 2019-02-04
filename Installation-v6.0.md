@@ -271,14 +271,7 @@ You will then need to start and enable the service:
     sudo systemctl enable pophealth_delayed_worker
     sudo systemctl start pophealth_delayed_worker
 
-# 12. Precompile Assets
-
-To set up the asset pipeline and make sure all the images and fonts are included, run the following from the application directory
-
-    cd popHealth
-    rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/home/pophealth/popHealth
-
-# 13. Configure Passenger / Apache
+# 12. Configure Passenger / Apache
 
 Install apache and passenger with the following commands:
 
@@ -346,7 +339,7 @@ To open the popHealth web app you'll need the server IP address. Open a web brow
 
     http://<server_ip_address>/
 
-# 14. Importing test patients
+# 13. Importing test patients
 
 There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 3.1 and manually import the zip file using the popHealth administrator user interface.  The test patient zip file can be accessed from 
 
