@@ -58,7 +58,6 @@ Set proper permissions on the new file:
 Install chef-solo to run the chef script
 
     cd /home/pophealth
-    sudo apt-get update
     sudo apt-get -y install git-core wget
     wget https://packages.chef.io/files/stable/chefdk/2.0.26/ubuntu/16.04/chefdk_2.0.26-1_amd64.deb
     sudo dpkg -i chefdk_2.0.26-1_amd64.deb
