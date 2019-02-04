@@ -4,7 +4,11 @@ There is also a development environment installation instructions.  The instruct
 
 You will need an NLM VSAC account to download the 2018 measure and value set definitions for 2019 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
 
-**The instructions assume that a system user named 'pophealth' wants to install the app in their home directory, i.e., /home/pophealth.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below. 
+**The instructions assume that a system user named 'pophealth' wants to install the app in their home directory, i.e., /home/pophealth.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below.  Also, make sure to update your /etc/hosts file to include the line
+ 
+    127.0.1.1    my-machine-name
+
+else, you might receive "sudo: unable to resolve host my-machine-name” warning when running sudo commands.
 
 # 1. Installing Ubuntu
 
@@ -92,6 +96,7 @@ RVM is a system that allows managing different versions of Ruby.  It will allow
 
 First we will need to install some dependencies:
 
+    cd ~
     sudo apt-get install build-essential openssl libssl-dev libreadline6 libreadline6-dev curl zlib1g zlib1g-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion pkg-config unzip
 
 Next install RVM.  This will install RVM for all users
