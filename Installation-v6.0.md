@@ -222,7 +222,7 @@ Save and close the file. More information about 'Multiple Practice mode' and rol
 ***_**Switching from one mode to another is not supported and may cause issues with the application**_. If you want to switch from one mode to the other, you have to first empty the collections for providers, patients, users, practices, and the caches from MongoDB, and then proceed with #7.
 
 
-# 10. Creating an administrator user account
+# 9. Creating an administrator user account
 
 To create the default admin user account, run the following command:
 
@@ -233,14 +233,13 @@ Password: pophealth
 
 You can change the account password once you log in and go to the 'Edit Account' page from the top right menu.
 
-# 11. Precompile Assets
+# 10. Precompile Assets
 
 To set up the asset pipeline and make sure all the images and fonts are included, run the following from the application directory
 
-    cd popHealth
     rake assets:precompile RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/home/pophealth/popHealth
 
-# 12. Configure Startup Processes
+# 11. Configure Startup Processes
 
 **Please note that the following scripts from step 11 to 13 assumes that the pophealth code are located at /home/pophealth/popHealth.  Please modify the script accordingly if the code are placed at a different location**
 
