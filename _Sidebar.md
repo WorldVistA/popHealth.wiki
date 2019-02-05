@@ -6,6 +6,7 @@
 * [Community Demo Servers](https://github.com/OSEHRA/popHealth/wiki/Community-Demo-Servers)
 * [V5.1-Release-Note](https://github.com/OSEHRA/popHealth/wiki/V5.1-Release-Note)
 * [V5.0-Release-Note](https://github.com/OSEHRA/popHealth/wiki/V5.0-Release-Note)
+* [V6.0 Beta-Release-Note](https://github.com/OSEHRA/popHealth/wiki/V6.0.0-Beta-Release-Note)
 
 ### Install Instructions
 * [popHealth 6.0 beta](https://github.com/OSEHRA/popHealth/wiki/Installation-v6.0)
