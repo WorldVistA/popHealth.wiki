@@ -1,3 +1,17 @@
+### How Are the Changes Made to popHealth?
+
+popHealth is an open source project.  Changes to popHealth can occur from requests made to the popHealth Steering Work Group and implemented by members of the popHealth Developer group.  However, a significant number of changes are result of code contributions made by the members of the popHealth community.  In those cases, the changes follows the Code Submission Workflow process to receive the approval and commit to the master branch of the popHealth source code repository.
+
+**Steering Work Group**
+
+Change Request
+Assigning Priority
+Assess Development Cost
+Change Approval
+
+
+
+## Change Implementation
 
 ### Code Submision Workflow
 **Create fork from the Master branch to start a feature branch**
@@ -22,3 +36,7 @@
 
 **Commit feature branch**
 * Commit feature branch to the Master branch by one of the two designated repository administrators.
+
+### Versioning
+
+PopHealth versions are created for each minor and major releases.  The releases are published on the Github site - https://github.com/OSEHRA/popHealth/releases. Release notes are published for each major releases.  For minor release, a short description is provided to indicate the changes made for the minor release.
