@@ -1,4 +1,4 @@
-# How Are the Changes Made to popHealth?
+# How are the Changes Made to popHealth?
 
 PopHealth is an open source project.  Changes to popHealth can occur from requests made to the popHealth Steering Work Group and implemented by members of the popHealth Developer group.  However, a significant number of changes are result of code contributions made by the members of the popHealth community.  In those cases, the changes follows the Code Submission Workflow process to receive the approval and commit to the master branch of the popHealth source code repository.
 
