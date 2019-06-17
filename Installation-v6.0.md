@@ -57,7 +57,7 @@ Set proper permissions on the new file:
 
     sudo chmod 0440 /etc/sudoers.d/http_proxy
 
-# 3. Installing mongo DB, RabbitMQ, and Js-Ecqm-Engine using Chef Scripts
+# 3. Installing Mongo DB, RabbitMQ, and Js-Ecqm-Engine Using Chef Scripts
 
 Install chef-solo to run the chef script
 
