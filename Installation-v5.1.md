@@ -225,7 +225,7 @@ You can change the account password once you log in and go to the 'Edit Account'
 
 # 11. Configure Startup Processes
 
-**Please note that the following scripts from step 11 to 13 assumes that the pophealth code are located at /home/pophealth/popHealth and that the User is "pophealth". Please modify the script accordingly if the code are placed at a different location or if the username is not "pophealth"**
+**Please note that the following scripts from step 11 to 13 assumes that the pophealth code are located at /home/pophealth/popHealth and that the Linux account user is "pophealth". Please modify the script accordingly if the code are placed at a different location or if the user account name is not "pophealth"**
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the pophealth user:
 
