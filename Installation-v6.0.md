@@ -241,7 +241,7 @@ To set up the asset pipeline and make sure all the images and fonts are included
 
 # 11. Configure Startup Processes
 
-**Please note that the following scripts from step 11 to 13 assumes that the pophealth code are located at /home/pophealth/popHealth.  Please modify the script accordingly if the code are placed at a different location**
+**Please note that the following scripts from step 11 to 13 assumes that the pophealth code are located at /home/pophealth/popHealth and that the Linux account user is "pophealth". Please modify the script accordingly if the code are placed at a different location or if the user account name is not "pophealth"**
 
 Configure delayed job to start up on server startup.  At this point, you should still have a shell open as the pophealth user:
 
@@ -270,6 +270,12 @@ You will then need to start and enable the service:
     
     sudo systemctl enable pophealth_delayed_worker
     sudo systemctl start pophealth_delayed_worker
+
+Run the following command to make sure that the pophealth_delayed_worker is running
+
+    sudo systemctl status pophealth_delayed_worker
+
+You should see the text "active (running)" in the returned message.
 
 # 12. Configure Passenger / Apache
 
