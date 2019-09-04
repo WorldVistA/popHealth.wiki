@@ -30,4 +30,4 @@
 #startup pophealth services
 
     sudo systemctl start pophealth_delayed_worker
-    service apache2 stop
+    service apache2 start
