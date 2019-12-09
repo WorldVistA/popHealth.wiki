@@ -7,7 +7,7 @@ qrda_cms_program: EH_PROGRAM
 :information_recipient:
     :identifier:
       :root:
-      :extension: "HQR_EHR_IQR"
+      :extension: "HQR_IQR"
 ```
 
 Note that the value for the :extension depends on the CMS Program, use the following value for the specific program
