@@ -18,7 +18,7 @@ Note that the value for the :extension depends on the CMS Program, use the follo
 
 **For the EP programs, make the following edits:**
 
-MIPS and MIPS Individual programs, set
+MIPS Group and MIPS Individual programs, set
 ```
 qrda_cms_program: MIPS
 ```
