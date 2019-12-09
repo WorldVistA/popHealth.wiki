@@ -24,19 +24,60 @@ cda_header:
         :extension: "osehra"
       :device:
         :name: 'PopHealth'
-        :model: '5.1.0'
-      :addresses: []
-      :telecoms: []
+        :model: '6.0.0'
+      :addresses:
+      - :street: ['authors_addr_street']
+        :use:
+        :city:
+        :state:
+        :zip:
+        :country:
+      :telecoms:
+      - :value: author_telecom
+        :use:
       :time:
       :organization:
        :ids:
         - :root: "2.16.840.1.113883.3.1234.2"
           :extension: "osehra"
         :name: ''
-    :information_recipient:
+    :legal_authenticator:
+      :ids:
+      - :root: "2.16.840.1.113883.3.1234.5"
+        :extension: "osehra"
+      :addresses:
+      - :street: ['legal_authenticator_addr_street']
+        :use:
+        :city:
+        :state:
+        :zip:
+        :country:
+      :telecoms:
+      - :value: author_telecom
+        :use:
+      :time:
+      :person:
+        :given:
+        :family:
+      :organization:
+        :ids:
+        - :root: "2.16.840.1.113883.3.1234.6"
+          :extension: "osehra"
+        :name: ''
+    :participant:
       :identifier:
         :root:
-        :extension: "MIPS_INDIVIDUAL"
+        :extension: 'T2OR234'
+      :addresses: []
+    # Replace information recipient extension with the program code for CMS programs
+     # Hospital Quality Reporting for the Promoting Interoperability Program: HQR_EHR
+     # Hospital Quality Reporting for the Inpatient Quality Reporting Program: HQR_IQR
+     # Hospital Quality Reporting for the Promoting Interoperability Program and the Inpatient Quality Reporting Program: HQR_EHR_IQR
+     # Hospital Quality Reporting for Inpatient Quality Reporting Program  voluntary submissions: HQR_IQR_VOL
+    :information_recipient:
+      :identifier:
+        :root: "2.16.840.1.113883.3.249.7"
+        :extension: HQR_EHR
     :custodian:
       :ids:
       - :root: "2.16.840.1.113883.3.1234.3"
@@ -49,21 +90,17 @@ cda_header:
         - :root: "2.16.840.1.113883.3.1234.4"
           :extension: "osehra"
         :name: ''
-    :legal_authenticator:
-      :ids:
-      - :root: "2.16.840.1.113883.3.1234.5"
-        :extension: "osehra"
-      :addresses: []
-      :telecoms: []
-      :time:
-      :person:
-        :given:
-        :family:
-      :organization:
-        :ids:
-        - :root: "2.16.840.1.113883.3.1234.6"
-          :extension: "osehra"
-        :name: ''
+        :addresses:
+        - :street: ['custodian_addr_street']
+          :use:
+          :city:
+          :state:
+          :zip:
+          :country:
+        :telecoms:
+        - :value:
+          :use:
+
 ```
 ---------end extracted section of popHealth.yml-----------
 
