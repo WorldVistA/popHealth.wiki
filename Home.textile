@@ -12,4 +12,4 @@ Key to popHealth's value for providers and vendors include:
 * [[Quality Measure Definitions]]
 * [[C32 XPath Guide]]
 
-ONC Certified HIT 2015 Edition Transparency Disclosure 
+ONC Certified HIT 2015 Edition "Transparency Disclosure":https://github.com/WorldVistA/popHealth/wiki/Transparency-Disclosure 
