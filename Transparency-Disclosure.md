@@ -3,6 +3,8 @@
 **Certification Number: 15.02.02.2083.A036.02.01.0.190610**   
 **Certification Date: June 10, 2019**
 
+This Health IT Module is 2015 Edition compliant and has been certified by an ONC-ACB in accordance with the applicable certification criteria adopted by the Secretary of Health and Human Services. This certification does not represent an endorsement by the U.S. Department of Health and Human Services.
+
 ## Certified Criteria:
 **170.315 (c)(2), 170.315 (c)(3), 170.315 (c)(4), 170.315 (d)(1), 170.315 (d)(2), 170.315 (d)(3), 170.315 (d)(5), 170.315** **(g)(4), 170.315 (g)(5)**
 
