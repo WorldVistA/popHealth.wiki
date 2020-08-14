@@ -111,7 +111,7 @@ Set ruby version 2.6.3 to be the default version:
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
-    gem install bundler -v '1.17.1'
+    gem install bundler
 
 Close the admin console by running:
 
@@ -135,7 +135,7 @@ MongoDB is the database used by popHealth.  Run the command below to test connec
 This should output 
 **_MongoDB shell version: 3.4.x_**
 
-Note that the version must read 3.4.5 or later.
+Note that the version should read 3.4.10.
 
 Type 'exit' to exit the mongo shell
 
@@ -145,7 +145,7 @@ Type 'exit' to exit the mongo shell
 
 Downloading the pophealth source code from github. **The following commands assume that your current directory is located at /home/pophealth**
 
-    git clone https://github.com/osehra/popHealth.git -b v6 popHealth
+    git clone https://github.com/raj209/popHealth_testing.git -b popHealth
     cd popHealth
 
 Install popHealth and all its dependencies:
