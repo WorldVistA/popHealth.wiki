@@ -1,8 +1,8 @@
-These instructions are for installing the version 6 of popHealth in a production like environment. The instructions are based on installing from the v6 branch of the popHealth repository, which should be considered a work in progress until it's been recertified.
+These instructions are for installing the version 6 of popHealth in a production like environment. The instructions are based on installing from the v6.1 branch of the popHealth repository.
 
 There is also a development environment installation instructions.  The instruction for the development environment is simpler but has performance issue due to memory leakage.  The main difference between the two installations is that these set of instructions use Phusion Passenger/Apache as the web application server. With this installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and is concerned with the system performance of popHealth, you should use these set of instructions.
 
-You will need an NLM VSAC account to download the 2018 measure and value set definitions for 2019 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
+You will need an NLM VSAC account to download the 2018 measure and value set definitions for 2020 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
 
 **The instructions assume that a system user named 'pophealth' wants to install the app in their home directory, i.e., /home/pophealth.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below.  Also, make sure to update your /etc/hosts file to include the line
  
@@ -13,7 +13,7 @@ else, you might receive "sudo: unable to resolve host my-machine-name” warning
 # 1. Installing Ubuntu
 
 
-The ISO for ubuntu 16.04 LTS can be downloaded from the following URL:
+The ISO for ubuntu 18.04 LTS can be downloaded from the following URL:
 http://releases.ubuntu.com/xenial/
 
 These instructions were developed against the "64-bit PC (AMD64) server install CD" (ubuntu-16.04-server-amd64.iso).
@@ -24,7 +24,7 @@ Installing Ubuntu is a fairly straight-forward process, but for more details on 
 https://help.ubuntu.com/community/GraphicalInstall
 
 **Installation using the Alternate CD (more configuration options):**
-https://help.ubuntu.com/16.04/installation-guide/index.html
+https://help.ubuntu.com/18.04/installation-guide/index.html
 
 Once Ubuntu has been installed you need to update the software on the computer using Apt.  Apt is a software package management system used by Ubuntu. Note: the last command in the group below is only necessary if any packages were actually upgraded.
 
@@ -57,40 +57,16 @@ Set proper permissions on the new file:
 
     sudo chmod 0440 /etc/sudoers.d/http_proxy
 
-# 3. Installing Mongo DB, RabbitMQ, and Js-Ecqm-Engine Using Chef Scripts
+# 3. Installing Mongo DB
 
-Install chef-solo to run the chef script
-
-    cd /home/pophealth
-    sudo apt-get -y install git-core wget
-    wget https://packages.chef.io/files/stable/chefdk/2.0.26/ubuntu/16.04/chefdk_2.0.26-1_amd64.deb
-    sudo dpkg -i chefdk_2.0.26-1_amd64.deb
-
-Install chef script which will install MongoDB, RabbitMQ, and Js-Ecqm-Engine
-
-    git clone https://github.com/osehra/js-ecqm-engine-recipe.git
-    cd js-ecqm-engine-recipe
-    berks vendor cookbooks
-
-Install Js-Ecqm-Engine
-
-    sudo chef-client -z -j install_ecqmEngine.json
 
 Please note the following:
-1. If the installation pauses at the line “apt_package[esl-erlang] action install” then, press Enter key to continue.
 
-2. At the end of installation, it might give an error message - “FATAL: Cannot load configuration from install_ecqmEngine.json”. This is a known bug in Chef, and we can ignore the message.
-
-3. After the installation, we can verify whether js-ecqm-engine and RabbitMQ are running by using the following commands
-    
 ```
-systemctl status js-ecqm-engine
-systemctl status rabbitmq-server
+
 ```   
 
-You should see "active (running)" status from each command, type 'q' to exit the rabbitmq-server status command.
-
-# 4. Installing RVM and Ruby 2.3.7
+# 4. Installing RVM and Ruby 2.6.3
 
 RVM is a system that allows managing different versions of Ruby.  It will allow the correct version of ruby to be easily installed on the system.  Ruby is the development language used for the popHealth application.
 
@@ -119,15 +95,15 @@ Next we want to set the autolibs flag in rvm
    
     rvm autolibs enable
 
-Next we want to install Ruby 2.3.7 using RVM
+Next we want to install Ruby 2.6.3 using RVM
 
-    rvm install 2.3.7
+    rvm install 2.6.3
 
 If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
 
-Set ruby version 2.3.7 to be the default version:
+Set ruby version 2.6.3 to be the default version:
 
-    rvm --default 2.3.7
+    rvm --default 2.6.3
 
 Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
 
@@ -140,8 +116,8 @@ Close the admin console by running:
 setup rvm for the admin user:
     
     source /etc/profile.d/rvm.sh
-    rvm use 2.3.7
-    rvm --default 2.3.7
+    rvm use 2.6.3
+    rvm --default 2.6.3
 
 *****NOTE: If the above path (/etc/profile.d/rvm.sh) does not exist, try replacing it with: ~/.rvm/scripts/rvm *****
 
@@ -191,36 +167,13 @@ https://uts.nlm.nih.gov/home.html
 
 **Run the following command to download and install the measure bundle**
 
-    bundle exec rake pophealth:download_update_install version=2018 RAILS_ENV=production
+    bundle exec rake pophealth:download_update_install version=2019 RAILS_ENV=production
   
 Note that if you are working with the certification body such as InfoGard, please make sure to ask which measure bundle is used to generate the Cypress test deck.  The CQM may not calculate correctly if there is a bundle mismatch.
 
 After executing the above command, make sure that the following responses are displayed on the screen to show that the measure bundle is installed without any issue.
 >Bundle import successful
 >Cleaning out records and caches
-
-# 8. Configure popHealth mode 
-
-popHealth has two modes - 'Multiple Practice mode', and 'Regular mode'.
-
-The 'Regular mode' functions the same way popHealth has been functioning since it was created by Mitre for use by a single organization.
-
-The 'Multiple Practice mode' is for users that want to report on multiple organizations at once, and have aggregate report capabilities. This mode allows multiple sites/groups/practices/clinics in the same instance of popHealth, while segregating the data through user accounts and role based access.
-
-The popHealth instance is set to 'Multiple Practice Mode' by default. To switch to the 'Regular mode', please do the following:
-
-In the file **popHealth.yml** which resides in the **config** folder in the application directory, (filepath - config/popHealth.yml), change the line
-
-    use_opml_structure: false
-
-to
-
-    use_opml_structure: true
-
-Save and close the file. More information about 'Multiple Practice mode' and role-based access can be found in the Pull request here - https://github.com/OSEHRA/popHealth/pull/10
-
-***_**Switching from one mode to another is not supported and may cause issues with the application**_. If you want to switch from one mode to the other, you have to first empty the collections for providers, patients, users, practices, and the caches from MongoDB, and then proceed with #7.
-
 
 # 9. Creating an administrator user account
 
@@ -293,7 +246,7 @@ Update the site configuration with (please note that the script below assume tha
 
     cat << POPHEALTH_SITE_END > /etc/apache2/sites-available/pophealth
      <VirtualHost *:80>
-       PassengerRuby /usr/local/rvm/wrappers/ruby-2.3.7/ruby
+       PassengerRuby /usr/local/rvm/wrappers/ruby-2.6.3/ruby
        DocumentRoot /home/pophealth/popHealth/public
        TimeOut 1200
        <Directory /home/pophealth/popHealth/public>
@@ -318,10 +271,10 @@ Update the apache configuration with the following commands:
     ln -s /etc/apache2/conf-available/pophealth /etc/apache2/conf-enabled/pophealth.conf
 
     cat << PASSENGER_CONF_END > /etc/apache2/mods-available/pophealth.conf
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.3.7/gems/passenger-5.3.7/buildout/apache2/mod_passenger.so
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.6.3/gems/passenger-5.3.7/buildout/apache2/mod_passenger.so
     <IfModule mod_passenger.c>
-       PassengerRoot /usr/local/rvm/gems/ruby-2.3.7/gems/passenger-5.3.7
-       PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.3.7/wrappers/ruby
+       PassengerRoot /usr/local/rvm/gems/ruby-2.6.3/gems/passenger-5.3.7
+       PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.6.3/wrappers/ruby
     </IfModule>
     PASSENGER_CONF_END
 
