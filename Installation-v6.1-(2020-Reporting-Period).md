@@ -152,10 +152,10 @@ Install popHealth and all its dependencies:
 
     bundle install
 
-Install bower
+Install nodejs v10.x and bower
 
+    curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
     sudo apt-get install nodejs
-    sudo apt install nodejs-legacy
     sudo apt-get install npm
     sudo npm install -g bower
     rm -rf vendor/assets/components/*
