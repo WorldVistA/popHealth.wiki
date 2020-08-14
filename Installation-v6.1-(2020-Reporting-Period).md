@@ -62,12 +62,12 @@ Set proper permissions on the new file:
     echo "deb http://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.4.list
     sudo apt update
     sudo apt-get install -y mongodb-org=3.4.24 mongodb-org-server=3.4.24 mongodb-org-shell=3.4.24 mongodb-org-mongos=3.4.24 mongodb-org-tools=3.4.24
+    sudo systemctl enable mongod
 
-Please note the following:
-
-```
-
-```   
+Update mongod.conf to eliminate Mongodb error of: "BSONObj exceeded maximum nested object depth: 200"    
+    wget https://raw.githubusercontent.com/projectcypress/cypress-recipe/cypress_v5/files/default/mongod.conf
+    sudo cp mongod.conf /etc
+    sudo systemctl start mongod
 
 # 4. Installing RVM and Ruby 2.6.3
 
