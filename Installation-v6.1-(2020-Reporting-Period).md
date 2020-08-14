@@ -57,8 +57,11 @@ Set proper permissions on the new file:
 
     sudo chmod 0440 /etc/sudoers.d/http_proxy
 
-# 3. Installing Mongo DB
-
+# 3. Installing Mongo DB version 3.4.24
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 0C49F3730359A14518585931BC711F9BA15703C6
+    echo "deb http://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.4.list
+    sudo apt update
+    sudo apt-get install -y mongodb-org=3.4.24 mongodb-org-server=3.4.24 mongodb-org-shell=3.4.24 mongodb-org-mongos=3.4.24 mongodb-org-tools=3.4.24
 
 Please note the following:
 
@@ -73,7 +76,7 @@ RVM is a system that allows managing different versions of Ruby.  It will allow
 First we will need to install some dependencies:
 
     cd ~
-    sudo apt-get install build-essential openssl libssl-dev libreadline6 libreadline6-dev curl zlib1g zlib1g-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison subversion pkg-config unzip
+    sudo apt-get install build-essential openssl libssl-dev libreadline-dev curl zlib1g zlib1g-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev autoconf libc6-dev libncurses5-dev automake libtool bison subversion pkg-config unzip
 
 Next install RVM.  This will install RVM for all users
 
