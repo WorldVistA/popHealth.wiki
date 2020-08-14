@@ -244,7 +244,7 @@ Install apache and passenger with the following commands:
 
 These should be the dependencies required for passenger:
 
-    apt-get install libcurl4-openssl-dev apache2-dev libapr1-dev libaprutil1-dev
+    apt-get install libcurl4-openssl-dev apache2-dev libapr1-dev libaprutil1-dev libssl-dev
 
 Update the site configuration with (please note that the script below assume that the pophealth code is installed on /home/pophealth/popHealth): 
 
