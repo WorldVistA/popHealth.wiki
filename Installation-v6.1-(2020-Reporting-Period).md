@@ -179,6 +179,23 @@ After executing the above command, make sure that the following responses are di
 >Bundle import successful
 >Cleaning out records and caches
 
+# 8. Setup ECQM-Execution-Service
+
+The ecqm calculation is performed by the Project Cypress component called ecqm-execution-service.  To install this component, run the following commands. 
+
+    git clone https://github.com/projecttacoma/cqm-execution-service.git -b cypress_v5
+
+    cd cqm-execution-service/
+
+    node –v  (Make sure Node version is ^10.0.0)
+
+    npm install
+
+    npm start  (this runs the node service as a shell process)
+
+In production we would run the service in a docker container - see the https://github.com/projecttacoma/cqm-execution-service readme to install the docker based service)
+ 
+
 # 9. Creating an administrator user account
 
 To create the default admin user account, run the following command:
