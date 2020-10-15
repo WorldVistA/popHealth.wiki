@@ -2,7 +2,7 @@ These instructions are for installing the version 6 of popHealth in a production
 
 There is also a development environment installation instructions.  The instruction for the development environment is simpler but has performance issue due to memory leakage.  The main difference between the two installations is that these set of instructions use Phusion Passenger/Apache as the web application server. With this installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and is concerned with the system performance of popHealth, you should use these set of instructions.
 
-You will need an NLM VSAC account to download the 2018 measure and value set definitions for 2020 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
+You will need an NLM VSAC account to download the 2019 measure and value set definitions for 2020 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
 
 **The instructions assume that a system user named 'pophealth' wants to install the app in their home directory, i.e., /home/pophealth.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below.  Also, make sure to update your /etc/hosts file to include the line
  
