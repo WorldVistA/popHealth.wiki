@@ -7,7 +7,7 @@
 * [V6.0 Release-Note](https://github.com/OSEHRA/popHealth/wiki/V6.0.0-Release-Note)
 
 ### Install Instructions
-* [popHealth 6.0](https://github.com/WorldVistA/popHealth/wiki/Installation-v6.1-(2020-Reporting-Period))
+* [popHealth 6.1 - 2020 Reporting](https://github.com/WorldVistA/popHealth/wiki/Installation-v6.1-(2020-Reporting-Period))
 * [popHealth 6.0](https://github.com/OSEHRA/popHealth/wiki/Installation-v6.0)
 * [How to Update Existing PopHealth Installation to the Latest Version (Commit)](https://github.com/OSEHRA/popHealth/wiki/How-to-Update-Existing-PopHealth-Installation-to-the-Latest-Version-(Commit))]
 
