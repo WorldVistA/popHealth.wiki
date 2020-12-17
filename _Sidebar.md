@@ -1,7 +1,6 @@
 ### Links
 
-* [PopHealth Homepage](http://osehra.org/popHealth)
-* [PopHealth Developer Group](https://www.osehra.org/user/login?destination=group/node/2953/subscribe/og_user_node)
+* [PopHealth Developer Group](https://groups.google.com/g/worldvista-pophealth-open-source-work-group)
 * [PopHealth Demo Server](https://pophealth.worldvista.org)
 * [V6.0 Release-Note](https://github.com/OSEHRA/popHealth/wiki/V6.0.0-Release-Note)
 
