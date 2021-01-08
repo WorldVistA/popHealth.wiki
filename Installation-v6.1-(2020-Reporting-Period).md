@@ -167,7 +167,7 @@ Install nodejs v10.x and bower
 popHealth releases measure bundles that contain the measure artifacts that are needed to begin the measure calculation process:
 
 In addition to the measure bundle, the value sets need to be loaded into popHealth from the NLM VSAC Service. You will need an NLM account in order to complete this step and load value sets from the VSAC service._ Register for an account at:
-https://uts.nlm.nih.gov/home.html
+https://uts.nlm.nih.gov/home.html.  Note that starting Jan 2021, NLM VSAC changed their user authentication process to use API key. You can find the API key in the ‘My Profile’ area after signing in. In the following command where you are asked to input the NLM VSAC credential, please use the API key in lieu of the password.
 
 **Run the following command to download and install the measure bundle**
 
