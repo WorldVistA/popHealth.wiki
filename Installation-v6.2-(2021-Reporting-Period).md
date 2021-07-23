@@ -2,7 +2,7 @@ These instructions are for installing the version 6 of popHealth in a production
 
 There is also a development environment installation instructions.  The instruction for the development environment is simpler but has performance issue due to memory leakage.  The main difference between the two installations is that these set of instructions use Phusion Passenger/Apache as the web application server. With this installation you gain significant performance via optimization provided by the Passenger / Apache application server. For those who wants to try out popHealth and is concerned with the system performance of popHealth, you should use these set of instructions.
 
-You will need an NLM VSAC account to download the 2019 measure and value set definitions for 2020 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
+You will need an NLM VSAC account to download the 2020 measure and value set definitions for 2021 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
 
 **The instructions assume that a system user named 'pophealth' wants to install the app in their home directory, i.e., /home/pophealth.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below.  Also, make sure to update your /etc/hosts file to include the line
  
@@ -145,7 +145,7 @@ Type 'exit' to exit the mongo shell
 
 Downloading the pophealth source code from github. **The following commands assume that your current directory is located at /home/pophealth**
 
-    git clone https://github.com/worldvista/popHealth.git -b v6_1 popHealth
+    git clone https://github.com/worldvista/popHealth.git -b v6_2 popHealth
     cd popHealth
 
 Install popHealth and all its dependencies:
@@ -171,7 +171,7 @@ https://uts.nlm.nih.gov/home.html.  Note that starting Jan 2021, NLM VSAC change
 
 **Run the following command to download and install the measure bundle**
 
-    bundle exec rake pophealth:download_update_install version=2019 RAILS_ENV=production
+    bundle exec rake pophealth:download_update_install version=2020 RAILS_ENV=production
   
 Note that if you are working with the certification body such as InfoGard, please make sure to ask which measure bundle is used to generate the Cypress test deck.  The CQM may not calculate correctly if there is a bundle mismatch.
 
@@ -183,7 +183,7 @@ After executing the above command, make sure that the following responses are di
 
 The ecqm calculation is performed by the Project Cypress component called ecqm-execution-service.  To install this component, run the following commands. 
 
-    git clone https://github.com/projecttacoma/cqm-execution-service.git -b cypress_v5
+    git clone https://github.com/projecttacoma/cqm-execution-service.git -b cypress_v6
 
     cd cqm-execution-service/
 
