@@ -2,6 +2,7 @@
 
 * [PopHealth Developer Group](https://groups.google.com/g/worldvista-pophealth-open-source-work-group)
 * [PopHealth Demo Server](https://pophealth.worldvista.org)
+* [V6.2 Release-Note](https://github.com/WorldVistA/popHealth/wiki/V6.2-Release-Note)
 * [V6.0 Release-Note](https://github.com/worldvista/popHealth/wiki/V6.0.0-Release-Note)
 
 ### Install Instructions
