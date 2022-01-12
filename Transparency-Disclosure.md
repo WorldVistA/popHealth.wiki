@@ -18,10 +18,4 @@ No additional software is required.
 ## Additional Types of Cost:
 No additional types of costs or fees is required.  PopHealth software is licensed under the Apache License, Version 2.0.
 
-## Contractual Limitations:
-No limitations, whether by contract or otherwise, on the use of any capability to which technology is certified for any purpose within the scope of the technology’s certification; or in connection with any data generated in the course of using any capability to which health IT is certified.
-
-## Technical Limitations:
-No limitations, including but not limited to technical or practical limitations of technology or its capabilities, that could prevent or impair the successful implementation, configuration, customization, maintenance, support, or use of any capabilities to which technology is certified; or that could prevent or limit the use, exchange, or portability of any data generated in the course of using any capability to which technology is certified.
-
-For listing on the Certified Health IP Product List (CHPL) site: [PopHealth v6 CHPL Link](https://chpl.healthit.gov/#/listing/10030)
+For listing on the Certified Health IP Product List (CHPL) site: [PopHealth v6 CHPL Link](https://chpl.healthit.gov/#/listing/10382)
