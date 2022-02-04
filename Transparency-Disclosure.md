@@ -1,7 +1,7 @@
 # Transparency Disclosure
 ## PopHealth Version 6.0  
-**Certification Number: 15.02.02.2083.A036.02.01.0.190610**   
-**Certification Date: June 10, 2019**
+**Certification Number: 15.02.05.2551.WOVA.01.03.0.220202**   
+**Certification Date: February 2, 2022**
 
 ## Disclaimer:
 This Health IT Module is 2015 Edition compliant and has been certified by an ONC-ACB in accordance with the applicable certification criteria adopted by the Secretary of Health and Human Services. This certification does not represent an endorsement by the U.S. Department of Health and Human Services.
@@ -18,4 +18,4 @@ No additional software is required.
 ## Additional Types of Cost:
 No additional types of costs or fees is required.  PopHealth software is licensed under the Apache License, Version 2.0.
 
-For listing on the Certified Health IP Product List (CHPL) site: [PopHealth v6 CHPL Link](https://chpl.healthit.gov/#/listing/10382)
+For listing on the Certified Health IP Product List (CHPL) site: [PopHealth v6 CHPL Link](https://chpl.healthit.gov/#/listing/10816)
