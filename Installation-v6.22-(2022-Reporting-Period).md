@@ -107,6 +107,13 @@ Next install RVM.  This will install RVM for all users
     sudo gpg --keyserver hkp://pool.sks-keyservers.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
     curl -sSL get.rvm.io | sudo bash -l -s stable
 
+NOTES: 
+In case the last command fails, we need to find alternative keys for this.  This one worked for this tutorial on the current date:
+    
+    curl -sSL https://rvm.io/pkuczynski.asc | sudo gp g2 -import
+
+
+
 Source the RVM environment so we can use it here:
 
     bash
