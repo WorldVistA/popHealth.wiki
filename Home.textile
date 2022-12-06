@@ -7,7 +7,7 @@ Key to popHealth's value for providers and vendors include:
 * The ability to quickly view and report static quality measures based on established quality measures.
 * Infrastructure to remotely automate the addition of new quality measure reports, and export multiple modes of reporting output.
 
-* [[Detailed Step-By-Step Instructions (v6.2)|Installation v6.2 (2021 Reporting Period)]]
+* [[Detailed Step-By-Step Instructions (v6.22)|Installation v6.22 (2022 Reporting Period)]]
 * [[Architecture]]
 * [[Quality Measure Definitions]]
 * [[C32 XPath Guide]]
