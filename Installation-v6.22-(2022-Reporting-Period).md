@@ -71,7 +71,7 @@ Update mongod.conf to eliminate Mongodb error of: "BSONObj exceeded maximum nest
 You may have problems with the installation of libssl 1.0.0, if you do, follow this:
 
 Edit the source list sudo nano /etc/apt/sources.list to add the following line:
-    deb http://security.ubuntu.com/ubuntu xenial-security main
+    ``deb http://security.ubuntu.com/ubuntu xenial-security main
 
 Then 
     sudo apt update
@@ -79,7 +79,7 @@ Then
 
 Then reinstall mongo using
     ``sudo apt-get install -y mongodb-org=3.4.24 mongodb-org-server=3.4.24 mongodb-org-shell=3.4.24 mongodb-org-mongos=3.4.24 mongodb-org-tools=3.4.24
-    sudo systemctl enable mongod``
+    sudo systemctl enable mongod
 
 If Mongo when starting gives you an error “Couldn't connect to server 127.0.0.1:27017” it might be related that it didn't create the “data/db” folder, follow this:
     sudo mkdir -p /data/db
