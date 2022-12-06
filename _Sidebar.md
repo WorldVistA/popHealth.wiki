@@ -2,11 +2,11 @@
 
 * [PopHealth Developer Group](https://groups.google.com/g/worldvista-pophealth-open-source-work-group)
 * [PopHealth Demo Server](https://pophealth.worldvista.org)
-* [V6.2 Release-Note](https://github.com/WorldVistA/popHealth/wiki/V6.2-Release-Note)
+* [V6.22 Release-Note](https://github.com/WorldVistA/popHealth/wiki/V6.22-Release-Note)
 * [V6.0 Release-Note](https://github.com/worldvista/popHealth/wiki/V6.0.0-Release-Note)
 
 ### Install Instructions
-* [popHealth 6.2 - 2021 Reporting](https://github.com/WorldVistA/popHealth/wiki/Installation-v6.2-(2021-Reporting-Period))
+* [popHealth 6.22 - 2022 Reporting](https://github.com/WorldVistA/popHealth/wiki/Installation-v6.22-(2022-Reporting-Period))
 * [How to Update Existing PopHealth Installation to the Latest Version (Commit)](https://github.com/OSEHRA/popHealth/wiki/How-to-Update-Existing-PopHealth-Installation-to-the-Latest-Version-(Commit))]
 
 ### Documentation
