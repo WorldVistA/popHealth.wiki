@@ -143,7 +143,7 @@ Type 'exit' to exit the mongo shell
 
 Downloading the pophealth source code from github. **The following commands assume that your current directory is located at /home/pophealth**
 
-    git clone https://github.com/worldvista/popHealth.git -b v6_2 popHealth
+    git clone https://github.com/worldvista/popHealth.git -b v6_22 popHealth
     cd popHealth
 
 Install popHealth and all its dependencies:
