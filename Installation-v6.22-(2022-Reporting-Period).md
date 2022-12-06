@@ -112,12 +112,13 @@ In case the last command fails, we need to find alternative keys for this.  This
     
     curl -sSL https://rvm.io/pkuczynski.asc | sudo gp g2 -import
 
+Then install rvm normally:
 
+    curl -sSL get.rvm.io | sudo bash -l -s stable
+    
+Next source the RVM environment so we can use it here:
 
-Source the RVM environment so we can use it here:
-
-    bash
-    source /usr/local/rvm/scripts/rvm
+    rv
   
 Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
 
