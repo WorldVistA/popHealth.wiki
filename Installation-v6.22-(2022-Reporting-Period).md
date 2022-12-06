@@ -122,30 +122,13 @@ Next source the RVM environment so we can use it here:
   
 Log out, and then log back in again so that the settings RVM installs will be loaded in your environment. Once you have logged back in, run the following commands. These will install some more dependencies.
 
-We will install these dependencies using an admin console. The admin console can be opened with the following command:
+We will install these dependencies using an admin console. The admin console can be opened with the following command and run each command individually:
 
     sudo -i
-
-Next we want to set the autolibs flag in rvm
-   
     rvm autolibs enable
-
-Next we want to install Ruby 2.6.3 using RVM
-
     rvm install 2.6.3
-
-If you get a message about installing dependencies, press 'q'.  We have already installed everything we will need.
-
-Set ruby version 2.6.3 to be the default version:
-
     rvm --default 2.6.3
-
-Finally install bundler.  Bundler is a Ruby Gem that allows downloading additional dependencies once we have the popHealth source code:
-
     gem install bundler
-
-Close the admin console by running:
-
     exit
 
 setup rvm for the admin user:
@@ -191,6 +174,9 @@ Install nodejs v10.x and bower
     sudo npm install -g bower
     rm -rf vendor/assets/components/*
     bower install
+
+NOTES: If when you run this command - "sudo apt-get install npm", and it gives you "the following packages have unmet dependencies ubuntu", you should continue with the next command (first verify that npm was installed running npm on terminal)
+
 
 # 7. Import the measure bundle
 
