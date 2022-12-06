@@ -7,9 +7,9 @@
 
 `cd /home/pophealth`
 
-#get the latest commit from OSEHRA popHealth repository
+#get the latest commit from WorldVistA popHealth repository
 
-`git clone https://github.com/osehra/popHealth.git popHealth`
+`git clone https://github.com/worldvista/popHealth.git -b v6_22 popHealth`
 
 `cd popHealth`
 
