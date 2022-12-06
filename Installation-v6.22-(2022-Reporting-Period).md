@@ -1,6 +1,6 @@
 These instructions are for installing the version 6 of popHealth in a production like environment. The instructions are based on installing from the v6.2 branch of the popHealth repository.
 
-You will need an NLM VSAC account to download the 2020 measure and value set definitions for 2021 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
+You will need an NLM VSAC account to download the 2021 measure bundle and value set definitions for 2022 reporting period.  You can sign up for an NLM VSAC account at https://uts.nlm.nih.gov/home.html (click the "Sign Up" link in the upper right corner of the page.)
 
 **The instructions assume that a system user named 'pophealth' wants to install the app in their home directory, i.e., /home/pophealth.** This is not a requirement; any user with sudo privileges can install pophealth. Just be sure to adjust the directory paths in the commands below.  Also, make sure to update your /etc/hosts file to include the line
  
@@ -169,7 +169,7 @@ https://uts.nlm.nih.gov/home.html.  Note that starting Jan 2021, NLM VSAC change
 
 **Run the following command to download and install the measure bundle**
 
-    bundle exec rake pophealth:download_update_install version=2020 RAILS_ENV=production
+    bundle exec rake pophealth:download_update_install version=2021 RAILS_ENV=production
   
 Note that if you are working with the certification body such as InfoGard, please make sure to ask which measure bundle is used to generate the Cypress test deck.  The CQM may not calculate correctly if there is a bundle mismatch.
 
@@ -319,8 +319,8 @@ To open the popHealth web app you'll need the server IP address. Open a web brow
 
 # 13. Importing test patients
 
-There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 6.1.2 and manually import the zip file using the popHealth administrator user interface.  The Cypress test patient zip file can be accessed from 
+There are two methods for importing patient data into popHealth - manual upload of patient file via the popHealth UI or patient API upload via http post.  For testing purpose, you can download a test QRDA CAT I patient zip file derived from the Cypress tool version 6.3 and manually import the zip file using the popHealth administrator user interface.  The Cypress test patient zip file can be accessed from 
 
-https://github.com/worldvista/cqmtest/raw/master/cypress6.12
+https://github.com/worldvista/cqmtest/raw/master/cypress6.3
 
-Unzip the patient zip file.  You will find a series of zip files for each of the measures used for the Cypress attestation.  To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  Assuming that you are using the "Multiple Practice" mode, first create a practice, then select the newly created practice when importing a specific patient zip file for a given measure.  Wait for the import process to complete, i.e., the number of patients stop incrementing. To perform the CQM calculation, go to the Administrator->Providers menu, and select the practice provider.  This will take you to the CQM dashboard.  Select reporting period from 1-1-2021 to 12-31-2021 (default) and the measure associated with the patient files to perform the eCQM calculation. You can find the measure quickly by typing the measure, i.e., cms9 in the "measure or group title" input box on the left side panel.
+Unzip the patient zip file.  You will find a series of zip files for each of the measures used for the Cypress attestation.  To import, login into the popHealth application.  The import function is located under the Administrator->Patients menu at the top right corner of the user interface.  Assuming that you are using the "Multiple Practice" mode, first create a practice, then select the newly created practice when importing a specific patient zip file for a given measure.  Wait for the import process to complete, i.e., the number of patients stop incrementing. To perform the CQM calculation, go to the Administrator->Providers menu, and select the practice provider.  This will take you to the CQM dashboard.  Select reporting period from 1-1-2022 to 12-31-2022 (default) and the measure associated with the patient files to perform the eCQM calculation. You can find the measure quickly by typing the measure, i.e., cms9 in the "measure or group title" input box on the left side panel.
