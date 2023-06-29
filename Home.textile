@@ -1,6 +1,6 @@
 popHealth is an open source reference implementation software service that automates the reporting of Meaningful Use quality measures. popHealth integrates with a healthcare provider’s electronic health record (EHR) system using continuity of care records. popHealth streamlines the automated generation of summary quality measure reports on the provider’s patient population.
 
-**popHealth version 6.0 is certified to the 2015 Edition Health IT Module certification for Clinical Quality Measure (CQM) reporting criteria: 170.315 c(2)-c(4) on Jun 10, 2019 – see "Certified HIT Product Listing":https://chpl.healthit.gov/#/listing/10030.  Note that the CQMs have been updated to the calendar year 2022 performance period **
+**popHealth version 6.0 was certified to the 2015 Edition Health IT Module certification for Clinical Quality Measure (CQM) reporting criteria: 170.315 c(2)-c(4) on Jun 10, 2019 – see "Certified HIT Product Listing":https://chpl.healthit.gov/#/listing/10030.  Note that the CQMs have been updated to the calendar year 2022 performance period.**
 
 Key to popHealth's value for providers and vendors include:
 
