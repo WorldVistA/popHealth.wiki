@@ -8,7 +8,11 @@
 **Updated to the 2022 performance period**
 
 ## Disclaimer:
-This Health IT Module is 2015 Edition compliant and has been certified by an ONC-ACB in accordance with the applicable certification criteria adopted by the Secretary of Health and Human Services. This certification does not represent an endorsement by the U.S. Department of Health and Human Services.
+This Health IT Module is compliant with the ONC Certification Criteria for 
+Health IT and has been certified by an ONC-ACB in accordance with the 
+applicable certification criteria adopted by the Secretary of Health and Human 
+Services. This certification does not represent an endorsement by the U.S. 
+Department of Health and Human Services.
 
 ## Certified Criteria:
 **170.315 (c)(2), 170.315 (c)(3), 170.315 (c)(4), 170.315 (d)(1), 170.315 (d)(2), 170.315 (d)(3), 170.315 (d)(5), 170.315 (d)(12), 170.315 (d)(13), 170.315 (g)(4), 170.315 (g)(5)**
